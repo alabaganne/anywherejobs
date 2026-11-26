@@ -15,6 +15,7 @@ The goal is for Anywhere Jobs to show up on Google (most searches from Tunisia a
   - `Organization` on company pages
 - **Sitemaps** at `/sitemap.xml`: pages, blog posts (with last-updated dates), company pages and opportunities.
 - **`/robots.txt`:** lets every bot, AI bots included, read public pages, and blocks the private areas (everything under `/app`, plus the old paths that now redirect there). The `/app/opportunities` copies of public pages are `noindex`.
+- **Sign-in and sign-up pages:** `/login` and `/register` (also under `/fr`) are indexed, server-rendered and in the pages sitemap. Links with `?next=` point their canonical at the plain page. Password pages stay `noindex`.
 - **`/llms.txt`:** a plain-text summary of Anywhere Jobs for AI tools, with links to every guide. Each guide also has a Markdown copy at `/blog/{slug}.md`.
 - **RSS feeds:** `/blog/feed.xml` and `/fr/blog/feed.xml`.
 - **IndexNow:** `php artisan seo:indexnow` runs every hour and tells Bing about new or changed pages. ChatGPT search and Copilot use Bing's index.

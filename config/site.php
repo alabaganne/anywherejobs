@@ -39,6 +39,8 @@ return [
         'privacy' => ['title' => 'Privacy policy | '.$name, 'description' => 'What data '.$name.' keeps, why, who sees it, how long it is kept, and how to delete your account. Covers Tunisian law 2004-63 and the GDPR.'],
         'terms' => ['title' => 'Terms of use | '.$name, 'description' => 'The rules for using '.$name.': accounts, applications, company listings, imported listings from other sites, and what is not allowed.'],
         'blog' => ['title' => 'Career guides for students and professionals | '.$name, 'description' => 'Practical advice for finding internships and jobs, preparing applications, assessing eligibility, and hiring candidates.'],
+        'login' => ['title' => 'Sign in | '.$name, 'description' => 'Sign in to '.$name.' to apply, track your applications, and see your saved internships and jobs.'],
+        'register' => ['title' => 'Create your account | '.$name, 'description' => 'Create a '.$name.' account to save internships and jobs, apply, and track every application in one place.'],
     ],
     'fr' => [
         'home' => ['title' => 'Stages et emplois dans le monde entier | '.$name, 'description' => 'Trouvez des stages et des emplois pour étudiants et professionnels partout dans le monde. Voyez qui peut postuler, d’où vient l’offre et comment candidater.'],
@@ -51,6 +53,8 @@ return [
         'privacy' => ['title' => 'Politique de confidentialité | '.$name, 'description' => 'Les données que '.$name.' garde, pourquoi, qui y a accès, leur durée de conservation et comment supprimer votre compte. Loi tunisienne 2004-63 et RGPD.'],
         'terms' => ['title' => 'Conditions d’utilisation | '.$name, 'description' => 'Les règles d’utilisation de '.$name.' : comptes, candidatures, offres des entreprises, offres importées d’autres sites et usages interdits.'],
         'blog' => ['title' => 'Guides carrière pour étudiants et professionnels | '.$name, 'description' => 'Conseils pratiques pour trouver un stage ou un emploi : PFE, CV, lettre de motivation, entretien et télétravail.'],
+        'login' => ['title' => 'Connexion | '.$name, 'description' => 'Connectez-vous à '.$name.' pour postuler, suivre vos candidatures et retrouver vos stages et emplois enregistrés.'],
+        'register' => ['title' => 'Créer votre compte | '.$name, 'description' => 'Créez un compte '.$name.' pour enregistrer des stages et des emplois, postuler et suivre toutes vos candidatures au même endroit.'],
     ],
 
     // Home page questions, shown on the page and sent as FAQPage data.

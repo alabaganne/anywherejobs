@@ -12,8 +12,8 @@ class PublicSeo
 {
     public static function isPublic(Request $request): bool
     {
-        return $request->routeIs('home', 'about', 'contact', 'privacy', 'terms', 'blog.*', 'opportunities.index', 'opportunities.category', 'opportunities.show', 'companies.public', 'companies.index', 'candidates.public.*', 'fr.*')
-            && ! $request->routeIs('fr.login*', 'fr.register*', 'fr.password.*');
+        return $request->routeIs('home', 'about', 'contact', 'privacy', 'terms', 'blog.*', 'opportunities.index', 'opportunities.category', 'opportunities.show', 'companies.public', 'companies.index', 'candidates.public.*', 'login', 'register', 'fr.*')
+            && ! $request->routeIs('fr.password.*');
     }
 
     // The /app copy of a public page keeps its title but stays out of search engines.
@@ -29,12 +29,16 @@ class PublicSeo
         $texts = self::copy($fr ? 'fr' : 'en');
         $key = match ($path) {
             '/' => 'home',
-            '/about' => 'about', '/contact' => 'contact', '/privacy' => 'privacy', '/terms' => 'terms', '/blog' => 'blog', default => null,
+            '/about' => 'about', '/contact' => 'contact', '/privacy' => 'privacy', '/terms' => 'terms', '/blog' => 'blog', '/login' => 'login', '/register' => 'register', default => null,
         };
         $copy = $texts[$key] ?? ['title' => config('app.name'), 'description' => ''];
         $seo = self::base($request, $copy['title'], $copy['description'], self::isPublic($request));
         if ($key) {
             $seo['alternates'] = self::alternates($path);
+        }
+        if (in_array($key, ['login', 'register'], true)) {
+            // Links like /login?next=... all count as the one sign-in page
+            $seo['canonical'] = self::url(($fr ? '/fr' : '').$path);
         }
         if ($key === 'home') {
             $seo['structured_data'] = [self::organization(), [

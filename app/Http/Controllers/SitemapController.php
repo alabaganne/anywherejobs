@@ -27,7 +27,7 @@ class SitemapController extends Controller
     public function pages()
     {
         $base = rtrim(config('app.url'), '/');
-        $paths = ['/', '/opportunities', '/companies', '/about', '/contact', '/privacy', '/terms', '/blog'];
+        $paths = ['/', '/opportunities', '/companies', '/about', '/contact', '/privacy', '/terms', '/blog', '/register', '/login'];
         $paths = [...$paths, ...array_map(fn ($path) => $path === '/' ? '/fr' : '/fr'.$path, $paths)];
         foreach (['internships', 'jobs'] as $category) {
             $query = Opportunity::available()->searchFilters(['category' => $category]);
