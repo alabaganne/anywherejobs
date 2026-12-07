@@ -70,7 +70,7 @@ const image = computed(() => guideImage(props.post));
 						<div class="mt-16 flex items-center gap-4 border-t border-line pt-8">
 							<span class="grid size-12 shrink-0 place-items-center rounded-card bg-brand text-[16px] font-medium text-white" aria-hidden="true">AB</span>
 							<p class="text-[15px] leading-[1.6] text-subtle">
-								{{ text('Written by', 'Écrit par') }} <a href="https://www.alabaganne.com/" class="font-medium text-navy hover:text-brand">Ala Baganne</a>, {{ text(`founder of ${appName}`, `fondateur de ${appName}`) }}.
+								{{ text('Written by', 'Écrit par') }} <a href="https://www.alabaganne.com/" class="font-medium text-navy hover:text-brand">Ala Baganne</a>, {{ text(`founder of ${appName}`, `fondateur du site ${appName}`) }}.
 								<template v-if="updated"><br />{{ text('Updated on', 'Mis à jour le') }} <time :datetime="post.updated_at">{{ formatDate(post.updated_at) }}</time>.</template>
 							</p>
 						</div>

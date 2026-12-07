@@ -15,7 +15,7 @@ const sections = computed(() => [
 		text('For any question about your data, write to alabaganne9@gmail.com.', 'Pour toute question sur vos données, écrivez à alabaganne9@gmail.com.'),
 	] },
 	{ id: 'data', title: text('What we keep', 'Les données que nous gardons'), body: [
-		text(`We only keep what we need to run ${siteName()}:`, `Nous ne gardons que ce qui est utile au fonctionnement de ${siteName()} :`),
+		text(`We only keep what we need to run ${siteName()}:`, `Nous ne gardons que ce qui est utile au fonctionnement du site ${siteName()} :`),
 		[
 			text('Account: your name, email address and password. The password is stored in a scrambled form that we cannot read. Phone number and LinkedIn link are optional.', 'Compte : votre nom, votre adresse e-mail et votre mot de passe. Le mot de passe est enregistré sous une forme chiffrée que nous ne pouvons pas lire. Le numéro de téléphone et le lien LinkedIn sont facultatifs.'),
 			text('Candidate profile: headline, field, city or country, short bio, skills and the kind of roles you want. It stays private unless you ask to make it public and we approve it.', 'Profil candidat : titre, domaine, ville ou pays, courte présentation, compétences et types de postes recherchés. Il reste privé sauf si vous demandez à le rendre public et que nous l’acceptons.'),
@@ -89,7 +89,7 @@ const sections = computed(() => [
 		text('Your data is stored on servers in [[server country]]. When data leaves Tunisia or the EU, we only send it where the law allows and with the safeguards it requires.', 'Vos données sont stockées sur des serveurs situés en [[pays des serveurs]]. Quand des données quittent la Tunisie ou l’UE, nous ne les envoyons que là où la loi le permet et avec les garanties qu’elle exige.'),
 	] },
 	{ id: 'cookies', title: text('Cookies', 'Cookies'), body: [
-		text(`We only use the cookies ${siteName()} needs to work, so we do not ask for cookie consent:`, `Nous n’utilisons que les cookies nécessaires au fonctionnement de ${siteName()}, c’est pourquoi nous ne demandons pas de consentement :`),
+		text(`We only use the cookies ${siteName()} needs to work, so we do not ask for cookie consent:`, `Nous n’utilisons que les cookies nécessaires au fonctionnement du site ${siteName()}, c’est pourquoi nous ne demandons pas de consentement :`),
 		[
 			text('A session cookie that keeps you logged in while you browse and remembers the ref tag of the link you came from. It ends after two hours without activity or when you log out.', 'Un cookie de session qui vous garde connecté pendant la navigation et retient l’étiquette ref du lien par lequel vous êtes arrivé. Il expire après deux heures d’inactivité ou à la déconnexion.'),
 			text('A security cookie (XSRF-TOKEN) that protects forms against fake requests.', 'Un cookie de sécurité (XSRF-TOKEN) qui protège les formulaires contre les fausses requêtes.'),

@@ -10,7 +10,7 @@ translation: what-makes-a-good-internship-platform
 links:
   - label: "Offres de stage"
     href: "/fr/opportunities/internships"
-  - label: "À propos de {site}"
+  - label: "À propos du site {site}"
     href: "/fr/about"
 faq:
   - q: "Faut-il un compte pour voir les offres de stage ?"

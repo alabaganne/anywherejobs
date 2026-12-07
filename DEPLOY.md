@@ -1,4 +1,4 @@
-# Deploy Anywhere Jobs to a VPS
+# Deploy Le Bon Poste to a VPS
 
 Follow this guide for a single Linux VPS. It describes deployment steps; it does not mean the VPS has already been configured. Application code comes from the `main` branch of [alabaganne/anywherejobs](https://github.com/alabaganne/anywherejobs).
 

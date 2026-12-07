@@ -142,12 +142,19 @@ class FrenchPagesTest extends TestCase
         $this->assertStringContainsString('<loc>'.$this->company->publicUrl('fr').'</loc>', $xml);
     }
 
-    public function test_french_auth_pages_render_in_french_and_stay_out_of_search()
+    public function test_french_auth_pages_render_in_french()
     {
         foreach (['/fr/login' => 'Auth/Login', '/fr/register' => 'Auth/Register', '/fr/forgot-password' => 'Auth/ForgotPassword'] as $uri => $component) {
-            $this->get($uri)->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+            $this->get($uri)->assertOk()
                 ->assertInertia(fn (Assert $page) => $page->component($component)->where('locale', 'fr'));
         }
+    }
+
+    public function test_only_french_sign_in_and_sign_up_are_indexed()
+    {
+        $this->get('/fr/login')->assertOk()->assertHeaderMissing('X-Robots-Tag');
+        $this->get('/fr/register')->assertOk()->assertHeaderMissing('X-Robots-Tag');
+        $this->get('/fr/forgot-password')->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
     }
 
     public function test_french_auth_errors_are_in_french()

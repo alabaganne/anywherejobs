@@ -53,7 +53,7 @@ const sections = computed(() => [
 		text('We can remove content or suspend an account that breaks these rules.', 'Nous pouvons retirer un contenu ou suspendre un compte qui ne respecte pas ces règles.'),
 	] },
 	{ id: 'content', title: text('Your content', 'Votre contenu'), body: [
-		text(`You keep the rights to what you post (profile, CV, listings, messages). You allow us to store and show it on ${siteName()} only as needed to run the service, for example to show your listing to candidates or send your application to a company. The ${siteName()} name, logo and design belong to us.`, `Vous gardez les droits sur ce que vous publiez (profil, CV, offres, messages). Vous nous autorisez à le stocker et à l’afficher sur ${siteName()} uniquement pour faire fonctionner le service, par exemple pour montrer votre offre aux candidats ou envoyer votre candidature à une entreprise. Le nom, le logo et le design de ${siteName()} nous appartiennent.`),
+		text(`You keep the rights to what you post (profile, CV, listings, messages). You allow us to store and show it on ${siteName()} only as needed to run the service, for example to show your listing to candidates or send your application to a company. The ${siteName()} name, logo and design belong to us.`, `Vous gardez les droits sur ce que vous publiez (profil, CV, offres, messages). Vous nous autorisez à le stocker et à l’afficher sur ${siteName()} uniquement pour faire fonctionner le service, par exemple pour montrer votre offre aux candidats ou envoyer votre candidature à une entreprise. Le nom, le logo et le design du site ${siteName()} nous appartiennent.`),
 	] },
 	{ id: 'liability', title: text('Our responsibility', 'Notre responsabilité'), body: [
 		text(`We work to keep ${siteName()} available and correct, but we provide it as it is, without a promise that it will always work or that every listing is accurate. We are not part of the hiring decision or of any work contract between a candidate and a company. As far as the law allows, we are not responsible for losses that come from using the site or from a listing. Nothing in these terms limits rights the law gives you that cannot be removed.`, `Nous faisons en sorte que ${siteName()} reste disponible et exact, mais nous le fournissons tel quel, sans garantir qu’il fonctionnera toujours ni que chaque offre est exacte. Nous ne participons ni à la décision d’embauche ni au contrat de travail entre un candidat et une entreprise. Dans les limites permises par la loi, nous ne sommes pas responsables des pertes liées à l’utilisation du site ou d’une offre. Rien dans ces conditions ne limite les droits que la loi vous accorde et auxquels on ne peut pas renoncer.`),
@@ -74,7 +74,7 @@ const sections = computed(() => [
 		<LegalPage
 			:label="text('Legal', 'Mentions légales')"
 			:title="text('Terms of use', 'Conditions d’utilisation')"
-			:lead="text(`The rules for using ${appName}, for candidates and for companies.`, `Les règles d’utilisation de ${appName}, pour les candidats et pour les entreprises.`)"
+			:lead="text(`The rules for using ${appName}, for candidates and for companies.`, `Les règles d’utilisation du site ${appName}, pour les candidats et pour les entreprises.`)"
 			:updated="text('Last updated: 20 October 2026', 'Dernière mise à jour : 20 octobre 2026')"
 			:toc-label="text('On this page', 'Sur cette page')"
 			:sections="sections"

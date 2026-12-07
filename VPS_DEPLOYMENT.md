@@ -1,4 +1,4 @@
-# Anywhere Jobs VPS deployment
+# Le Bon Poste VPS deployment
 
 This is a configuration guide for a future deployment, not a report that a VPS has been configured. No remote server changes are needed to use this document. Replace `anywherejobs.example.com`, certificate paths, database credentials and binary paths with the values on your server.
 
@@ -90,7 +90,7 @@ BILLING_BETA_CREDITS=100
 
 MAIL_MAILER=<your-configured-provider>
 MAIL_FROM_ADDRESS=<verified-sender-address>
-MAIL_FROM_NAME=Anywhere Jobs
+MAIL_FROM_NAME=Le Bon Poste
 ```
 
 Use the provider's required mail settings. `mailhog` from the local example is not a production mail service. Configure and test password resets and account notifications as well as digests. Leave digest sending and the optional Google Indexing API off until separately verified with controlled accounts and credentials. An indexing service-account file belongs outside the public tree, with mode `600`; `GOOGLE_INDEXING_CREDENTIALS` takes its absolute path.
