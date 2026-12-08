@@ -4,10 +4,11 @@ description: "Entretien d'embauche pour un stage ou un premier emploi : les ques
 excerpt: "Les questions que l'on vous posera presque toujours en entretien d'embauche, des réponses simples avec de vrais exemples, et un plan de préparation sur une semaine."
 category: Étudiants
 audience: students
-published_at: 2026-10-15
-updated_at: 2026-12-07
+published_at: 2027-01-01
+updated_at: 2027-01-01
+cover: /site-assets/blog/job-interview-questions.webp
+cover_alt: "Deux chaises face à face autour d’une petite table dans une salle de réunion vide"
 translation: internship-interview-questions
-draft: true
 links:
   - label: "Offres de stage"
     href: "/fr/opportunities/internships"

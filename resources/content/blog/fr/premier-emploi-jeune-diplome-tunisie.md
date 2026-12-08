@@ -6,6 +6,8 @@ category: Carrière
 audience: all
 published_at: 2026-10-15
 updated_at: 2026-10-15
+cover: /site-assets/blog/first-job-after-graduation-tunisia.webp
+cover_alt: "Une toque de diplômé et un diplôme roulé à côté d’un ordinateur fermé"
 translation: first-job-after-graduation-tunisia
 draft: true
 links:

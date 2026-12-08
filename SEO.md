@@ -43,7 +43,7 @@ Copy an existing file to start. Front matter fields:
 | `description` | Google snippet, 120–155 characters. |
 | `excerpt` | Short text shown on the blog list. |
 | `category`, `audience` | Where the post is listed. `audience` is `students`, `professionals`, `companies` or `all`. |
-| `published_at`, `updated_at` | Change `updated_at` every time you edit the content. |
+| `published_at`, `updated_at` | Change `updated_at` every time you edit the content. A future `published_at` schedules the post (see Publishing calendar). |
 | `translation` | Same value in the EN and FR files, so they link to each other (hreflang and the language switch). |
 | `draft: true` | Shows the post only on your local machine. Remove it to publish. |
 | `links` | Opportunity pages shown under the post. |
@@ -60,28 +60,33 @@ Rules that help both Google and AI tools:
 
 After deploying new or edited posts, run `php artisan seo:indexnow` (the hourly job also picks them up).
 
-## The 10 new draft posts (review before publishing)
+## Publishing calendar
 
-Each post exists in EN and FR with `draft: true`. On 7 December 2026 seven of them were aimed at the French keywords people really search in Tunisia (searches a month from `KEYWORDS.md`), and the drafts got new slugs to match:
+A post with a `published_at` date in the future is scheduled: it stays hidden (404, out of the sitemap and feed) until that day, then shows on its own, with no deploy needed on the day. While a post isn't live, links to it from other posts show as plain text, so nothing points to a 404. One post every two days, never two on the same day; each date is the FR and EN pair.
 
-| Topic | FR file | EN file | Main French keyword |
+Set on 8 December 2026 from the keyword plan in `KEYWORDS.md`:
+
+| Date | FR file | EN file | Main French keyword (searches a month in Tunisia) |
 |---|---|---|---|
-| Stage PFE (main guide) | `stage-pfe-tunisie` | `pfe-internship-tunisia` | stage pfe (390), pfe (1,000) |
-| CIVP and Karama | `contrat-civp-tunisie` | `civp-contract-tunisia` | contrat civp (1,000), civp (880), sivp (320), contrat karama (260) |
-| Stage d'été | `stage-ete-tunisie` | `summer-internship-tunisia` | stage d'été tunisie (210) |
-| CV ATS | `cv-ats` | `ats-cv` | cv ats (720; 18,100 in France) |
-| Lettre de motivation | `lettre-de-motivation-stage` | `internship-cover-letter` | lettre de motivation stage (6,600 in France) |
-| Entretien | `entretien-d-embauche-questions` | `job-interview-questions` | entretien d'embauche (260) |
-| Rapport de stage | `rapport-de-stage-pfe` | `internship-report-pfe-defense` | rapport de stage (1,600; 12,100 in France) |
-| Stage informatique | `stage-informatique-tunisie` | `it-internship-tunisia` | stage informatique tunisie (50) |
-| Premier emploi | `premier-emploi-jeune-diplome-tunisie` | `first-job-after-graduation-tunisia` | none measured |
-| Télétravail | `teletravail-depuis-la-tunisie` | `remote-jobs-from-tunisia` | télétravail tunisie (720), travail en ligne tunisie (720) |
+| 10 Dec 2026 | `stage-pfe-tunisie` | `pfe-internship-tunisia` | stage pfe (390), pfe (1,000) |
+| 12 Dec 2026 | `rapport-de-stage-pfe` | `internship-report-pfe-defense` | rapport de stage (1,600; 12,100 in France) |
+| 14 Dec 2026 | `freelance-tunisie` | `freelance-in-tunisia` | freelance tunisie (6,600), auto entrepreneur tunisie (1,900) |
+| 16 Dec 2026 | `contrat-civp-tunisie` | `civp-contract-tunisia` | contrat civp (1,000), civp (880) |
+| 18 Dec 2026 | `jours-feries-tunisie` | `public-holidays-tunisia` | jours fériés tunisie (5,400) |
+| 20 Dec 2026 | `teletravail-depuis-la-tunisie` | `remote-jobs-from-tunisia` | télétravail tunisie (720), travail en ligne tunisie (720) |
+| 22 Dec 2026 | `smig-tunisie` | `minimum-wage-tunisia` | smig tunisie (2,900) |
+| 24 Dec 2026 | `cv-ats` | `ats-cv` | cv ats (720; 18,100 in France) |
+| 26 Dec 2026 | `attestation-de-travail` | `work-certificate-tunisia` | attestation de travail (2,400), شهادة عمل (880) |
+| 28 Dec 2026 | `fiche-de-paie-tunisie` | `payslip-tunisia` | fiche de paie (2,400) |
+| 30 Dec 2026 | `lettre-de-motivation-stage` | `internship-cover-letter` | lettre de motivation stage (6,600 in France) |
+| 1 Jan 2027 | `entretien-d-embauche-questions` | `job-interview-questions` | entretien d'embauche (260) |
+| 1 Feb 2027 | `stage-ete-tunisie` | `summer-internship-tunisia` | stage d'été tunisie (210), before the summer search starts |
 
-To review a post:
-1. Read it locally at `/fr/blog/{slug}`.
-2. Check every fact and source, especially in the CIVP post.
-3. Remove `draft: true`, then deploy.
-4. Once a post is live, link to it from older guides. For example, `conseils-candidature-stage` should link to `lettre-de-motivation-stage` once that post is published.
+Still drafts (`draft: true`), low priority: `stage-informatique-tunisie` / `it-internship-tunisia` and `premier-emploi-jeune-diplome-tunisie` / `first-job-after-graduation-tunisia`.
+
+Posts with numbers that change every year need a check when the new text comes out: `jours-feries-tunisie` (the Mufti's Aïd dates in 2027), `smig-tunisie` and `fiche-de-paie-tunisie` (the 2027 finance law may change the CSS, the tax scale or CNSS rates). Their sources are listed at the end of each post.
+
+Once a post is live, link to it from older guides. For example, `conseils-candidature-stage` should link to `lettre-de-motivation-stage` once that post is published.
 
 ## Launch checklist (one time)
 

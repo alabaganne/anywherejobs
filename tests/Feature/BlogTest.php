@@ -57,6 +57,21 @@ class BlogTest extends TestCase
         $this->get('/fr/blog/how-to-find-an-internship-as-a-student')->assertNotFound();
     }
 
+    public function test_scheduled_posts_wait_for_their_date_and_links_to_them_stay_plain_text()
+    {
+        $this->travelTo('2026-12-09');
+        $this->get('/blog/pfe-internship-tunisia')->assertNotFound();
+
+        $this->travelTo('2026-12-10');
+        $this->get('/blog/pfe-internship-tunisia')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('post.html', fn ($html) => str_contains($html, 'ATS CV guide') && !str_contains($html, 'href="/blog/ats-cv"')));
+        $this->get('/blog/pfe-internship-tunisia.md')->assertOk()->assertDontSee('](/blog/ats-cv)', false);
+
+        $this->travelTo('2026-12-24');
+        $this->get('/blog/pfe-internship-tunisia')->assertInertia(fn (Assert $page) => $page
+            ->where('post.html', fn ($html) => str_contains($html, 'href="/blog/ats-cv"')));
+    }
+
     public function test_markdown_copy_and_rss_feed()
     {
         $this->get('/blog/how-to-find-an-internship-as-a-student.md')->assertOk()

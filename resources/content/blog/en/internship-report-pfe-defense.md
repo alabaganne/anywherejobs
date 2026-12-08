@@ -4,10 +4,11 @@ description: "PFE internship report: the typical outline, acknowledgement, intro
 excerpt: "The typical outline of an internship report, three examples to adapt and a way to prepare your PFE defense."
 category: Students
 audience: students
-published_at: 2026-10-15
-updated_at: 2026-12-07
+published_at: 2026-12-12
+updated_at: 2026-12-12
+cover: /site-assets/blog/internship-report-pfe-defense.webp
+cover_alt: "A bound report with a blue cover on a desk in an empty lecture room"
 translation: internship-report-pfe-defense
-draft: true
 links:
   - label: "PFE internships"
     href: "/opportunities/internships?program_type=pfe"

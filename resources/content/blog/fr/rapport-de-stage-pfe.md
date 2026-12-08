@@ -4,10 +4,11 @@ description: "Rapport de stage PFE : le plan type, des exemples de remerciements
 excerpt: "Le plan type d'un rapport de stage, trois exemples à adapter et une méthode pour préparer la soutenance du PFE."
 category: Étudiants
 audience: students
-published_at: 2026-10-15
-updated_at: 2026-12-07
+published_at: 2026-12-12
+updated_at: 2026-12-12
+cover: /site-assets/blog/internship-report-pfe-defense.webp
+cover_alt: "Un rapport relié à couverture bleue sur un bureau, dans une salle de cours vide"
 translation: internship-report-pfe-defense
-draft: true
 links:
   - label: "Stages PFE"
     href: "/fr/opportunities/internships?program_type=pfe"

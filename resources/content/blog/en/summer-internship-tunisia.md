@@ -4,10 +4,11 @@ description: "How to find a summer internship in Tunisia: the main types, when t
 excerpt: "Stage ouvrier, technical or voluntary internship: a simple plan to find a summer internship and get real value from it."
 category: Students
 audience: students
-published_at: 2026-10-15
-updated_at: 2026-10-15
+published_at: 2027-02-01
+updated_at: 2027-02-01
+cover: /site-assets/blog/summer-internship-tunisia.webp
+cover_alt: "A blue backpack and a laptop on a bench on a sunny seaside promenade"
 translation: summer-internship-tunisia
-draft: true
 links:
   - label: "Summer internships"
     href: "/opportunities/internships?program_type=summer"

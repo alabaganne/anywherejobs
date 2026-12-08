@@ -28,7 +28,18 @@ class Blog
 
     public static function find(string $locale, string $slug): ?array
     {
-        return collect(self::all($locale))->firstWhere('slug', $slug);
+        $post = collect(self::all($locale))->firstWhere('slug', $slug);
+        return $post ? self::unlinkHidden($post) : null;
+    }
+
+    // Links to posts that are not live yet (scheduled or drafts) show as plain text.
+    private static function unlinkHidden(array $post): array
+    {
+        $live = collect(self::LOCALES)->flatMap(fn ($locale) => array_column(self::all($locale), 'path'))->all();
+        $hidden = fn ($path) => !in_array($path, $live, true);
+        $post['html'] = preg_replace_callback('~<a href="(/(?:fr/)?blog/[^"#?]+)(?:[#?][^"]*)?"[^>]*>(.*?)</a>~s', fn ($m) => $hidden($m[1]) ? $m[2] : $m[0], $post['html']);
+        $post['markdown'] = preg_replace_callback('~\[([^\]]+)\]\((/(?:fr/)?blog/[^)#?]+)(?:[#?][^)]*)?\)~', fn ($m) => $hidden($m[2]) ? $m[1] : $m[0], $post['markdown']);
+        return $post;
     }
 
     public static function translation(array $post): ?array

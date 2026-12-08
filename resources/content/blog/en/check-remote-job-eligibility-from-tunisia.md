@@ -6,6 +6,8 @@ category: Career planning
 audience: all
 published_at: 2026-10-13
 updated_at: 2026-10-13
+cover: /site-assets/blog/remote-work-from-tunisia.webp
+cover_alt: "A laptop on a balcony table in Sidi Bou Said, with white houses and the sea behind"
 translation: check-remote-job-eligibility-from-tunisia
 ---
 

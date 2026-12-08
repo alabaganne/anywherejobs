@@ -4,10 +4,11 @@ description: "Stage PFE 2027 en Tunisie : quand chercher, où trouver les offres
 excerpt: "Un plan clair pour votre stage de fin d'études, de la première recherche jusqu'à la convention signée."
 category: Étudiants
 audience: students
-published_at: 2026-10-15
-updated_at: 2026-12-07
+published_at: 2026-12-10
+updated_at: 2026-12-10
+cover: /site-assets/blog/pfe-internship-tunisia.webp
+cover_alt: "La cour d’une école avec des arcades blanches, un palmier et un vélo bleu"
 translation: pfe-internship-tunisia
-draft: true
 links:
   - label: "Stages PFE"
     href: "/fr/opportunities/internships?program_type=pfe"

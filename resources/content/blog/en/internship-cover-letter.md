@@ -4,10 +4,11 @@ description: "Internship cover letter: the right length, a simple structure, exa
 excerpt: "A short structure and ready-to-adapt examples to apply for a PFE, a summer internship or a work-study role."
 category: Students
 audience: students
-published_at: 2026-10-15
-updated_at: 2026-12-07
+published_at: 2026-12-30
+updated_at: 2026-12-30
+cover: /site-assets/blog/internship-cover-letter.webp
+cover_alt: "A folded letter and an envelope on a desk with a blue fountain pen"
 translation: internship-cover-letter
-draft: true
 links:
   - label: "PFE internships"
     href: "/opportunities/internships?program_type=pfe"

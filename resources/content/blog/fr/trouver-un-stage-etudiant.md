@@ -6,6 +6,8 @@ category: Étudiants
 audience: students
 published_at: 2026-05-11
 updated_at: 2026-10-15
+cover: /site-assets/blog/find-an-internship.webp
+cover_alt: "Un tableau d’affichage couvert de feuilles épinglées dans le couloir d’une école, près d’une porte bleue"
 translation: how-to-find-an-internship-as-a-student
 links:
   - label: "Tous les stages"

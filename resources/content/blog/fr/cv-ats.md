@@ -4,10 +4,11 @@ description: "CV ATS : comment faire un CV d'une page que les logiciels de recru
 excerpt: "Les règles d'un CV que les logiciels de tri lisent bien, un test en deux minutes, et une méthode pour remplir une page même sans expérience."
 category: Étudiants
 audience: students
-published_at: 2026-10-15
-updated_at: 2026-12-07
+published_at: 2026-12-24
+updated_at: 2026-12-24
+cover: /site-assets/blog/ats-cv.webp
+cover_alt: "Une imprimante avec une page tout juste imprimée, à côté d’une chemise bleue"
 translation: internship-cv
-draft: true
 links:
   - label: "Tous les stages"
     href: "/fr/opportunities/internships"

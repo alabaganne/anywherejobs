@@ -4,10 +4,11 @@ description: "Lettre de motivation de stage : la bonne longueur, une structure s
 excerpt: "Une structure courte et des exemples prêts à adapter pour postuler à un stage PFE, un stage d'été ou une alternance."
 category: Étudiants
 audience: students
-published_at: 2026-10-15
-updated_at: 2026-12-07
+published_at: 2026-12-30
+updated_at: 2026-12-30
+cover: /site-assets/blog/internship-cover-letter.webp
+cover_alt: "Une lettre pliée et une enveloppe sur un bureau, avec un stylo-plume bleu"
 translation: internship-cover-letter
-draft: true
 links:
   - label: "Stages PFE"
     href: "/fr/opportunities/internships?program_type=pfe"

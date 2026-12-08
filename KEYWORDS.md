@@ -228,6 +228,8 @@ New posts, one every 2 days, in this order (searches first, then how open page 1
 | 19 | Page de garde de rapport de stage : modèles | page de garde rapport de stage | 390 (FR 3,600) | Students |
 | 20 | Demande de congé : modèle | demande de congé | 320 (FR 1,600) | Staff |
 
+Posts 1 to 5 were written on 8 December 2026 in French and English and are scheduled for 14, 18, 22, 26 and 28 December 2026, between the retargeted drafts (dates in `SEO.md`, Publishing calendar). The work certificate post gives the templates as text to copy; real Word and PDF files are still to do. Posts 6 to 20 are not written yet.
+
 Every employer post ends with one clear line: post a role on Le Bon Poste for free. Every job seeker post links to the matching roles. Templates beat what ranks now only as real Word and PDF files with Tunisian wording. Posts 7 and 11 need English and Arabic listing pages; the city, internship and company pages in the page plan below still stand.
 
 ## Summary (28 November)

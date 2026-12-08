@@ -4,10 +4,11 @@ description: "Remote jobs in Tunisia: the kinds of online work you can do, where
 excerpt: "Where to find remote roles that really accept people in Tunisia, how to read the contract type, and what to check before your first payment."
 category: Professionals
 audience: professionals
-published_at: 2026-10-15
-updated_at: 2026-12-07
+published_at: 2026-12-20
+updated_at: 2026-12-20
+cover: /site-assets/blog/remote-jobs-from-tunisia.webp
+cover_alt: "A home desk with a laptop and a headset by a window over white rooftops"
 translation: remote-jobs-from-tunisia
-draft: true
 links:
   - label: "Remote from Tunisia"
     href: "/opportunities?work_type=remote"

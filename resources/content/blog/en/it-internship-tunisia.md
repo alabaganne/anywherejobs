@@ -6,6 +6,8 @@ category: Students
 audience: students
 published_at: 2026-10-15
 updated_at: 2026-10-15
+cover: /site-assets/blog/it-internship-tunisia.webp
+cover_alt: "A developer’s desk with a monitor, a keyboard and blue headphones"
 translation: it-internship-tunisia
 draft: true
 links:

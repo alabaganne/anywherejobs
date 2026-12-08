@@ -4,10 +4,11 @@ description: "Job interview questions for an internship or a first job: the comm
 excerpt: "The questions you will most likely hear in a job interview, how to answer them with real examples, and how to prepare in a week."
 category: Students
 audience: students
-published_at: 2026-10-15
-updated_at: 2026-12-07
+published_at: 2027-01-01
+updated_at: 2027-01-01
+cover: /site-assets/blog/job-interview-questions.webp
+cover_alt: "Two chairs facing each other across a small table in an empty meeting room"
 translation: internship-interview-questions
-draft: true
 links:
   - label: "Internships"
     href: "/opportunities/internships"

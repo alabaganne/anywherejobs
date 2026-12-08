@@ -6,6 +6,8 @@ category: Students
 audience: students
 published_at: 2026-05-11
 updated_at: 2026-05-11
+cover: /site-assets/blog/find-an-internship.webp
+cover_alt: "A notice board with pinned sheets in a school corridor, next to a blue door"
 translation: how-to-find-an-internship-as-a-student
 ---
 

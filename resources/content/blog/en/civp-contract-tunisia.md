@@ -4,10 +4,11 @@ description: "CIVP contract (formerly SIVP) in Tunisia: who qualifies, how long 
 excerpt: "The CIVP, formerly the SIVP: ANETI's rules on who qualifies, length, allowance and file, and how it differs from the Karama contract."
 category: Career planning
 audience: students
-published_at: 2026-10-15
-updated_at: 2026-12-07
+published_at: 2026-12-16
+updated_at: 2026-12-16
+cover: /site-assets/blog/civp-contract-tunisia.webp
+cover_alt: "A hand signing the last page of a contract with a blue pen"
 translation: sivp-contract-tunisia
-draft: true
 links:
   - label: "Graduate programs"
     href: "/opportunities?program_type=graduate"

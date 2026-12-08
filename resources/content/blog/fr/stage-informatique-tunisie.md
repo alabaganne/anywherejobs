@@ -6,6 +6,8 @@ category: Étudiants
 audience: students
 published_at: 2026-10-15
 updated_at: 2026-10-15
+cover: /site-assets/blog/it-internship-tunisia.webp
+cover_alt: "Un bureau de développeur avec un écran, un clavier et un casque bleu"
 translation: it-internship-tunisia
 draft: true
 links:

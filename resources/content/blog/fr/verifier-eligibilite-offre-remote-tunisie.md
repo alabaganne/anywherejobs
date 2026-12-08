@@ -6,6 +6,8 @@ category: Carrière
 audience: all
 published_at: 2026-10-13
 updated_at: 2026-10-15
+cover: /site-assets/blog/remote-work-from-tunisia.webp
+cover_alt: "Un ordinateur portable sur une table de balcon à Sidi Bou Saïd, devant les maisons blanches et la mer"
 translation: check-remote-job-eligibility-from-tunisia
 links:
   - label: "Remote depuis la Tunisie"

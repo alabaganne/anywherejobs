@@ -4,10 +4,11 @@ description: "ATS CV: how to write a one-page CV that hiring software reads well
 excerpt: "The rules of a CV that hiring software reads well, a two-minute test, and a way to fill one page even with no experience."
 category: Students
 audience: students
-published_at: 2026-10-15
-updated_at: 2026-12-07
+published_at: 2026-12-24
+updated_at: 2026-12-24
+cover: /site-assets/blog/ats-cv.webp
+cover_alt: "A printer with a freshly printed page next to a blue folder"
 translation: internship-cv
-draft: true
 links:
   - label: "All internships"
     href: "/opportunities/internships"

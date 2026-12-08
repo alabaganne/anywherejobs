@@ -4,10 +4,11 @@ description: "PFE internship 2027 in Tunisia: when to start, where to find offer
 excerpt: "A step-by-step plan for your end-of-studies internship, from the first search to the signed internship agreement."
 category: Students
 audience: students
-published_at: 2026-10-15
-updated_at: 2026-12-07
+published_at: 2026-12-10
+updated_at: 2026-12-10
+cover: /site-assets/blog/pfe-internship-tunisia.webp
+cover_alt: "The courtyard of a school with white arcades, a palm tree and a blue bicycle"
 translation: pfe-internship-tunisia
-draft: true
 links:
   - label: "PFE internships"
     href: "/opportunities/internships?program_type=pfe"

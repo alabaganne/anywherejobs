@@ -4,10 +4,11 @@ description: "Stage d'été en Tunisie : les types de stage, quand commencer à 
 excerpt: "Stage ouvrier, stage technicien ou stage volontaire : un plan simple pour trouver un stage d'été et en profiter vraiment."
 category: Étudiants
 audience: students
-published_at: 2026-10-15
-updated_at: 2026-10-15
+published_at: 2027-02-01
+updated_at: 2027-02-01
+cover: /site-assets/blog/summer-internship-tunisia.webp
+cover_alt: "Un sac à dos bleu et un ordinateur sur un banc, sur une promenade ensoleillée en bord de mer"
 translation: summer-internship-tunisia
-draft: true
 links:
   - label: "Stages d'été"
     href: "/fr/opportunities/internships?program_type=summer"

@@ -4,10 +4,11 @@ description: "Télétravail en Tunisie : où trouver un emploi remote ou un trav
 excerpt: "Les vraies options de travail en ligne depuis la Tunisie, où trouver des postes à distance qui vous acceptent, et quoi vérifier avant le premier paiement."
 category: Professionnels
 audience: professionals
-published_at: 2026-10-15
-updated_at: 2026-12-07
+published_at: 2026-12-20
+updated_at: 2026-12-20
+cover: /site-assets/blog/remote-jobs-from-tunisia.webp
+cover_alt: "Un bureau à la maison avec un ordinateur et un casque, devant une fenêtre sur les toits blancs"
 translation: remote-jobs-from-tunisia
-draft: true
 links:
   - label: "Offres en télétravail"
     href: "/fr/opportunities?work_type=remote"

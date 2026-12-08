@@ -4,10 +4,11 @@ description: "Contrat CIVP (ancien SIVP) en Tunisie : qui peut en bénéficier, 
 excerpt: "Le CIVP, l'ancien SIVP : conditions, durée, indemnité et dossier selon l'ANETI, et ce qui le distingue du contrat Karama."
 category: Carrière
 audience: students
-published_at: 2026-10-15
-updated_at: 2026-12-07
+published_at: 2026-12-16
+updated_at: 2026-12-16
+cover: /site-assets/blog/civp-contract-tunisia.webp
+cover_alt: "Une main qui signe la dernière page d’un contrat avec un stylo bleu"
 translation: sivp-contract-tunisia
-draft: true
 links:
   - label: "Programmes jeunes diplômés"
     href: "/fr/opportunities?program_type=graduate"
