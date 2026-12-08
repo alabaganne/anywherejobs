@@ -26,9 +26,17 @@ class Blog
             ->sortByDesc('published_at')->values()->all();
     }
 
-    public static function find(string $locale, string $slug): ?array
+    // Posts with a future date, soonest first. Drafts never go live on their own.
+    public static function scheduled(string $locale = 'en'): array
     {
-        $post = collect(self::all($locale))->firstWhere('slug', $slug);
+        return collect(self::posts()[$locale] ?? [])
+            ->filter(fn ($post) => !$post['draft'] && $post['published_at'] > now()->toDateString())
+            ->sortBy('published_at')->values()->all();
+    }
+
+    public static function find(string $locale, string $slug, bool $scheduled = false): ?array
+    {
+        $post = collect([...self::all($locale), ...($scheduled ? self::scheduled($locale) : [])])->firstWhere('slug', $slug);
         return $post ? self::unlinkHidden($post) : null;
     }
 

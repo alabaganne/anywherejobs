@@ -62,7 +62,7 @@ After deploying new or edited posts, run `php artisan seo:indexnow` (the hourly 
 
 ## Publishing calendar
 
-A post with a `published_at` date in the future is scheduled: it stays hidden (404, out of the sitemap and feed) until that day, then shows on its own, with no deploy needed on the day. While a post isn't live, links to it from other posts show as plain text, so nothing points to a 404. One post every two days, never two on the same day; each date is the FR and EN pair.
+A post with a `published_at` date in the future is scheduled: it stays hidden (404, out of the sitemap and feed) until that day, then shows on its own, with no deploy needed on the day. While a post isn't live, links to it from other posts show as plain text, so nothing points to a 404. One post every two days, never two on the same day; each date is the FR and EN pair. Admins see the scheduled posts on `/scheduled` (`/fr/scheduled` in French), the blog page with only the posts still to come, soonest first, and can open each one before its date (kept out of search with `noindex`).
 
 Set on 8 December 2026 from the keyword plan in `KEYWORDS.md`:
 

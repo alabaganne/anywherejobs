@@ -72,6 +72,23 @@ class BlogTest extends TestCase
             ->where('post.html', fn ($html) => str_contains($html, 'href="/blog/ats-cv"')));
     }
 
+    public function test_only_admins_see_scheduled_posts_and_can_open_them()
+    {
+        $this->travelTo('2026-12-09');
+        $this->get('/scheduled')->assertRedirect('/login');
+        $this->actingAs(\App\Models\User::factory()->create())->get('/scheduled')->assertForbidden();
+        $this->get('/blog/pfe-internship-tunisia')->assertNotFound();
+
+        $this->actingAs(\App\Models\User::factory()->create(['is_admin' => true]));
+        $this->get('/scheduled')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Blog/Index')
+            ->where('scheduled', true)
+            ->where('seo.robots', 'noindex, nofollow')
+            ->where('posts.0.slug', 'pfe-internship-tunisia')
+            ->where('posts', fn ($posts) => collect($posts)->every(fn ($post) => $post['published_at'] > '2026-12-09' && !$post['draft'])));
+        $this->get('/fr/scheduled')->assertOk()->assertInertia(fn (Assert $page) => $page->where('posts.0.slug', 'stage-pfe-tunisie'));
+        $this->get('/blog/pfe-internship-tunisia')->assertOk()->assertInertia(fn (Assert $page) => $page->where('seo.robots', 'noindex, nofollow'));
+    }
+
     public function test_markdown_copy_and_rss_feed()
     {
         $this->get('/blog/how-to-find-an-internship-as-a-student.md')->assertOk()

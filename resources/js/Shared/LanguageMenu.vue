@@ -8,7 +8,7 @@ import { saveLanguage } from '@/composables/useText';
 // Shows the current language and links to this page in the other one. The button takes the text colour around it.
 // With `account` the choice is saved on the account instead (signed-in pages); `filled` is the ice button of the workspace top bar.
 const props = defineProps({ account: { type: Boolean, default: false }, filled: { type: Boolean, default: false } });
-const translatedPaths = ['/', '/about', '/contact', '/privacy', '/terms', '/blog', '/opportunities', '/opportunities/internships', '/opportunities/jobs', '/companies', '/candidates', '/login', '/register', '/forgot-password'];
+const translatedPaths = ['/', '/about', '/contact', '/privacy', '/terms', '/blog', '/opportunities', '/opportunities/internships', '/opportunities/jobs', '/companies', '/candidates', '/login', '/register', '/forgot-password', '/scheduled'];
 const page = usePage();
 const id = useId();
 const current = computed(() => (page.props.locale === 'fr' ? 'fr' : 'en'));

@@ -89,6 +89,7 @@ foreach (['' => '', 'fr' => 'fr.'] as $prefix => $name) {
         Route::get('/blog/feed.xml', [BlogController::class, 'feed'])->name('blog.feed');
         Route::get('/blog/{slug}.md', [BlogController::class, 'markdown'])->where('slug', '[a-z0-9-]+')->name('blog.markdown');
         Route::get('/blog/{slug}', [BlogController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('blog.show');
+        Route::get('/scheduled', [BlogController::class, 'scheduled'])->middleware(['auth', 'admin'])->name('blog.scheduled');
     });
 }
 

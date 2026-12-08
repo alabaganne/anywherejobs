@@ -18,16 +18,29 @@ class BlogController extends Controller
         ]);
     }
 
+    // Admins only: the blog page with the posts that are not live yet.
+    public function scheduled(Request $request)
+    {
+        $locale = $this->locale($request);
+        return Inertia::render('Blog/Index', [
+            'posts' => array_map([Blog::class, 'summary'], Blog::scheduled($locale)),
+            'scheduled' => true,
+            'seo' => [...PublicSeo::workspace(PublicSeo::forRequest($request)), 'title' => ($locale === 'fr' ? 'Articles programmés' : 'Scheduled posts').' | '.config('app.name')],
+        ]);
+    }
+
     public function show(Request $request, string $slug)
     {
-        $post = Blog::find($this->locale($request), $slug);
+        // Admins can open scheduled posts before their date.
+        $post = Blog::find($this->locale($request), $slug, (bool) $request->user()?->isAdmin());
         abort_unless($post, 404);
         $translation = Blog::translation($post);
+        $seo = PublicSeo::post($post, $translation);
         return Inertia::render('Blog/Show', [
             'post' => Arr::except($post, ['markdown']),
             'translation' => $translation ? $translation['path'] : null,
             'related' => Blog::related($post),
-            'seo' => PublicSeo::post($post, $translation),
+            'seo' => $post['published_at'] > now()->toDateString() ? PublicSeo::workspace($seo) : $seo,
         ]);
     }
 

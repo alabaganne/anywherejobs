@@ -11,7 +11,7 @@ import ClosingBanner from '@/Components/Landing/ClosingBanner.vue';
 import PageHeader from '@/Components/Ui/PageHeader.vue';
 import { guideImage } from '@/Components/Blog/guideImages';
 
-const props = defineProps({ posts: { type: Array, required: true } });
+const props = defineProps({ posts: { type: Array, required: true }, scheduled: { type: Boolean, default: false } });
 const page = usePage();
 const fr = computed(() => page.props.locale === 'fr');
 const prefix = computed(() => fr.value ? '/fr' : '');
@@ -37,7 +37,10 @@ const reset = () => { query.value = ''; category.value = ''; };
 <template>
 	<PublicLayout>
 		<div class="landing">
-			<PageHeader variant="board" title-id="guides-title" :overlap="!!posts.length" :description="text('Practical advice for your first application, your next role and everything in between.', 'Des conseils pratiques pour votre première candidature, votre prochain poste et tout ce qui se passe entre les deux.')">
+			<PageHeader v-if="scheduled" variant="board" title-id="guides-title" :overlap="!!posts.length" :description="text('Guides with a future date, soonest first. Each one goes live on its date; only admins see this page.', 'Les guides datés dans le futur, du plus proche au plus lointain. Chacun est publié à sa date ; seuls les admins voient cette page.')">
+				<template #title>{{ text('Scheduled', 'Guides') }} <span class="accent">{{ text('guides.', 'programmés.') }}</span></template>
+			</PageHeader>
+			<PageHeader v-else variant="board" title-id="guides-title" :overlap="!!posts.length" :description="text('Practical advice for your first application, your next role and everything in between.', 'Des conseils pratiques pour votre première candidature, votre prochain poste et tout ce qui se passe entre les deux.')">
 				<template #title>{{ text('A little guidance for', 'Quelques conseils pour') }} <span class="accent">{{ text('your next move.', 'votre prochaine étape.') }}</span></template>
 			</PageHeader>
 
@@ -55,7 +58,7 @@ const reset = () => { query.value = ''; category.value = ''; };
 			</div>
 
 			<section class="public-container pt-section-sm pb-section" :aria-label="text('All guides', 'Tous les guides')">
-				<p v-if="!posts.length" class="panel p-8 text-ink-deep/70">{{ text('New guides are on the way.', 'De nouveaux guides arrivent bientôt.') }}</p>
+				<p v-if="!posts.length" class="panel p-8 text-ink-deep/70">{{ scheduled ? text('No guides scheduled.', 'Aucun guide programmé.') : text('New guides are on the way.', 'De nouveaux guides arrivent bientôt.') }}</p>
 				<template v-else>
 					<p class="sr-only" role="status">{{ filtering ? text(`${filtered.length} ${filtered.length === 1 ? 'guide' : 'guides'} found`, `${filtered.length} ${filtered.length === 1 ? 'guide trouvé' : 'guides trouvés'}`) : '' }}</p>
 
