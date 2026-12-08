@@ -1,11 +1,11 @@
 ---
-title: "CV pour stage : le faire en une page, même sans expérience"
-description: "CV stage : comment faire un CV qui obtient des réponses, même sans expérience. Rubriques, langue, photo, adaptation à l'offre et erreurs à éviter."
-excerpt: "Une méthode simple pour construire un CV de stage d'une page à partir de vos cours, projets et activités, puis l'adapter à chaque offre."
+title: "CV ATS : faire un CV qui passe les filtres, même sans expérience"
+description: "CV ATS : comment faire un CV d'une page que les logiciels de recrutement lisent bien, le tester, et le remplir même sans expérience. Pour stage et emploi."
+excerpt: "Les règles d'un CV que les logiciels de tri lisent bien, un test en deux minutes, et une méthode pour remplir une page même sans expérience."
 category: Étudiants
 audience: students
 published_at: 2026-10-15
-updated_at: 2026-10-15
+updated_at: 2026-12-07
 translation: internship-cv
 draft: true
 links:
@@ -26,7 +26,27 @@ faq:
     a: "Après chaque stage, projet ou nouvelle compétence, et avant chaque période de candidatures. Gardez une version longue et raccourcissez-la pour chaque offre."
 ---
 
-Un bon CV de stage tient sur une page, annonce dès le haut le stage visé et prouve vos compétences par des projets, des cours et des activités plutôt que par des intitulés de poste. Rédigez-le dans la langue de l'offre, adaptez le premier tiers à chaque candidature et envoyez-le en PDF avec un nom de fichier clair.
+Un CV ATS est un CV que les logiciels de tri des candidatures lisent sans erreur : une seule colonne, du vrai texte, des rubriques aux noms classiques et les mots de l'offre. Pour un stage ou un premier emploi, un bon CV tient sur une page, annonce dès le haut le stage visé et prouve vos compétences par des projets, des cours et des activités plutôt que par des intitulés de poste. Rédigez-le dans la langue de l'offre, adaptez le premier tiers à chaque candidature et envoyez-le en PDF avec un nom de fichier clair.
+
+## Qu'est-ce qu'un CV ATS ?
+
+Un ATS (applicant tracking system) est le logiciel qui reçoit les candidatures et les classe avant qu'un recruteur ne les ouvre. Il lit le texte de votre CV, le range par rubriques et le compare aux mots de l'offre. Un « CV ATS » est simplement un CV que ce logiciel lit sans erreur.
+
+Les règles qui aident le logiciel :
+
+- **Une seule colonne.** Les mises en page en deux colonnes, les tableaux et les zones de texte mélangent parfois l'ordre de lecture.
+- **Du vrai texte.** Envoyez un PDF créé depuis votre logiciel, jamais un scan ou une image. Envoyez un fichier Word seulement si l'offre le demande.
+- **Des noms de rubrique classiques :** Formation, Expérience, Projets, Compétences, Langues.
+- **Les mots de l'offre,** quand ils sont vrais pour vous : « Power BI », « React », « gestion de projet ».
+- **Vos coordonnées dans le corps de la page,** pas dans l'en-tête ou le pied de page du document, que certains logiciels ignorent.
+- **Des dates au même format partout,** par exemple « 07/2025 – 09/2025 ».
+- **Pas de barres ni d'étoiles de niveau :** le logiciel ne les lit pas.
+
+## Comment tester si son CV passe un ATS ?
+
+Faites ce test en deux minutes : ouvrez votre PDF, sélectionnez tout le texte, copiez-le et collez-le dans un bloc-notes. Si tout apparaît dans le bon ordre, sans mots collés ni rubriques manquantes, un ATS pourra le lire. Ensuite, relisez l'offre et vérifiez que ses compétences clés figurent dans votre CV, avec les mêmes mots.
+
+Sur {site}, le CV fait à partir de votre profil et le CV adapté à chaque offre sont créés en PDF texte. Tous les thèmes sont sur une colonne sauf un, signalé comme moins lisible par certains ATS. Testez-les de la même façon.
 
 ## Que mettre dans un CV de stage ?
 
@@ -101,7 +121,7 @@ Adapter son CV prend dix minutes et change beaucoup de choses.
 4. Reprenez les mots de l'offre quand ils sont vrais pour vous, par exemple « Power BI » plutôt que « outil de tableaux de bord ».
 5. Supprimez les lignes qui n'aident pas cette candidature.
 
-Certaines entreprises utilisent un logiciel pour trier les CV avant qu'une personne ne les lise. Une mise en page simple, sur une colonne, avec du vrai texte et pas une image, se lit mieux par le logiciel comme par le recruteur.
+Si l'entreprise utilise un ATS, cette étape compte double : le logiciel classe les CV selon les mots de l'offre. Refaites le test du copier-coller après chaque modification.
 
 ## Quelles erreurs éviter sur un CV de stage ?
 
@@ -123,4 +143,4 @@ Certaines entreprises utilisent un logiciel pour trier les CV avant qu'une perso
 | Zéro faute | Le premier signe de sérieux |
 | Une relecture à voix haute | Repère les phrases bancales ou les mots oubliés |
 
-Ensuite, rédigez une lettre courte grâce à notre guide de la [lettre de motivation pour un stage PFE](/fr/blog/lettre-de-motivation-stage-pfe). Pour savoir quand et où postuler, lisez le [guide du stage PFE](/fr/blog/stage-pfe-tunisie) ou celui du [stage d'été](/fr/blog/stage-ete-tunisie), puis parcourez les [stages sur {site}](/fr/opportunities/internships). Avant votre premier appel, entraînez-vous avec nos [questions d'entretien de stage](/fr/blog/entretien-de-stage-questions).
+Ensuite, rédigez une lettre courte grâce à notre guide de la [lettre de motivation de stage](/fr/blog/lettre-de-motivation-stage). Pour savoir quand et où postuler, lisez le [guide du stage PFE](/fr/blog/stage-pfe-tunisie) ou celui du [stage d'été](/fr/blog/stage-ete-tunisie), puis parcourez les [stages sur {site}](/fr/opportunities/internships). Avant votre premier appel, entraînez-vous avec nos [questions d'entretien d'embauche](/fr/blog/entretien-d-embauche-questions).

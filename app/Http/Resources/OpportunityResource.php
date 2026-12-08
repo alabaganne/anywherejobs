@@ -50,6 +50,8 @@ class OpportunityResource extends JsonResource
             'application_mode' => $this->application_mode,
             // Visitors sign up before they go to the employer's page.
             'application_url' => $user ? $this->application_url : null,
+            'shared' => $this->origin === 'native' && $this->application_mode === 'external',
+            'shared_by_me' => $user && $this->posted_by_id === $user->id,
             'publication_status' => $this->publication_status,
             'status' => $this->status,
             'closing_at' => \App\Support\Locale::date($this->closing_at),

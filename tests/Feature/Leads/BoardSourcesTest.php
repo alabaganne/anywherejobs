@@ -26,7 +26,7 @@ class BoardSourcesTest extends TestCase
         $this->travelTo(Carbon::parse('2026-10-25 10:00:00', 'UTC'));
         SourceHttp::$resolveUsing = fn () => ['93.184.216.34'];
         Field::create(['name' => 'Web Development']);
-        config(['importer.scope' => null]);
+        config(['importer.scope' => null, 'importer.tunisia_only' => false]);
         $this->body = str_repeat('You will build React and TypeScript features for our customers with a small team. ', 3);
     }
 

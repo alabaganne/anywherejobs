@@ -1,8 +1,8 @@
 # Keyword and competitor research for the Tunisia job board
 
-Research done on **28 November 2026**. Every number below was read that day in Ahrefs (Site Explorer and Keywords Explorer, country set to Tunisia). Nothing is estimated by hand; sums are plain additions of Ahrefs numbers and are marked as sums.
+Two rounds of research. The **7 December 2026 update** comes first: Google numbers bought from DataForSEO, covering employers, freelance and remote work, work abroad, Arabic, English, France and a blog plan. The **28 November 2026 study** follows it, from "Summary (28 November)" on: every number there was read that day in Ahrefs (Site Explorer and Keywords Explorer, country set to Tunisia). Nothing is estimated by hand; sums are plain additions and are marked as sums.
 
-How to read it:
+How to read the 28 November part:
 
 - **Searches** = searches a month in Tunisia. **★** marks 1,000 or more.
 - **Difficulty** = Ahrefs keyword difficulty (0 to 100). It only says how many links the ranking pages have. It does not say who ranks.
@@ -13,7 +13,224 @@ How to read it:
 
 **Limit hit:** the Ahrefs account (Starter plan) reached its monthly credit limit part way through. Keywords Explorer stopped; it resets on **28 December 2026**. What could not be checked is listed at the end. Ahrefs also says it will change its domain rating model on 1 December 2026, so those scores may move.
 
-## Summary
+## Update, 7 December 2026: Google numbers, employers, abroad and France
+
+Bought from DataForSEO on 7 December 2026 for about $1.55:
+
+- the keywords eight Tunisian sites rank for in Google Tunisia (Tanitjobs, Keejob, Optioncarriere, Tunisietravail, Emploitunisie, ANETI, paie-tunisie.com, stage.tn), about 7,500 rows;
+- Google keyword ideas for employer, job seeker, Arabic, abroad and IT seeds in Tunisia, and for "hire in Tunisia" seeds in France;
+- Google volumes and difficulty for about 300 more phrasings, found through Google's free search suggestions;
+- the Google top 10 for 75 searches in Tunisia and 16 in France (snapshots from 2026, mostly mid-year).
+
+Everything bought is saved in `~/claude-memory/keywords/`: `raw/2026-12-07-lebonposte-*`, `serps/TN/`, `serps/FR/`, every keyword row in `volumes.jsonl`, and a short note in `notes/2026-12-07-lebonposte-keywords.md`. Look there before buying again.
+
+How to read this part:
+
+- **TN** = Google searches a month in Tunisia (Keyword Planner numbers). Google puts close spellings in one group and gives each the group's number: "freelance tunisie", "freelancer tunisie" and "tunisie freelance" all show 6,600, and that is one group, not three. Never add them up.
+- Google's numbers for Tunisia run 2 to 4 times higher than Ahrefs' ("offre d'emploi sousse": Google 8,100, Ahrefs 2.1K). Use them to rank keywords against each other; Ahrefs is the better guess of real visits. Ahrefs numbers are in brackets where we have them.
+- **Diff.** = DataForSEO difficulty (0 to 100). It reads lower than Ahrefs. "Who ranks now" (the Google top 10 in Tunisia) matters more.
+- **FR** = Google searches a month in France.
+
+### What changed
+
+1. **Employers barely search for job sites.** In Tunisia "publier une offre d'emploi" gets about 10 searches a month, "recruter" 70, "cvthèque tunisie" 110, "site de recrutement tunisie" 140. In France, "publier une offre d'emploi gratuitement" is 70. Direct contact and ads will bring employers, not these searches.
+2. **What employers do search is payroll and HR paperwork, and small Tunisian payroll sites own it.** jours fériés tunisie 2026 (5,400), smig tunisie (2,900), fiche de paie (2,400), attestation de travail (2,400), auto entrepreneur tunisie (1,900), salaire brut net (1,300), contrat de travail (1,000), contrat CIVP (1,000), simulateur paie tunisie (720). paie-tunisie.com is first for almost all of them; the rest of page 1 is smartpaie.tn, humanforcetunisie.com, lucapacioli.com.tn and samasys.com. Difficulty is 0 nearly everywhere. These pages reach company owners, HR staff and accountants, the people who post roles. Each should end with "Post a role for free". This is the search route to Tanitjobs' clients.
+3. **Freelance and online work is the biggest open job seeker topic.** freelance tunisie (6,600, difficulty 0), travail en ligne tunisie (720), télétravail tunisie (720), remote jobs (1,000), remote jobs tunisia (480), paypal tunisie (720), upwork tunisie (320). Tanitjobs only ranks 5th to 9th, with its remote hub. Le Bon Poste's remote roles open to Tunisia fit it exactly.
+4. **English searches are bigger than Ahrefs showed:** jobs in tunisia, jobs tunisia, job tunisia (one group, 3,600, difficulty 28), average salary in tunisia (590), english speaking jobs in tunisia (210). No Tunisian board has real English pages.
+5. **Work abroad has room:** ausbildung en allemagne (480, difficulty 0, small sites rank), contrat de travail en france (480), travailler en france (480), contrat de travail en italie (320), offre d'emploi italie pour étranger (210). These match roles abroad open to people from Tunisia, but pages need real listings. "ausbildung" alone (5,400) is too hard (difficulty 70).
+6. **Arabic templates are wide open:** شهادة عمل (work certificate, 880), مطلب شغل (application letter, 720), استقالة (resignation, 480), سيرة ذاتية (CV, 390), عقد عمل (work contract, 260). Page 1 is Pinterest, Scribd, Facebook and tiny sites.
+7. **Several draft posts aim at words nobody searches.** "premier emploi jeune diplômé", "entretien de stage", "cv pour stage", "trouver un stage" and "plateforme de stage" show fewer than 10 searches a month. They need new main keywords before they go live (see Blog plan).
+8. **France is a bonus, not a market.** French employers don't search for people in Tunisia (recruter en tunisie 20, développeur tunisie 10, offshore tunisie 10). French searches for student and work documents are huge (rapport de stage 12,100, fiche de poste 9,900, remote job 9,900, lettre de motivation stage 6,600, page de garde rapport de stage 3,600), but L'Étudiant, Scribbr, Canva and Hellowork hold page 1. Our French guides for Tunisia will pick up some French visits on the side. Easy French wins: salaire moyen tunisie (1,000 in France) and smig tunisie (320), where small sites rank.
+
+### Top targets, by searches
+
+Volume first, then difficulty and who ranks. Brand names, public exams and city pages are left out (cities are covered further down; Google gives offre d'emploi tunis 8,100, sousse 8,100, sfax 6,600).
+
+| # | Keyword | TN | Diff. | Who ranks now | For | Page |
+|---|---|---|---|---|---|---|
+| 1 | freelance tunisie (also freelancer tunisie, tunisie freelance) | 6,600 | 0 | freelances.tn, tanitjobs.com, LinkedIn, freelancer.com, Facebook | Job seekers | Guide plus remote roles |
+| 2 | jours fériés tunisie 2026 | 5,400 | 0 | paie-tunisie.com, demarches.tn, Facebook, publicholidays.africa | Employers and staff | Guide, updated each year |
+| 3 | jobs in tunisia (jobs tunisia, job tunisia) | 3,600 | 28 | tanitjobs.com, tunisietravail.net, tunijobs.com, keejob.com, emploitunisie.com, bayt.com | Job seekers, English | English jobs page |
+| 4 | smig tunisie (2026) | 2,900 | 0 | paie-tunisie.com, humanforcetunisie.com, smartpaie.tn, jurisitetunisie.com, ins.tn | Employers and staff | Guide |
+| 5 | fiche de paie (fiche de paie tunisie 1,300) | 2,400 | 7 | paie-tunisie.com, humanforcetunisie.com, samasys.com, lucapacioli.com.tn | Employers | Template and guide |
+| 6 | attestation de travail | 2,400 (2.7K) | 1 | code.travail.gouv.fr, paie-tunisie.com, legalstart.fr, legalplace.fr, Scribd | Employers and staff | Template, Word and PDF, French and Arabic |
+| 7 | auto entrepreneur tunisie | 1,900 | 0 | autoentrepreneur.tn, emploi.nat.tn, flouci.com, finco.tn | Freelancers | Guide |
+| 8 | rapport de stage | 1,600 (2.5K) | 0 | L'Étudiant, Scribd, Canva, Scribbr | Students | Update the PFE report post |
+| 9 | salaire brut net (tunisie 1,000) | 1,300 | 0–28 | paie-tunisie.com, humanforcetunisie.com, smartpaie.tn, talent.com | Employers and staff | Calculator |
+| 10 | contrat CIVP (civp 880, sivp 320) | 1,000 | 0 | emploi.nat.tn, emploi.gov.tn, paie-tunisie.com, proservy.com, idaraty.tn | Employers and graduates | Update the SIVP post |
+| 11 | contrat de travail | 1,000 (1.4K) | 29 | French state sites, paie-tunisie.com, emploi.gov.tn | Employers | CDI and CDD templates, guide |
+| 12 | pfe | 1,000 (500) | 0 | Slideshare, pfe.esprit.tn, school sites, Scribd | Students | PFE guide |
+| 13 | attestation de stage | 1,000 (1.7K) | 0 | Le Figaro, Scribd, French ministry, Canva | Students and employers | Template |
+| 14 | عروض شغل في تونس | 1,000 | 6 | emploi.nat.tn, Facebook, kedma.tn, bayt.com, almehan.tn | Job seekers, Arabic | Arabic jobs page |
+| 15 | remote jobs, remote job | 1,000 | 12–25 | remote.com, LinkedIn, jobgether.com, weworkremotely.com | Job seekers | Remote roles page |
+| 16 | salaire moyen tunisie (FR 1,000) | 1,000 (900) | 0 | deel.com, luko.eu, humanforcetunisie.com, paie-tunisie.com, tanitjobs.com | Both | Salary guide using pay from our listings |
+| 17 | candidature spontanée | 880 | 0 | Bank and company careers pages, France Travail | Job seekers | Guide and letter template |
+| 18 | شهادة عمل | 880 | 0 | Pinterest, Scribd, madrassatii.tn, Facebook | Employers and staff | Arabic template |
+| 19 | offre d'emploi chauffeur | 880 (200) | 0 | optioncarriere.tn, tanitjobs.com, keejob.com | Job seekers | Role page, once there are listings |
+| 20 | ingénieur informatique | 720 (900) | 0 | tanitjobs.com, esprit.tn, studi.com, hellowork.com | Job seekers | IT roles page |
+| 21 | travail en ligne tunisie | 720 (400) | 10 | optioncarriere.tn, Indeed, tanitjobs.com, Jooble | Job seekers | Same as #1 |
+| 22 | télétravail tunisie | 720 (200) | 0 | tanitjobs.com, optioncarriere.tn, Indeed, Jooble, keejob.com | Job seekers | Update the télétravail post |
+| 23 | simulateur paie tunisie | 720 | 0 | paie-tunisie.com, samasys.com, humanforcetunisie.com, lucapacioli.com.tn, diwan.tn | Employers | Same calculator as #9 |
+| 24 | cv ats (FR 18,100) | 720 (800) | 6 | enhancv.com, Canva, moncvparfait.fr, cvdesignr.com, Zety | Job seekers | CV check (AI feature) |
+| 25 | lettre de démission | 720 | 6 | service-public.fr, legalplace.fr, code.travail.gouv.fr, hellowork.com | Staff | Template with Tunisian rules |
+| 26 | مطلب شغل | 720 | 0 | mektabeti.com, Scribd, emploi.nat.tn, Facebook | Job seekers | Arabic template |
+| 27 | paypal tunisie | 720 | 11 | paypal.com, news sites, Reddit, Facebook | Freelancers | Section of #1 |
+| 28 | offre d'emploi comptable | 590 (150) | 0 | tanitjobs.com, optioncarriere.tn, comptajobs.tn | Job seekers | Role page, once there are listings |
+| 29 | average salary in tunisia | 590 | 0 | Reddit, remotepeople.com, employsome.com, tradingeconomics.com | Both, English | English salary guide |
+| 30 | ausbildung en allemagne | 480 | 0 | make-it-in-germany.com, mtravelbusiness.com, boosteno.com, malagasy-de.com | Job seekers | Abroad guide |
+| 31 | contrat de travail en france | 480 | 9 | Indeed, French state sites | Job seekers | Abroad guide |
+| 32 | alternance tunisie | 480 (300) | 0 | Indeed, alternance.tn, tanitjobs.com, esprit.tn | Students | Alternance page |
+| 33 | attestation de salaire | 480 | 0 | paie-tunisie.com, cnss.tn, ameli.fr | Employers and staff | Template |
+| 34 | recrutement tunisie, recruter en tunisie | 480 each | 18, 28 | recruter.tn, tanitjobs.com, tunisietravail.net, keejob.com | Employers | Employer page |
+| 35 | استقالة | 480 | 0 | qoyod.com, daftra.com (Gulf accounting sites), Wikipedia | Staff | Arabic template |
+| 36 | page de garde rapport de stage (FR 3,600) | 390 (600) | 0 | Canva, Scribbr, Pinterest | Students | Template |
+| 37 | stage pfe | 390 (200) | 0 | hi-interns.com, tanitjobs.com, Facebook, optioncarriere.tn | Students | PFE guide |
+| 38 | سيرة ذاتية | 390 | 27 | Canva, small Arabic CV sites | Job seekers | Arabic CV page |
+| 39 | congé maternité tunisie | 320 | 0 | paie-tunisie.com, smartpaie.tn, pist.tn | Employers and staff | Guide |
+| 40 | demande de congé (FR 1,600) | 320 (700) | 0 | French and Luxembourg sites | Staff | Template |
+
+Not worth a page: déclaration cnss (1,600: people want cnss.tn), carte technologique (720: bank pages), augmentation salaire 2026 tunisie (880: news), attestation de non boursier (1,900: a university form), un jobs tunisia (1,600: UN sites), job bank canada (1,900: Canada's own site), ausbildung (5,400, difficulty 70), cv professionnel (3,600) and cv gratuit (2,900) (CV builders, difficulty 39 to 55), lettre de motivation (3,600, difficulty 23, French media).
+
+### Employers
+
+| Keyword | TN | Diff. | Note |
+|---|---|---|---|
+| jours fériés tunisie 2026 | 5,400 | 0 | Every year. paie-tunisie.com 1st |
+| smig tunisie | 2,900 | 0 | smig tunisie 2026 is in the same group |
+| fiche de paie | 2,400 | 7 | fiche de paie tunisie 1,300 |
+| attestation de travail | 2,400 | 1 | attestation de travail tunisie 320, modèle attestation de travail 260 |
+| salaire brut net | 1,300 | 28 | salaire brut net tunisie 1,000, difficulty 0 |
+| contrat de travail | 1,000 | 29 | contrat cdi 480, contrat cdi tunisie 210, contrat de travail tunisie 170, contrat cdd tunisie 50 |
+| contrat civp | 1,000 | 0 | civp 880, sivp 320, contrat karama 260 |
+| simulateur paie tunisie | 720 | 0 | calcul salaire net tunisie 480 |
+| attestation de salaire | 480 | 0 | |
+| recrutement tunisie, recruter en tunisie | 480 each | 18, 28 | Boards rank; recruter.tn is 1st for the second |
+| congé maternité tunisie | 320 | 0 | congé paternité tunisie 210 |
+| taux cnss tunisie 2026, cotisation cnss | 210 each | 0 | |
+| code du travail tunisie | 140 | 0 | |
+| fiche de poste | 140 (FR 9,900) | 0 | An AI "write my job post" tool fits here |
+| site de recrutement tunisie | 140 | 31 | |
+| cvthèque tunisie | 110 | 0 | |
+| indemnité de licenciement tunisie | 70 | 0 | |
+| recruter | 70 | – | |
+| cabinet de recrutement | 30 | – | |
+| publier offre d'emploi, recruter un stagiaire, logiciel rh | 10 each | – | |
+
+SMIG amounts, CNSS rates and public holidays change every year. They must come from the official texts (JORT, cnss.tn, emploi.gov.tn), with the source and date on the page.
+
+### Job seekers: freelance, remote and abroad
+
+| Keyword | TN | Diff. | Note |
+|---|---|---|---|
+| freelance tunisie | 6,600 | 0 | One group with freelancer tunisie, tunisie freelance, freelance en tunisie |
+| freelance | 4,400 | 19 | |
+| auto entrepreneur tunisie | 1,900 | 0 | The status freelancers register under |
+| remote jobs, remote job | 1,000 | 12–25 | |
+| télétravail | 880 | 0 | télétravail tunisie 720 |
+| travail en ligne tunisie | 720 | 10 | travailler en ligne tunisie 720 |
+| paypal tunisie | 720 | 11 | compte en devise tunisie 320, payoneer tunisie 210 |
+| remote jobs tunisia | 480 | 0 | |
+| upwork tunisie | 320 | 2 | Upwork owns page 1: a section, not a page |
+| english speaking jobs in tunisia | 210 | 0 | |
+| ausbildung en allemagne | 480 | 0 | ausbildung tunisie 210, ausbildung in germany 390 (difficulty 24) |
+| contrat de travail en france | 480 | 9 | travailler en france 480 (difficulty 17) |
+| contrat de travail en italie | 320 | 0 | offre d'emploi italie pour étranger 210 |
+| salaire infirmier en allemagne | 210 | 0 | Outside IT |
+| travailler au canada | 170 | 22 | contrat de travail canada 140 |
+| offre d'emploi à l'étranger | 140 | 11 | emploi à l'étranger 50 |
+
+### Job seekers: Arabic and English
+
+| Keyword | TN | Diff. | Note |
+|---|---|---|---|
+| jobs in tunisia (job tunisia, jobs tunisia, tunisia jobs) | 3,600 | 28 | |
+| عروض شغل في تونس | 1,000 | 6 | |
+| شهادة عمل | 880 | 0 | |
+| عروض شغل | 720 | 15 | |
+| مطلب شغل | 720 | 0 | |
+| بحث عن عمل | 590 | 6 | |
+| عروض شغل بدون شهادة في تونس | 590 | 8 | Jobs with no diploma, outside IT |
+| average salary in tunisia | 590 | 0 | |
+| استقالة | 480 | 0 | |
+| سيرة ذاتية | 390 | 27 | |
+| عقد عمل | 260 | 0 | |
+
+### France
+
+| Keyword | FR | Diff. | Who ranks in France |
+|---|---|---|---|
+| lettre de motivation | 165,000 | 31 | Too hard |
+| lettre de démission | 60,500 | 9 | service-public.fr, legalplace.fr (French rules; ours would be Tunisian) |
+| cv ats | 18,100 | 4 | enhancv.com, Canva, moncvparfait.fr |
+| rapport de stage | 12,100 | 0 | L'Étudiant, Scribbr, Canva, Scribd |
+| fiche de poste | 9,900 | 0 | France Travail, HR sites |
+| remote job | 9,900 | 0 | Welcome to the Jungle, Indeed, remotefr.com |
+| lettre de motivation stage | 6,600 | 0 | Société Générale, Hellowork, studentjob.fr |
+| rapport de stage exemple | 6,600 | 0 | Same as rapport de stage |
+| page de garde rapport de stage | 3,600 | 0 | Canva, Scribbr, Compilatio |
+| offre d'emploi télétravail | 2,900 | 2 | Hellowork, Indeed |
+| cv étudiant | 2,400 | 0 | Ouest-France, cv.fr, Canva |
+| attestation de stage | 1,900 | 0 | service-public.fr, legal template sites |
+| remerciement rapport de stage | 1,900 | 0 | L'Étudiant, Adobe, mystudies.com |
+| pfe | 1,900 | 0 | Wikipedia, schools |
+| demande de congé | 1,600 | 0 | Le Figaro, Hellowork, Legalstart |
+| salaire moyen tunisie | 1,000 | 0 | deel.com, journaldunet.com, okvoyage.com, combien-coute.net: winnable |
+| introduction rapport de stage | 880 | 0 | L'Étudiant, Hellowork |
+| smig tunisie | 320 | 0 | paie-tunisie.com, humanforcetunisie.com: winnable |
+| freelance tunisie | 90 | – | |
+| centre d'appel tunisie | 70 | 2 | |
+| recruter en tunisie, recrutement tunisie | 20 | – | |
+| développeur tunisie, offshore tunisie, nearshore tunisie | 10 | – | |
+
+France pays off only through French pages we'd write for Tunisia anyway (internship report, internship letter, salaries). Don't write France-only pages.
+
+### Blog plan
+
+Existing posts and the keyword each should go after. Done on 7 December 2026 for the seven drafts marked "Done", which also got new slugs (old slug in brackets); they are still drafts to review before publishing.
+
+| Post (French slug) | Aims at now | Searches | Change |
+|---|---|---|---|
+| stage-pfe-tunisie (draft) | stage pfe | stage pfe 390, pfe 1,000 | Done. Put "2027" in the title (PFE searches already say 2027) and link the PFE roles |
+| rapport-de-stage-pfe (was rapport-de-stage-soutenance-pfe, draft) | rapport de stage pfe | rapport de stage 1,600 (FR 12,100), rapport pfe 390 | Done: "Rapport de stage PFE : plan, exemples et soutenance", with thank-you, introduction and conclusion examples. A Word template to download is still to do |
+| contrat-civp-tunisie (was contrat-sivp-tunisie, draft) | contrat sivp | contrat civp 1,000, civp 880, sivp 320, contrat karama 260 | Done: leads with CIVP and adds the Karama contract from idaraty.tn |
+| teletravail-depuis-la-tunisie (draft) | télétravail depuis la tunisie | télétravail tunisie 720, travail en ligne tunisie 720, remote jobs tunisia 480 | Done: "Télétravail et travail en ligne depuis la Tunisie", with a table of the four kinds of online work |
+| lettre-de-motivation-stage (was lettre-de-motivation-stage-pfe, draft) | lettre de motivation stage pfe | lettre de motivation stage 50 (FR 6,600) | Done: "Lettre de motivation stage : exemples PFE, été et alternance". Most visits would come from France |
+| cv-ats (was cv-pour-stage, draft) | cv pour stage | fewer than 10 | Done: "CV ATS : faire un CV qui passe les filtres, même sans expérience" (cv ats 720, FR 18,100), with the rules and a copy-and-paste test |
+| entretien-d-embauche-questions (was entretien-de-stage-questions, draft) | entretien de stage | fewer than 10 | Done: "Entretien d'embauche : les questions posées et quoi répondre" (260, difficulty 33; FR "questions à poser en entretien" 720) |
+| stage-ete-tunisie (draft) | stage d'été | stage d'été tunisie 210 | Keep |
+| stage-informatique-tunisie (draft) | stage informatique tunisie | 50 | Keep, low priority. Link it from an IT roles page aimed at "ingénieur informatique" (720) |
+| premier-emploi-jeune-diplome-tunisie (draft) | premier emploi | fewer than 10 | Low priority. Move its useful parts into the CIVP post and the "candidature spontanée" post |
+| recruter-des-stagiaires-plus-vite (live) | recruter des stagiaires | 10 | Rewrite as the employer page for "recruter en tunisie" and "recrutement tunisie" (480 each): post a role for free, sort applicants |
+| trouver-un-stage-etudiant, conseils-candidature-stage, bonne-plateforme-de-stage, comparer-des-offres-emploi, verifier-eligibilite-offre-remote-tunisie (live) | – | fewer than 10 | Leave them. Link them from the guides above; no more time on them |
+
+New posts, one every 2 days, in this order (searches first, then how open page 1 looks):
+
+| # | Post (French title) | Main keywords | TN | Brings |
+|---|---|---|---|---|
+| 1 | Freelance en Tunisie : statut, plateformes et paiement | freelance tunisie, auto entrepreneur tunisie, paypal tunisie, upwork tunisie | 6,600, 1,900, 720, 320 | Job seekers |
+| 2 | Jours fériés en Tunisie 2026 et 2027 | jours fériés tunisie 2026 | 5,400 | Employers and staff |
+| 3 | SMIG Tunisie 2026 : montants pour 40 h et 48 h | smig tunisie | 2,900 (FR 320) | Employers and staff |
+| 4 | Attestation de travail : modèle Word et PDF, with an Arabic شهادة عمل version | attestation de travail, شهادة عمل | 2,400, 880 | Employers |
+| 5 | Fiche de paie en Tunisie : modèle et lecture ligne par ligne | fiche de paie, fiche de paie tunisie | 2,400, 1,300 | Employers |
+| 6 | Salaire brut en net en Tunisie : calculateur | salaire brut net tunisie, simulateur paie tunisie, calcul salaire net tunisie | 1,000, 720, 480 | Employers and staff. Needs a small calculator |
+| 7 | Jobs in Tunisia (English) | jobs in tunisia, english speaking jobs in tunisia | 3,600, 210 | Job seekers. More a listing page than a post |
+| 8 | Salaire moyen en Tunisie par métier, with an English version | salaire moyen tunisie, average salary in tunisia | 1,000, 590 (FR 1,000) | Both. Use the pay shown on our own listings, with the count |
+| 9 | Contrat de travail en Tunisie : CDI, CDD et CIVP, modèles | contrat de travail, contrat cdi, contrat de travail tunisie | 1,000, 480, 170 | Employers |
+| 10 | Candidature spontanée : lettre et email à copier | candidature spontanée | 880 | Job seekers |
+| 11 | عروض شغل في تونس (Arabic jobs page) | عروض شغل في تونس, عروض شغل, بحث عن عمل | 1,000, 720, 590 | Job seekers. Needs Arabic pages |
+| 12 | مطلب شغل : نموذج (Arabic application letter) | مطلب شغل | 720 | Job seekers |
+| 13 | Lettre de démission : modèle et préavis en Tunisie, with an Arabic استقالة version | lettre de démission, استقالة | 720, 480 | Staff |
+| 14 | Attestation de stage : modèle | attestation de stage | 1,000 (FR 1,900) | Students and employers |
+| 15 | Ausbildung en Allemagne depuis la Tunisie | ausbildung en allemagne, ausbildung tunisie | 480, 210 | Job seekers abroad |
+| 16 | Travailler en France ou en Italie depuis la Tunisie : contrat et visa | contrat de travail en france, travailler en france, contrat de travail en italie | 480, 480, 320 | Job seekers abroad |
+| 17 | Attestation de salaire : modèle | attestation de salaire | 480 | Employers |
+| 18 | Congé maternité et paternité en Tunisie | congé maternité tunisie, congé paternité tunisie | 320, 210 | Employers and staff |
+| 19 | Page de garde de rapport de stage : modèles | page de garde rapport de stage | 390 (FR 3,600) | Students |
+| 20 | Demande de congé : modèle | demande de congé | 320 (FR 1,600) | Staff |
+
+Every employer post ends with one clear line: post a role on Le Bon Poste for free. Every job seeker post links to the matching roles. Templates beat what ranks now only as real Word and PDF files with Tunisian wording. Posts 7 and 11 need English and Arabic listing pages; the city, internship and company pages in the page plan below still stand.
+
+## Summary (28 November)
 
 1. **Tanitjobs is strong on its name, not on links.** Domain rating 37, about 1.2K linking sites, about 52.5K search visits a month from Tunisia. 60% of that is people typing its name ("tanitjob" alone is 18K searches). Search visits that don't use its name: about 21K a month.
 2. **The market is small.** The biggest job search that isn't a brand name is 2.3K a month ("offre d'emploi"). Brand names are far bigger: tanitjob 18K, aneti 16K, keejob 15K. Winning here means becoming a name people type, not only ranking pages.
@@ -387,7 +604,7 @@ Not checked at all: smig tunisie, salaire tunisie, entretien d'embauche. Only "h
 
 ## Keywords: employers
 
-Search numbers for the employer seeds were not checked (the credit limit hit before them). What Google shows:
+Search numbers for the employer seeds were not checked on 28 November (the credit limit hit before them); they are in the 7 December update above. What Google showed on 28 November:
 
 | Search | Who ranks now (Google) | Reading |
 |---|---|---|
@@ -592,18 +809,18 @@ Only the first 50 by domain rating could be read.
 
 1. **IT only or all jobs?** Search says all jobs: about 10,100 searches a month for the city terms against about 2,500 for IT terms. A general board with a strong IT section is the middle road.
 2. **Where do the Tunisian listings come from?** The current rules stop imports from Tanitjobs, Keejob and every `.tn` site. City, internship and company pages need real roles in Tunisia. This decides how much of the plan can start.
-3. **Name and domain.** A keyword in the domain helps here (emploitunisie.com, stage.tn, alternance.tn). lebonposte.tn would not get that. Is a `.tn` domain with a brand name still the choice?
+3. **Name and domain.** Decided: the domain is lebonposte.tn (owner, 7 December 2026), with no keyword in it. A keyword in the domain helps here (emploitunisie.com, stage.tn, alternance.tn), so the brand has to be built.
 4. **French as the main language?** Today English is the default and French sits under `/fr`. For Tunisia, should French be the default, with English and Arabic beside it?
 5. **Arabic.** Add an Arabic page, or a full Arabic site? The search is there (عروض شغل 800) and the big boards have nothing.
 6. **Public exams.** In or out? My reading: out for now.
 7. **Template pages.** Attestation de travail and the like are not job listings. Are they wanted on the site? They are the largest easy searches found.
 8. **The 2-day rule and city pages.** City pages share one template. Does each count as a new page (one every 2 days), or can they go out in small groups?
-9. **Tunisia in the copy.** AGENTS.md says public copy must not frame the site around Tunisia. That rule would be reversed.
-10. **Ahrefs credits.** The Starter plan ran out today. Wait for the reset on 28 December 2026, or upgrade to finish sooner?
+9. **Tunisia in the copy.** Decided: public copy is Tunisia first (owner, 7 December 2026, see AGENTS.md).
+10. **Ahrefs credits.** The Starter plan ran out on 28 November and resets on 28 December 2026. The 7 December update used DataForSEO instead.
 
 ## Not checked
 
-Stopped by the Ahrefs credit limit:
+Stopped by the Ahrefs credit limit on 28 November. The 7 December update has since checked, with Google numbers: salaire, smig tunisie, calcul salaire net tunisie, entretien d'embauche, emploi informatique, télétravail, freelance, travail à distance, emploi à l'étranger, travailler en France, en Allemagne, au Canada, publier offre d'emploi, déposer une offre d'emploi, site de recrutement tunisie, cabinet de recrutement tunisie, cvthèque and the keyword lists of Keejob, Optioncarriere, Tunisietravail, Emploitunisie and ANETI. The list as it stood:
 
 - Keyword lists for these seeds: salaire, salaire tunisie, smig tunisie, calcul salaire net tunisie, entretien d'embauche, emploi informatique, télétravail, freelance, travail à distance, emploi à l'étranger, travailler en France, en Allemagne, au Canada, publier offre d'emploi, déposer une offre d'emploi, site de recrutement tunisie, cabinet de recrutement tunisie, cvthèque, recruter, وظائف تونس, خدمة, مناظرات. Where numbers appear above for these topics, they come from Tanitjobs' or a rival's keyword list.
 - Hard head terms from Keywords Explorer itself. The head terms above come from Tanitjobs' keyword list.

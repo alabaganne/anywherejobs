@@ -36,7 +36,7 @@ class OpportunityImportTest extends TestCase
         parent::setUp();
         $this->travelTo(Carbon::parse('2026-10-15 10:00:00', 'UTC'));
         SourceHttp::$resolveUsing = fn () => ['93.184.216.34'];
-        config(['importer.csv_path' => sys_get_temp_dir().'/opportunities-test-'.uniqid().'.csv']);
+        config(['importer.csv_path' => sys_get_temp_dir().'/opportunities-test-'.uniqid().'.csv', 'importer.tunisia_only' => false]);
         Field::create(['name' => 'Web Development']);
         // Most tests here cover other rules with any kind of title; the scope tests turn it back on.
         config(['importer.scope' => null]);

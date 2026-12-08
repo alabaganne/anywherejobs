@@ -1,11 +1,11 @@
 ---
-title: "Internship cover letter for a PFE: structure and example"
-description: "How to write a PFE internship cover letter: the right length, a simple structure, a full example, the application email and the mistakes to avoid."
-excerpt: "A short structure and a ready-to-adapt example to apply for a PFE internship by letter or by email."
+title: "Internship cover letter: PFE, summer and work-study examples"
+description: "Internship cover letter: the right length, a simple structure, examples for a PFE and a summer internship, the email to send and mistakes to avoid."
+excerpt: "A short structure and ready-to-adapt examples to apply for a PFE, a summer internship or a work-study role."
 category: Students
 audience: students
 published_at: 2026-10-15
-updated_at: 2026-10-15
+updated_at: 2026-12-07
 translation: internship-cover-letter
 draft: true
 links:
@@ -24,21 +24,21 @@ faq:
     a: "Send a short one anyway, or write a strong email body. It is a chance to explain why the topic interests you, and it can set you apart."
 ---
 
-A PFE cover letter should fit well under one page, about 250 to 350 words, and answer three questions: which PFE you want and when, why this company and this topic, and what proof you bring. End with your dates and a clear request for an interview. The same structure works for the email you send with your CV.
+An internship cover letter, for a PFE or a summer internship, should fit well under one page, about 250 to 350 words, and answer three questions: which PFE you want and when, why this company and this topic, and what proof you bring. End with your dates and a clear request for an interview. Below you will find a full PFE example, a short summer internship example and what to change for a work-study role. The same structure works for the email you send with your CV.
 
-## Do you still need a cover letter for a PFE internship?
+## Do you still need a cover letter for an internship?
 
 Often, yes. Many PFE offers and company PFE books ask for a CV and a cover letter. Even when they do not, the email you send is read like a letter.
 
 A short, specific letter helps a recruiter choose between two similar CVs. It also shows that you read the topic.
 
-## How long should a PFE cover letter be?
+## How long should an internship cover letter be?
 
 Keep it to three or four short paragraphs. If you write it directly in the email body, make it even shorter: around 120 to 180 words.
 
 Recruiters read many applications for one topic. A letter they can read in one minute has a better chance than a full page of general sentences.
 
-## What structure works for a PFE cover letter?
+## What structure works for an internship cover letter?
 
 1. **Header.** Your name and contact details, the date, the company and, if you know it, the person's name.
 2. **Subject line.** « Application for the PFE internship [topic or reference] – from [month and year] ».
@@ -123,6 +123,20 @@ Example body:
 
 Make it shorter. Say what type of internship your school requires, your dates, and what you want to learn. Reliability and curiosity matter more than technical proof. Our [summer internship guide](/blog/summer-internship-tunisia) covers the timing.
 
+A summer internship cover letter example:
+
+> Dear Sir or Madam,
+>
+> I am a second-year computer science student at [school], looking for a [length] summer internship between [date] and [date], as my school requires. [Company] interests me because [a precise reason: a product, a tool, a project]. In class I built [project] with [tool], and I would like to see how these tools are used in a real team.
+>
+> My school will send you the internship agreement as soon as you agree. Thank you for your time; I am happy to talk whenever suits you.
+>
+> [First name Last name] · [Phone] · [Email]
+
+### For a work-study role (alternance)
+
+Keep the same structure and add what matters to the employer: the degree you are preparing, the schedule your school sets (time at work and time in class), the start date and the length of the contract. Show you can handle both at once, for example with a job or a project you ran during your studies. [Work-study offers](/opportunities/internships?program_type=apprenticeship) are listed with internships.
+
 ### For a spontaneous application
 
 Name the team you want to join and suggest one or two topic ideas linked to the company's work. It shows initiative and makes the reply easier.
@@ -133,4 +147,4 @@ Quote the topic title and reference exactly. Some companies post dozens of topic
 
 ## What should you do after sending it?
 
-Pair the letter with a one-page CV: our guide on the [internship CV](/blog/internship-cv) shows how to build it. Our [PFE internship guide](/blog/pfe-internship-tunisia) explains how and when to follow up. Then get ready with our list of [internship interview questions](/blog/internship-interview-questions), and keep browsing [PFE internships](/opportunities/internships?program_type=pfe) while you wait for answers.
+Pair the letter with a one-page CV: our [ATS CV guide](/blog/ats-cv) shows how to build it. On {site}, every role also offers to write a tailored letter from your profile, using the credits you get when you sign up: read it and edit it before you send it. Our [PFE internship guide](/blog/pfe-internship-tunisia) explains how and when to follow up. Then get ready with our list of [job interview questions](/blog/job-interview-questions), and keep browsing [PFE internships](/opportunities/internships?program_type=pfe) while you wait for answers.

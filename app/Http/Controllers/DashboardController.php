@@ -47,6 +47,9 @@ class DashboardController extends Controller
 
         if ($user->isCompany()) {
             $props['roles_count'] = Opportunity::where('company_id', $user->userable_id)->open()->count();
+        } else {
+            $props['shared_roles'] = OpportunityResource::collection(Opportunity::where('posted_by_id', $user->id)
+                ->where('publication_status', '!=', 'suppressed')->with('company.user', 'city', 'field')->latest()->take(6)->get());
         }
 
         if ($user->isCandidate()) {

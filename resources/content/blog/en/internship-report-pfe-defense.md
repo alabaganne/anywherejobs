@@ -1,11 +1,11 @@
 ---
-title: "PFE report and defense: structure, tips and jury questions"
-description: "How to write your PFE internship report and prepare your defense in Tunisia: a typical structure, slide tips, jury questions and school rules to check."
-excerpt: "A clear, typical plan for your PFE report, how to prepare a defense the jury will remember, and the school rules you must check first."
+title: "PFE internship report: outline, examples and defense"
+description: "PFE internship report: the typical outline, acknowledgement, introduction and conclusion examples to adapt, then the defense and the jury."
+excerpt: "The typical outline of an internship report, three examples to adapt and a way to prepare your PFE defense."
 category: Students
 audience: students
 published_at: 2026-10-15
-updated_at: 2026-10-15
+updated_at: 2026-12-07
 translation: internship-report-pfe-defense
 draft: true
 links:
@@ -72,6 +72,28 @@ The work chapters often cover: requirements, design (for example UML diagrams or
 
 The work chapters often cover: a diagnosis of the situation, the analysis (data, interviews, benchmarks), and your recommendations with their expected impact.
 
+## Examples to adapt: acknowledgements, introduction and conclusion
+
+These three parts cause the most trouble. Here are short examples to adapt: replace everything in brackets and keep your own words. Text copied as it is stands out, and plagiarism software flags it.
+
+### Acknowledgements example
+
+One page at most. Name your supervisors, the team that helped you and the jury.
+
+> I thank [Name], [role] at [company], who supervised this project and trusted me from the first weeks. I also thank [Name], my supervisor at [school], for the advice and the careful reading. Thanks to the whole [team name] team for the welcome and the daily help. Finally, I thank the members of the jury for agreeing to assess this work.
+
+### Introduction example
+
+The general introduction sets the context, the problem, the goal and the approach, then announces the outline. Write it last.
+
+> At [company], [a concrete problem: a task done by hand, a delay that is too long, data nobody tracks]. This end-of-studies project, carried out from [date] to [date], aims to [measurable goal]. To get there, we [approach in one sentence]. This report has [number] chapters: the first presents [context], the second [needs analysis], the third [design] and the last [build and tests].
+
+### Conclusion example
+
+The conclusion answers the introduction: what was done, what is still missing, and what comes next.
+
+> This project set out to [goal]. We [what was built], which now makes it possible to [result, with a number if you can]. The work still has limits: [one or two limits]. Next, [one or two ideas]. On a personal level, this internship taught me [skill], and I want to keep growing in [field].
+
 ## How do I write the report without rushing at the end?
 
 1. **Keep a log from week one.** Each week, note what you did, the problems and the decisions. This becomes your report material.
@@ -134,9 +156,9 @@ You cannot guess every question. But these come up often:
 
 The jury deliberates and gives you a mark. It may ask for corrections. At some schools, you can only deposit the final version after the jury president approves those corrections. Check the deadline so your diploma is not delayed.
 
-Then put your PFE to work. Add it to your CV with the results you achieved. It is often your best talking point in job interviews. Our guide to the [first job after graduation in Tunisia](/blog/first-job-after-graduation-tunisia) explains the next steps, and our article on [internship interview questions](/blog/internship-interview-questions) helps you present your project clearly.
+Then put your PFE to work. Add it to your CV with the results you achieved. It is often your best talking point in job interviews. Our guide to the [first job after graduation in Tunisia](/blog/first-job-after-graduation-tunisia) explains the next steps, and our article on [job interview questions](/blog/job-interview-questions) helps you present your project clearly.
 
-Still looking for a host company? Read our guide to the [PFE internship in Tunisia](/blog/pfe-internship-tunisia), update your [internship CV](/blog/internship-cv), and browse [PFE internship offers](/opportunities/internships?program_type=pfe).
+Still looking for a host company? Read our guide to the [PFE internship in Tunisia](/blog/pfe-internship-tunisia), update your [CV](/blog/ats-cv), and browse [PFE internship offers](/opportunities/internships?program_type=pfe).
 
 ## Sources
 

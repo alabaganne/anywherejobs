@@ -5,10 +5,13 @@ export default { layout: opportunityLayout };
 <script setup>
 import { computed, reactive, ref, watch } from 'vue';
 import { router, usePage } from '@inertiajs/vue3';
-import { Bell, ChevronDown, Globe, Search, X } from '@lucide/vue';
+import { Bell, ChevronDown, Search, SearchX, X } from '@lucide/vue';
+import Button from '@/Components/Ui/Button.vue';
+import Card from '@/Components/Ui/Card.vue';
+import Checkbox from '@/Components/Ui/Checkbox.vue';
 import RoleCard from '@/Components/Opportunity/RoleCard.vue';
 import Pagination from '@/Components/Ui/Pagination.vue';
-import LandingHero from '@/Components/Landing/LandingHero.vue';
+import PageHeader from '@/Components/Ui/PageHeader.vue';
 import { isAppPath } from '@/utils/url';
 const props = defineProps({ opportunities: Object, fields: Array, skills: { type: Array, default: () => [] }, countries: Array, filters: { type: Object, default: () => ({}) }, category: String, categoryLabel: String, counts: { type: Object, default: () => ({ open: 0, archived: 0 }) } });
 const page = usePage();
@@ -19,22 +22,22 @@ const prefix = computed(() => inApp.value ? '/app' : fr.value ? '/fr' : '');
 const publicPrefix = computed(() => fr.value ? '/fr' : '');
 const text = (en, french) => fr.value ? french : en;
 const number = (value) => new Intl.NumberFormat(fr.value ? 'fr-FR' : 'en-US').format(value || 0);
-const categories = computed(() => [{ key: '', label: text('All roles', 'Toutes les offres') }, { key: 'internships', label: text('Internships', 'Stages') }, { key: 'jobs', label: text('Jobs', 'Emplois') }]);
-const heading = computed(() => props.category ? categories.value.find((item) => item.key === props.category)?.label : text('Browse roles', 'Explorer les offres'));
+// `short` is the tab label on narrow phones, where the long one would not fit.
+const categories = computed(() => [{ key: '', label: text('All roles', 'Toutes les offres'), short: text('All roles', 'Toutes') }, { key: 'internships', label: text('Internships', 'Stages') }, { key: 'jobs', label: text('Jobs', 'Emplois') }]);
+const heading = computed(() => props.category ? categories.value.find((item) => item.key === props.category)?.label : text('Jobs and internships', 'Emplois et stages'));
 // The public hero shows the last word in cobalt.
-const headingParts = computed(() => props.category ? ['', heading.value] : [text('Browse', 'Explorer les'), text('roles', 'offres')]);
+const headingParts = computed(() => props.category ? ['', heading.value] : [text('Jobs and', 'Emplois et'), text('internships', 'stages')]);
 const action = computed(() => `${prefix.value}/opportunities${props.category ? `/${props.category}` : ''}`);
 const savedSearchUrl = computed(() => '/app/saved-searches?' + new URLSearchParams(Object.entries(props.filters).flatMap(([key, value]) => Array.isArray(value) ? value.map((item) => [`${key}[]`, item]) : [[key, value]])).toString() + (props.category ? `&category=${props.category}` : ''));
 
 const listKeys = ['fields', 'skills', 'cities', 'companies'];
-const formKeys = ['search', 'kind', 'country', 'work_type', 'seniority', 'posted_within', 'fields', 'skills', 'worldwide'];
+const formKeys = ['search', 'kind', 'country', 'work_type', 'seniority', 'posted_within', 'fields', 'skills'];
 const first = (value) => String((Array.isArray(value) ? value[0] : value) ?? '');
 const isOn = (value) => [true, 1, '1', 'true'].includes(value);
 function toForm(filters) {
     const values = Object.fromEntries(formKeys.map((key) => [key, first(filters[key])]));
     values.fields = [filters.fields ?? filters.field ?? []].flat().map(String);
     values.skills = [filters.skills ?? []].flat().map(String);
-    values.worldwide = isOn(filters.worldwide);
     return values;
 }
 const form = reactive(toForm(props.filters));
@@ -42,6 +45,13 @@ watch(() => props.filters, (filters) => Object.assign(form, toForm(filters)));
 // Filters without a control here (older links and saved searches) keep applying and show as chips.
 const extra = computed(() => Object.fromEntries(Object.entries(props.filters).filter(([key]) => ![...formKeys, 'field', 'page'].includes(key))));
 const panel = ref('');
+// The list dims while new results load.
+const loading = ref(false);
+// One look for every filter control: off, and on once it filters the list.
+const filter = 'inline-flex h-11 shrink-0 items-center gap-2 rounded-sheet border text-[14px] whitespace-nowrap transition-colors duration-180';
+const filterOn = 'border-brand bg-ice text-brand';
+const filterOff = 'border-rule bg-white text-ink-deep hover:border-brand';
+const pick = 'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-sheet border px-3 py-1.5 text-[14px] transition-colors duration-180 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand max-[768px]:min-h-11';
 const toggle = (name) => panel.value = panel.value === name ? '' : name;
 const skillSearch = ref('');
 const allSkills = ref(false);
@@ -102,6 +112,7 @@ const chips = computed(() => {
     if (f.start_after) list.push({ keys: ['start_after'], label: `${text('Starts from', 'Début dès le')} ${date(f.start_after)}` });
     if (['students', 'professionals'].includes(f.audience)) list.push({ keys: ['audience'], label: f.audience === 'students' ? text('For students', 'Pour les étudiants') : text('For professionals', 'Pour les professionnels') });
     if (isOn(f.remote_from_tunisia)) list.push({ keys: ['remote_from_tunisia', 'include_unknown_remote'], label: text('Remote from Tunisia', 'À distance depuis la Tunisie') });
+    if (isOn(f.worldwide)) list.push({ keys: ['worldwide'], label: text('Open worldwide', 'Ouvert au monde entier') });
     if (isOn(f.relocation)) list.push({ keys: ['relocation'], label: text('With relocation', 'Avec mobilité') });
     return list;
 });
@@ -116,54 +127,64 @@ function apply(changes = {}) {
             if (clean) query.append(listKeys.includes(key) ? `${key}[]` : key, clean);
         }
     }
-    router.get(`${action.value}${query.size ? `?${query}` : ''}`, {}, { preserveScroll: true, preserveState: true });
+    router.get(`${action.value}${query.size ? `?${query}` : ''}`, {}, { preserveScroll: true, preserveState: true, onStart: () => loading.value = true, onFinish: () => loading.value = false });
 }
 const remove = (chip) => apply(chip.changes ?? Object.fromEntries(chip.keys.map((key) => [key, ''])));
 </script>
 <template>
-    <LandingHero v-if="!inApp" title-id="opportunities-title" overlap :label="text('IT internships and jobs', 'Stages et emplois en informatique')" :lead="page.props.seo?.description">
-        {{ headingParts[0] }} <span class="accent">{{ headingParts[1] }}</span>
-    </LandingHero>
-    <div v-else class="public-container pt-10"><h1 class="text-[34px] leading-tight text-navy">{{ heading }}</h1></div>
-    <div :class="inApp ? 'pb-8' : 'bg-pale pb-20'">
+    <PageHeader variant="board" v-if="!inApp" title-id="opportunities-title" overlap :description="page.props.seo?.description">
+        <template #title>{{ headingParts[0] }} <span class="accent">{{ headingParts[1] }}</span></template>
+    </PageHeader>
+    <div v-else class="public-container pt-10"><PageHeader :title="heading" /></div>
+    <div :class="inApp ? 'pb-8' : 'bg-ice pb-section'">
         <div class="public-container" :class="inApp ? 'pt-6' : 'hero-overlap'">
-            <div class="rounded-card border border-line bg-white p-6 max-[768px]:p-4">
-                <div class="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line pb-5">
-                    <nav class="flex gap-2 overflow-x-auto [scrollbar-width:none]" :aria-label="text('Role categories', 'Catégories d’offres')"><Link v-for="item in categories" :key="item.key" :href="`${prefix}/opportunities${item.key ? `/${item.key}` : ''}`" class="focus-ring shrink-0 whitespace-nowrap rounded-card px-5 py-2.5 text-[13.5px] tracking-caps uppercase transition-colors duration-180" :class="(category || '') === item.key ? 'bg-brand text-white' : 'text-navy hover:bg-blue-50 hover:text-brand'" :aria-current="(category || '') === item.key ? 'page' : undefined">{{ item.label }}</Link></nav>
-                    <p class="flex flex-wrap gap-x-5 gap-y-1 text-[14px] text-subtle"><span><strong class="font-medium text-navy">{{ number(counts.open) }}</strong> {{ text('open now', 'ouvertes') }}</span><span :title="text(`Closed listings and listings posted more than ${counts.days || 60} days ago`, `Offres fermées ou publiées il y a plus de ${counts.days || 60} jours`)"><strong class="font-medium text-navy">{{ number(counts.archived) }}</strong> {{ text('older ones archived', 'anciennes archivées') }}</span></p>
+            <Card>
+                <div class="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-rule pb-5 max-[768px]:mb-4 max-[768px]:pb-4">
+                    <nav class="-m-1 flex max-w-[calc(100%+0.5rem)] gap-2 overflow-x-auto p-1 [scrollbar-width:none]" :aria-label="text('Role categories', 'Catégories d’offres')">
+                        <Link v-for="item in categories" :key="item.key" :href="`${prefix}/opportunities${item.key ? `/${item.key}` : ''}`" class="focus-ring inline-flex min-h-11 shrink-0 items-center rounded-sheet px-5 text-[13.5px] font-semibold whitespace-nowrap transition-colors duration-180 max-[480px]:px-3 max-[480px]:text-[12.5px]" :class="(category || '') === item.key ? 'bg-brand text-white' : 'text-ink-deep hover:bg-ice hover:text-brand'" :aria-current="(category || '') === item.key ? 'page' : undefined"><span :class="item.short && 'max-[480px]:hidden'">{{ item.label }}</span><span v-if="item.short" class="min-[481px]:hidden">{{ item.short }}</span></Link>
+                    </nav>
+                    <p class="flex flex-wrap gap-x-5 gap-y-1 text-[14px] text-ink-deep/70 tabular-nums"><span><strong class="font-semibold text-ink-deep">{{ number(counts.open) }}</strong> {{ text('open now', 'ouvertes') }}</span><span :title="text(`Closed listings and listings posted more than ${counts.days || 60} days ago`, `Offres fermées ou publiées il y a plus de ${counts.days || 60} jours`)"><strong class="font-semibold text-ink-deep">{{ number(counts.archived) }}</strong> {{ text('older ones archived', 'anciennes archivées') }}</span></p>
                 </div>
                 <form :action="action" method="get" role="search" @submit.prevent="apply()">
                     <div class="flex gap-3 max-[480px]:flex-col">
-                        <label class="field flex-1 min-w-0"><span class="sr-only">{{ text('Search title, employer, or description', 'Rechercher par titre, entreprise ou description') }}</span><Search aria-hidden="true" /><input v-model="form.search" name="search" type="search" maxlength="150" :placeholder="text('Role, company, or keyword', 'Poste, entreprise ou mot-clé')" /></label>
-                        <button type="submit" class="cta cta-primary focus-ring h-[52px]">{{ text('Search', 'Rechercher') }}</button>
+                        <label class="field min-w-0 flex-1"><span class="sr-only">{{ text('Search title, employer, or description', 'Rechercher par titre, entreprise ou description') }}</span><Search aria-hidden="true" /><input v-model="form.search" name="search" type="search" maxlength="150" :placeholder="text('Role, company, or keyword', 'Poste, entreprise ou mot-clé')" /></label>
+                        <Button type="submit" :disabled="loading">{{ text('Search', 'Rechercher') }}</Button>
                     </div>
-                    <div class="relative flex items-center gap-2 mt-3 py-1 -mx-4 pl-4 pr-12 overflow-x-auto [scrollbar-width:none] [mask-image:linear-gradient(to_right,#000_82%,transparent)] sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible sm:[mask-image:none]">
-                        <button v-if="options.fields.length" type="button" class="shrink-0 whitespace-nowrap h-11 inline-flex items-center gap-2 rounded-card border pl-4 pr-3 text-[14px] transition-colors duration-180" :class="panel === 'fields' || form.fields.length ? 'border-brand bg-blue-50 text-brand' : 'border-line bg-white text-navy hover:border-brand'" :aria-expanded="panel === 'fields'" aria-controls="field-filters" @click="toggle('fields')"><span class="sr-only">{{ text('Field', 'Domaine') }}: </span>{{ fieldsLabel }}<ChevronDown class="size-4 transition-transform" :class="panel === 'fields' && 'rotate-180'" aria-hidden="true" /></button>
-                        <button v-if="options.skills.length" type="button" class="shrink-0 whitespace-nowrap h-11 inline-flex items-center gap-2 rounded-card border pl-4 pr-3 text-[14px] transition-colors duration-180" :class="panel === 'skills' || form.skills.length ? 'border-brand bg-blue-50 text-brand' : 'border-line bg-white text-navy hover:border-brand'" :aria-expanded="panel === 'skills'" aria-controls="skill-filters" @click="toggle('skills')"><span class="sr-only">{{ text('Skills', 'Compétences') }}: </span>{{ skillsLabel }}<ChevronDown class="size-4 transition-transform" :class="panel === 'skills' && 'rotate-180'" aria-hidden="true" /></button>
-                        <label v-for="item in quickFilters" :key="item.key" class="shrink-0"><span class="sr-only">{{ item.label }}</span><select v-model="form[item.key]" :name="listKeys.includes(item.key) ? `${item.key}[]` : item.key" class="h-11 max-w-full rounded-card pl-4 pr-9 text-[14px] transition-colors duration-180" :class="form[item.key] ? 'border-brand bg-blue-50 text-brand' : 'border-line bg-white text-navy hover:border-brand'" @change="apply()"><option value="">{{ item.any }}</option><option v-for="choice in options[item.key]" :key="choice.value" :value="choice.value">{{ choice.label }}</option></select></label>
-                        <label class="shrink-0 whitespace-nowrap h-11 inline-flex items-center gap-2 rounded-card border px-4 text-[14px] cursor-pointer transition-colors duration-180 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand" :class="form.worldwide ? 'border-brand bg-blue-50 text-brand' : 'border-line bg-white text-navy hover:border-brand'" :title="text('Roles people in any country can apply to', 'Offres accessibles depuis n’importe quel pays')"><input v-model="form.worldwide" name="worldwide" type="checkbox" value="1" class="sr-only" @change="apply()" /><Globe class="size-4" aria-hidden="true" />{{ text('Open worldwide', 'Ouvert au monde entier') }}</label>
-                        <Link v-if="hasFilters" :href="action" preserve-scroll class="shrink-0 whitespace-nowrap px-2 text-[13px] tracking-caps uppercase text-brand hover:text-navy">{{ text('Clear all', 'Tout effacer') }}</Link>
+                    <!-- One row of filters: it scrolls sideways on phones and wraps from 640px. -->
+                    <div class="relative -mx-4 mt-3 flex items-center gap-2 overflow-x-auto py-1 pr-12 pl-4 min-[640px]:gap-x-1.5 [mask-image:linear-gradient(to_right,#000_calc(100%-44px),transparent)] [scrollbar-width:none] min-[640px]:mx-0 min-[640px]:flex-wrap min-[640px]:overflow-visible min-[640px]:px-0 min-[640px]:[mask-image:none]">
+                        <button v-if="options.fields.length" type="button" :class="[filter, panel === 'fields' || form.fields.length ? filterOn : filterOff]" class="pr-2.5 pl-3.5" :aria-expanded="panel === 'fields'" aria-controls="field-filters" @click="toggle('fields')"><span class="sr-only">{{ text('Field', 'Domaine') }}: </span>{{ fieldsLabel }}<ChevronDown class="size-4 transition-transform duration-200 ease-out-expo motion-reduce:transition-none" :class="panel === 'fields' && 'rotate-180'" aria-hidden="true" /></button>
+                        <button v-if="options.skills.length" type="button" :class="[filter, panel === 'skills' || form.skills.length ? filterOn : filterOff]" class="pr-2.5 pl-3.5" :aria-expanded="panel === 'skills'" aria-controls="skill-filters" @click="toggle('skills')"><span class="sr-only">{{ text('Skills', 'Compétences') }}: </span>{{ skillsLabel }}<ChevronDown class="size-4 transition-transform duration-200 ease-out-expo motion-reduce:transition-none" :class="panel === 'skills' && 'rotate-180'" aria-hidden="true" /></button>
+                        <label v-for="item in quickFilters" :key="item.key" class="shrink-0"><span class="sr-only">{{ item.label }}</span><select v-model="form[item.key]" :name="listKeys.includes(item.key) ? `${item.key}[]` : item.key" class="h-11 max-w-full cursor-pointer rounded-sheet pr-8 pl-3.5 text-[14px] transition-colors duration-180" :class="form[item.key] ? filterOn : filterOff" @change="apply()"><option value="">{{ item.any }}</option><option v-for="choice in options[item.key]" :key="choice.value" :value="choice.value">{{ choice.label }}</option></select></label>
+                        <Button v-if="hasFilters" :href="action" preserve-scroll variant="quiet" size="sm" class="shrink-0 max-[640px]:order-first">{{ text('Clear all', 'Tout effacer') }}</Button>
                     </div>
-                    <div v-show="panel === 'fields'" id="field-filters" role="group" aria-labelledby="field-filters-label" class="mt-4 rounded-card bg-pale p-5">
-                        <div class="flex items-center justify-between gap-3"><p id="field-filters-label" class="text-[15px] text-navy">{{ text('Field', 'Domaine') }} <span class="text-subtle">{{ text('· pick one or more', '· un ou plusieurs') }}</span></p><button v-if="form.fields.length" type="button" class="text-[13px] tracking-caps uppercase text-brand hover:text-navy" @click="apply({ fields: [] })">{{ text('Clear', 'Effacer') }}</button></div>
-                        <div class="flex flex-wrap gap-2 mt-3"><label v-for="choice in options.fields" :key="choice.value" class="inline-flex items-center gap-2 rounded-card border px-3 py-1.5 text-[14px] cursor-pointer transition-colors duration-180" :class="form.fields.includes(choice.value) ? 'border-brand bg-blue-50 text-brand' : 'border-line bg-white text-navy hover:border-brand'"><input v-model="form.fields" name="fields[]" type="checkbox" :value="choice.value" class="rounded text-brand focus:ring-brand" @change="apply()" />{{ choice.label }}<span class="text-xs text-subtle-2">{{ choice.count }}</span></label></div>
+                    <div v-show="panel === 'fields'" id="field-filters" role="group" aria-labelledby="field-filters-label" class="mt-4 rounded-sheet bg-ice p-5 max-[768px]:p-4">
+                        <div class="flex items-center justify-between gap-3"><p id="field-filters-label" class="text-[15px] font-semibold text-ink-deep">{{ text('Field', 'Domaine') }} <span class="font-normal text-ink-deep/70">{{ text('· pick one or more', '· un ou plusieurs') }}</span></p><Button v-if="form.fields.length" variant="quiet" size="sm" @click="apply({ fields: [] })">{{ text('Clear', 'Effacer') }}</Button></div>
+                        <div class="mt-3 flex flex-wrap gap-2"><label v-for="choice in options.fields" :key="choice.value" :class="[pick, form.fields.includes(choice.value) ? filterOn : filterOff]"><Checkbox v-model="form.fields" name="fields[]" :value="choice.value" @change="apply()" />{{ choice.label }}<span class="text-[13px] text-ink-deep/60 tabular-nums">{{ choice.count }}</span></label></div>
                     </div>
-                    <div v-show="panel === 'skills'" id="skill-filters" role="group" aria-labelledby="skill-filters-label" class="mt-4 rounded-card bg-pale p-5">
-                        <div class="flex flex-wrap items-center justify-between gap-3"><p id="skill-filters-label" class="text-[15px] text-navy">{{ text('Skills', 'Compétences') }} <span class="text-subtle">{{ text('· roles that ask for any of them', '· offres qui demandent au moins l’une d’elles') }}</span></p><button v-if="form.skills.length" type="button" class="text-[13px] tracking-caps uppercase text-brand hover:text-navy" @click="apply({ skills: [] })">{{ text('Clear', 'Effacer') }}</button></div>
+                    <div v-show="panel === 'skills'" id="skill-filters" role="group" aria-labelledby="skill-filters-label" class="mt-4 rounded-sheet bg-ice p-5 max-[768px]:p-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3"><p id="skill-filters-label" class="text-[15px] font-semibold text-ink-deep">{{ text('Skills', 'Compétences') }} <span class="font-normal text-ink-deep/70">{{ text('· roles that ask for any of them', '· offres qui demandent au moins l’une d’elles') }}</span></p><Button v-if="form.skills.length" variant="quiet" size="sm" @click="apply({ skills: [] })">{{ text('Clear', 'Effacer') }}</Button></div>
                         <label class="field mt-3 max-w-sm"><span class="sr-only">{{ text('Find a skill', 'Chercher une compétence') }}</span><Search aria-hidden="true" /><input v-model="skillSearch" type="search" :placeholder="text('Find a skill', 'Chercher une compétence')" @keydown.enter.prevent /></label>
-                        <div class="flex flex-wrap gap-2 mt-3"><label v-for="choice in skillChoices" :key="choice.value" class="inline-flex items-center gap-2 rounded-card border px-3 py-1.5 text-[14px] cursor-pointer transition-colors duration-180" :class="form.skills.includes(choice.value) ? 'border-brand bg-blue-50 text-brand' : 'border-line bg-white text-navy hover:border-brand'"><input v-model="form.skills" name="skills[]" type="checkbox" :value="choice.value" class="rounded text-brand focus:ring-brand" @change="apply()" />{{ choice.label }}<span class="text-xs text-subtle-2">{{ choice.count }}</span></label></div>
-                        <p v-if="!skillChoices.length" class="text-[14px] text-subtle mt-3">{{ text('No skill matches that search.', 'Aucune compétence ne correspond.') }}</p>
-                        <button v-else-if="!skillSearch.trim() && options.skills.length > skillChoices.length" type="button" class="text-[13px] tracking-caps uppercase text-brand hover:text-navy mt-3" @click="allSkills = true">{{ text(`Show all ${options.skills.length} skills`, `Voir les ${options.skills.length} compétences`) }}</button>
+                        <div class="mt-3 flex flex-wrap gap-2"><label v-for="choice in skillChoices" :key="choice.value" :class="[pick, form.skills.includes(choice.value) ? filterOn : filterOff]"><Checkbox v-model="form.skills" name="skills[]" :value="choice.value" @change="apply()" />{{ choice.label }}<span class="text-[13px] text-ink-deep/60 tabular-nums">{{ choice.count }}</span></label></div>
+                        <p v-if="!skillChoices.length" class="mt-3 text-[14px] text-ink-deep/70">{{ text('No skill matches that search.', 'Aucune compétence ne correspond.') }}</p>
+                        <Button v-else-if="!skillSearch.trim() && options.skills.length > skillChoices.length" variant="quiet" size="sm" class="mt-1" @click="allSkills = true">{{ text(`Show all ${options.skills.length} skills`, `Voir les ${options.skills.length} compétences`) }}</Button>
                     </div>
                 </form>
+            </Card>
+            <div v-if="chips.length" class="mt-4 flex flex-wrap items-center gap-2">
+                <button v-for="chip in chips" :key="chip.keys[0]" type="button" class="group focus-ring inline-flex min-h-10 items-center gap-1.5 rounded-sheet border border-rule bg-white py-1.5 pr-2 pl-3 text-[14px] text-ink-deep transition-colors duration-180 hover:border-brand hover:text-brand max-[768px]:min-h-11" :aria-label="text(`Remove filter: ${chip.label}`, `Retirer le filtre : ${chip.label}`)" @click="remove(chip)">{{ chip.label }}<X class="size-3.5 text-ink-deep/45 transition-colors duration-180 group-hover:text-brand" aria-hidden="true" /></button>
             </div>
-            <div v-if="chips.length" class="flex flex-wrap items-center gap-2 mt-4">
-                <button v-for="chip in chips" :key="chip.keys[0]" type="button" class="inline-flex items-center gap-1.5 rounded-card border border-line bg-white pl-3 pr-2 py-1.5 text-[14px] text-navy transition-colors duration-180 hover:border-brand hover:text-brand" :aria-label="text(`Remove filter: ${chip.label}`, `Retirer le filtre : ${chip.label}`)" @click="remove(chip)">{{ chip.label }}<X class="size-3.5" aria-hidden="true" /></button>
-            </div>
-            <section id="results" class="@container mt-10 scroll-mt-24" :aria-label="text('Search results', 'Résultats de recherche')">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-5 text-[15px] text-subtle"><p><strong class="font-medium text-navy">{{ total }}</strong> {{ total === 1 ? text('role', 'offre') : text('roles', 'offres') }}</p><Link v-if="guest || page.props.auth.user.is_candidate" :href="guest ? `${publicPrefix}/login` : savedSearchUrl" class="landing-link focus-ring"><Bell class="size-4" aria-hidden="true" />{{ text('Save search and get alerts', 'Sauvegarder et recevoir des alertes') }}</Link></div>
-                <div v-if="opportunities.data?.length" class="grid grid-cols-1 @3xl:grid-cols-2 gap-6"><RoleCard v-for="opportunity in opportunities.data" :key="opportunity.id" :opportunity="opportunity" /></div>
-                <div v-else class="panel p-8"><h2 class="text-[22px] text-navy">{{ text('No roles match these filters.', 'Aucune offre ne correspond à ces filtres.') }}</h2><p class="text-subtle mt-3">{{ text('Try removing a filter or using a broader keyword.', 'Essayez de retirer un filtre ou d’utiliser un mot-clé plus large.') }}</p><Link :href="hasFilters ? action : `${prefix}/opportunities`" class="cta cta-secondary focus-ring mt-6">{{ hasFilters ? text('Clear filters', 'Effacer les filtres') : text('Browse all roles', 'Voir toutes les offres') }}</Link></div>
+            <section id="results" class="@container mt-10 scroll-mt-24 max-[768px]:mt-7" :aria-label="text('Search results', 'Résultats de recherche')" :aria-busy="loading">
+                <div class="mb-5 flex flex-wrap items-center justify-between gap-x-5 gap-y-1 text-[15px] text-ink-deep/70 max-[768px]:mb-3">
+                    <p role="status" class="tabular-nums"><strong class="font-semibold text-ink-deep">{{ number(total) }}</strong> {{ total === 1 ? text('role', 'offre') : text('roles', 'offres') }}</p>
+                    <Button v-if="guest || page.props.auth.user.is_candidate" :href="guest ? `${publicPrefix}/login` : savedSearchUrl" variant="quiet" size="sm"><Bell aria-hidden="true" />{{ text('Save search and get alerts', 'Sauvegarder et recevoir des alertes') }}</Button>
+                </div>
+                <div v-if="opportunities.data?.length" class="grid grid-cols-1 gap-6 transition-opacity duration-200 motion-reduce:transition-none @3xl:grid-cols-2 max-[768px]:gap-4" :class="loading && 'opacity-55'"><RoleCard v-for="opportunity in opportunities.data" :key="opportunity.id" :opportunity="opportunity" /></div>
+                <div v-else class="panel grid justify-items-center px-6 py-14 text-center max-[768px]:py-10">
+                    <span class="icon-tile"><SearchX :size="22" aria-hidden="true" /></span>
+                    <h2 class="mt-5 text-[20px] leading-[1.3] font-bold text-ink-deep">{{ text('No roles match these filters.', 'Aucune offre ne correspond à ces filtres.') }}</h2>
+                    <p class="mt-2 max-w-[420px] text-ink-deep/70 text-pretty">{{ text('Try removing a filter or using a broader keyword.', 'Essayez de retirer un filtre ou d’utiliser un mot-clé plus large.') }}</p>
+                    <Button :href="hasFilters ? action : `${prefix}/opportunities`" variant="secondary" class="mt-6">{{ hasFilters ? text('Clear filters', 'Effacer les filtres') : text('Browse all roles', 'Voir toutes les offres') }}</Button>
+                </div>
                 <Pagination :meta="opportunities.meta" />
             </section>
         </div>

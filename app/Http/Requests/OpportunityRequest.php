@@ -9,7 +9,14 @@ class OpportunityRequest extends FormRequest
 {
     public function authorize()
     {
-        return $this->user()?->isCompany() || $this->user()?->isAdmin();
+        return (bool) $this->user();
+    }
+
+    // People who are not a company share roles at other companies; those roles are applied to on the employer's site.
+    private function sharing(): bool
+    {
+        $role = $this->route('opportunity');
+        return $role ? $role->application_mode === 'external' : ! $this->user()->isCompany();
     }
 
     protected function prepareForValidation(): void
@@ -30,7 +37,11 @@ class OpportunityRequest extends FormRequest
 
     public function rules()
     {
+        $creating = ! $this->route('opportunity');
         return [
+            'company_name' => [Rule::requiredIf($creating && ! $this->user()->isCompany()), 'nullable', 'string', 'max:255'],
+            'company_website' => 'nullable|url:http,https|max:255',
+            'application_url' => [Rule::requiredIf($this->sharing()), 'nullable', 'url:http,https', 'max:2048'],
             'title' => 'required|string|max:255',
             'description' => 'required|string|max:100000',
             'kind' => 'sometimes|required|in:internship,job',
@@ -72,6 +83,16 @@ class OpportunityRequest extends FormRequest
         ];
     }
 
+    private function closedToTunisia(): bool
+    {
+        $data = $this->only(['country_code', 'eligible_countries', 'excluded_countries', 'relocation', 'visa_sponsorship', 'work_type', 'applicant_scope']);
+        foreach (['eligible_countries', 'excluded_countries'] as $field) {
+            $data[$field] = is_array($data[$field] ?? null) ? array_filter($data[$field], 'is_string') : [];
+        }
+        $data['remote_eligibility'] = \App\Models\Opportunity::tunisiaEligibility($data) ?? 'unknown';
+        return (new \App\Models\Opportunity)->forceFill(array_filter($data, fn ($value) => $value !== null))->closedToTunisia();
+    }
+
     public function messages()
     {
         return [
@@ -93,6 +114,9 @@ class OpportunityRequest extends FormRequest
             $excluded = $this->input('excluded_countries', []);
             if (is_array($allowed) && is_array($excluded) && array_intersect(array_filter($allowed, 'is_string'), array_filter($excluded, 'is_string'))) {
                 $validator->errors()->add('excluded_countries', __('A country cannot be both eligible and excluded.'));
+            }
+            if (! $this->user()->isAdmin() && $this->closedToTunisia()) {
+                $validator->errors()->add('country_code', __('Only roles people in Tunisia can take go on the site: a role in Tunisia, or a remote role open to people living here.'));
             }
         }];
     }

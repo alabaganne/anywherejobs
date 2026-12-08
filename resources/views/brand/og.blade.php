@@ -24,9 +24,9 @@ p { margin-top: 26px; font-size: 24px; color: #d6def5; }
 <body>
 <div class="page">
     <div class="brand"><img src="{{ $wordmark }}" alt="{{ $name }}"></div>
-    <h1>IT internships and jobs <span>worldwide</span></h1>
-    <p>Stages et emplois IT dans le monde entier</p>
-    <div class="chips"><span>Software</span><span>Data and AI</span><span>DevOps and cloud</span><span>Security</span></div>
+    <h1>Jobs and internships <span>in Tunisia</span></h1>
+    <p>Emplois et stages en Tunisie</p>
+    <div class="chips"><span>Jobs</span><span>Internships</span><span>PFE</span><span>Remote</span></div>
     <div class="art"><div class="blob"></div><img src="{{ $mascot }}" alt=""></div>
     <div class="spark" style="right: 420px; top: 200px">✦</div>
     <div class="spark" style="right: 96px; top: 150px; color: #96b3ff; font-size: 20px">✦</div>

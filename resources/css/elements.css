@@ -15,7 +15,7 @@ a:focus-visible {
 }
 
 label {
-	@apply block text-[14px] text-navy;
+	@apply block text-[14px] text-ink-deep;
 }
 
 /* Use an outline for focus instead of the forms plugin's box-shadow ring. */
@@ -32,10 +32,6 @@ textarea:focus-visible {
 	outline-offset: 2px;
 }
 
-input[type="checkbox"] {
-	@apply h-4 w-4 rounded-[4px] border-slate-300 text-brand;
-}
-
 textarea {
 	resize: none;
 }
@@ -44,9 +40,23 @@ textarea {
 	@apply outline-2 outline-offset-3 outline-brand;
 }
 
-/* Buttons on every page: uppercase with wide letter spacing, 10px corners. */
+/* Buttons (Ui/Button.vue): sentence case, paper corners, a step on hover and a press on click. */
 .cta {
-	@apply inline-flex cursor-pointer items-center justify-center gap-3 rounded-card border px-[30px] py-[13px] text-center text-[15px] leading-6 font-normal tracking-caps uppercase transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+	@apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded-sheet border px-6 py-[11px] text-center text-[15px] leading-6 font-semibold transition-[color,background-color,border-color,translate] duration-200 ease-out-expo disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-colors;
+}
+.cta:active:not(:disabled) {
+	@apply translate-y-px motion-reduce:translate-y-0;
+}
+.cta svg {
+	@apply size-[18px] shrink-0;
+}
+.cta .action-icon {
+	@apply transition-transform duration-200 ease-out-expo motion-reduce:transition-none;
+}
+@media (hover: hover) {
+	.cta:hover .action-icon {
+		@apply translate-x-[3px] motion-reduce:translate-x-0;
+	}
 }
 /* A label.cta wrapping a hidden file input shows the ring for that input. */
 .cta:has(input:focus-visible) {
@@ -56,18 +66,110 @@ textarea {
 	@apply border-brand bg-brand text-white hover:border-brand-dark hover:bg-brand-dark;
 }
 .cta-secondary {
-	@apply border-brand bg-white text-navy hover:bg-brand hover:text-white;
+	@apply border-ink-deep/20 bg-white text-ink-deep hover:border-brand hover:bg-brand hover:text-white;
 }
 .cta-light {
-	@apply border-white bg-white text-brand hover:border-pale hover:bg-pale hover:text-brand-dark;
+	@apply border-white bg-white text-brand hover:border-ice hover:bg-ice hover:text-brand-dark;
 }
 .cta-ghost {
 	@apply border-white/70 bg-transparent text-white hover:border-white hover:bg-white hover:text-brand;
 }
-.cta-danger {
-	@apply border-red-600 bg-white text-red-700 hover:bg-red-600 hover:text-white;
+.cta-marker {
+	@apply border-marker bg-marker text-ink-deep hover:border-[#f2cf00] hover:bg-[#f2cf00];
 }
-/* Smaller buttons for rows, cards and tool bars. */
+.cta-danger {
+	@apply border-red-600/40 bg-white text-red-700 hover:border-red-600 hover:bg-red-600 hover:text-white;
+}
+.cta-quiet {
+	@apply border-transparent bg-transparent font-medium text-ink-deep hover:bg-ice hover:text-brand;
+}
 .cta-sm {
-	@apply gap-2 px-4 py-2 text-[13px] leading-5;
+	@apply min-h-10 gap-2 px-3.5 py-[7px] text-[14px] leading-5;
+}
+.cta-sm svg {
+	@apply size-4;
+}
+.cta-square {
+	@apply w-12 px-0;
+}
+.cta-sm.cta-square {
+	@apply w-10;
+}
+
+/* Fields (Ui/Field.vue): white with a deep ink edge, cobalt on focus. */
+.fld {
+	@apply block min-h-12 w-full rounded-sheet border border-ink-deep/45 bg-white px-4 py-[11px] text-[15px] leading-6 font-normal text-ink-deep shadow-none transition-[border-color,outline-color] duration-200 placeholder:text-ink-deep/45 hover:border-ink-deep/70 focus:border-brand focus:ring-0 focus:outline-2 focus:outline-offset-0 focus:outline-brand aria-invalid:border-red-600 aria-invalid:focus:outline-red-600 disabled:cursor-not-allowed disabled:bg-ice disabled:text-ink-deep/55 max-[540px]:text-[16px];
+}
+select.fld {
+	@apply cursor-pointer appearance-auto pr-3;
+	background-image: none;
+}
+textarea.fld {
+	@apply min-h-[96px] resize-y;
+}
+input[type="file"].fld {
+	@apply py-2.5;
+}
+
+/* Checkboxes (Ui/Checkbox.vue). */
+.ck,
+input[type="checkbox"] {
+	@apply relative size-[18px] shrink-0 cursor-pointer appearance-none rounded-[3px] border border-ink-deep/45 bg-white transition-colors focus:ring-0 focus:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-60;
+}
+:is(.ck, input[type="checkbox"]):checked {
+	@apply border-brand bg-brand;
+	background-image: none;
+}
+:is(.ck, input[type="checkbox"]):checked::after {
+	content: "";
+	@apply absolute top-[1.5px] left-[5px] h-[9px] w-[5px] rotate-45 border-solid border-white;
+	border-width: 0 2px 2px 0;
+}
+
+/* Linked cards on every page: the card lifts 2px and its border turns cobalt. No shadow. */
+.lift-card {
+	@apply relative isolate rounded-sheet border border-rule bg-white transition-[translate,border-color,background-color] duration-200 ease-out-expo motion-reduce:transition-colors;
+}
+/* Keeps the pointer on the card while it lifts. */
+.lift-card::before {
+	content: '';
+	position: absolute;
+	inset: 0 0 -3px;
+	z-index: -1;
+}
+@media (hover: hover) {
+	.lift-card:hover {
+		@apply -translate-y-0.5 border-brand motion-reduce:translate-y-0;
+	}
+}
+.lift-card:has(.card-link:active),
+a.lift-card:active {
+	@apply translate-y-0 border-brand bg-blue-50;
+}
+/* The card's one link covers the whole card; controls inside sit above it with .card-control. */
+.card-link::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: var(--radius-sheet);
+}
+.card-link:focus-visible {
+	outline: none;
+}
+.lift-card:has(.card-link:focus-visible),
+a.lift-card:focus-visible {
+	outline: 2px solid var(--color-brand);
+	outline-offset: 3px;
+}
+.card-control {
+	@apply relative z-[1];
+}
+.card-arrow {
+	@apply shrink-0 transition-transform duration-200 ease-out-expo motion-reduce:transition-none;
+}
+@media (hover: hover) {
+	.lift-card:hover .card-arrow,
+	.group:hover .card-arrow {
+		@apply translate-x-[3px] motion-reduce:translate-x-0;
+	}
 }

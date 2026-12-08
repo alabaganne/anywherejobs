@@ -1,11 +1,11 @@
 ---
-title: "Lettre de motivation stage PFE : structure et exemple"
-description: "Lettre de motivation stage PFE : la bonne longueur, une structure simple, un exemple complet, le mail de candidature et les erreurs à éviter."
-excerpt: "Une structure courte et un exemple prêt à adapter pour postuler à un stage PFE par lettre ou par mail."
+title: "Lettre de motivation stage : exemples PFE, été et alternance"
+description: "Lettre de motivation de stage : la bonne longueur, une structure simple, des exemples pour un PFE et un stage d'été, le mail à envoyer et les erreurs."
+excerpt: "Une structure courte et des exemples prêts à adapter pour postuler à un stage PFE, un stage d'été ou une alternance."
 category: Étudiants
 audience: students
 published_at: 2026-10-15
-updated_at: 2026-10-15
+updated_at: 2026-12-07
 translation: internship-cover-letter
 draft: true
 links:
@@ -24,21 +24,21 @@ faq:
     a: "Envoyez-en une courte quand même, ou soignez le corps du mail. C'est l'occasion d'expliquer pourquoi le sujet vous intéresse, et cela peut faire la différence."
 ---
 
-Une lettre de motivation pour un stage PFE doit tenir largement sur une page, soit 250 à 350 mots environ, et répondre à trois questions : quel PFE vous visez et à partir de quand, pourquoi cette entreprise et ce sujet, et quelles preuves vous apportez. Terminez par vos dates et une demande d'entretien claire. La même structure sert pour le mail qui accompagne votre CV.
+Une lettre de motivation de stage, pour un PFE comme pour un stage d'été, doit tenir largement sur une page, soit 250 à 350 mots environ, et répondre à trois questions : quel PFE vous visez et à partir de quand, pourquoi cette entreprise et ce sujet, et quelles preuves vous apportez. Terminez par vos dates et une demande d'entretien claire. Vous trouverez plus bas un exemple complet pour un PFE, un exemple court pour un stage d'été et les points à changer pour une alternance. La même structure sert pour le mail qui accompagne votre CV.
 
-## Faut-il encore une lettre de motivation pour un stage PFE ?
+## Faut-il encore une lettre de motivation pour un stage ?
 
 Souvent, oui. Beaucoup d'offres et de PFE books demandent un CV et une lettre de motivation. Et même quand ce n'est pas le cas, votre mail de candidature est lu comme une lettre.
 
 Une lettre courte et précise aide le recruteur à choisir entre deux CV proches. Elle montre aussi que vous avez lu le sujet.
 
-## Quelle longueur pour une lettre de motivation de PFE ?
+## Quelle longueur pour une lettre de motivation de stage ?
 
 Trois ou quatre paragraphes courts suffisent. Si vous l'écrivez directement dans le corps du mail, faites encore plus court : 120 à 180 mots environ.
 
 Un recruteur lit de nombreuses candidatures pour un même sujet. Une lettre qui se lit en une minute a plus de chances qu'une page entière de phrases générales.
 
-## Quelle structure pour une lettre de motivation de stage PFE ?
+## Quelle structure pour une lettre de motivation de stage ?
 
 1. **L'en-tête.** Vos nom et coordonnées, la date, l'entreprise et, si vous le connaissez, le nom du destinataire.
 2. **L'objet.** « Candidature au stage PFE [sujet ou référence] – à partir de [mois et année] ».
@@ -123,6 +123,20 @@ Exemple de corps de mail :
 
 Faites plus court. Indiquez le type de stage exigé par votre école, vos dates et ce que vous voulez apprendre. Le sérieux et la curiosité comptent plus que les preuves techniques. Notre guide du [stage d'été](/fr/blog/stage-ete-tunisie) explique quand postuler.
 
+Exemple de lettre de motivation pour un stage d'été :
+
+> Madame, Monsieur,
+>
+> Étudiant en deuxième année de licence en informatique à [établissement], je cherche un stage d'été de [durée] entre le [date] et le [date], comme le demande mon école. [Entreprise] m'intéresse parce que [raison précise : un produit, un outil, un projet]. En cours, j'ai réalisé [projet] avec [outil], et je voudrais voir comment ces outils servent dans une vraie équipe.
+>
+> Mon école vous transmettra la convention de stage dès votre accord. Je vous remercie de votre attention et reste disponible pour un échange.
+>
+> [Prénom Nom] · [Téléphone] · [E-mail]
+
+### Pour une alternance
+
+Gardez la même structure et ajoutez ce qui compte pour l'employeur : le diplôme préparé, le rythme proposé par votre école (temps en entreprise et temps en cours), la date de début et la durée du contrat. Montrez que vous savez tenir les deux en même temps, par exemple avec un job ou un projet mené pendant vos études. Les [offres d'alternance](/fr/opportunities/internships?program_type=apprenticeship) sont classées avec les stages.
+
 ### Pour une candidature spontanée
 
 Nommez l'équipe que vous aimeriez rejoindre et proposez une ou deux idées de sujet liées à l'activité de l'entreprise. Cela montre votre initiative et facilite la réponse.
@@ -133,4 +147,4 @@ Reprenez exactement le titre du sujet et sa référence. Certaines entreprises p
 
 ## Que faire après l'envoi ?
 
-Associez la lettre à un CV d'une page : notre guide pour [faire un CV de stage](/fr/blog/cv-pour-stage) vous montre comment le construire. Notre [guide du stage PFE](/fr/blog/stage-pfe-tunisie) explique quand et comment relancer. Préparez-vous ensuite avec notre liste de [questions d'entretien de stage](/fr/blog/entretien-de-stage-questions), et continuez à parcourir les [stages PFE](/fr/opportunities/internships?program_type=pfe) en attendant les réponses.
+Associez la lettre à un CV d'une page : notre guide du [CV ATS](/fr/blog/cv-ats) vous montre comment le construire. Sur {site}, chaque offre propose aussi d'écrire une lettre adaptée à partir de votre profil, avec les crédits offerts à l'inscription : relisez-la et modifiez-la avant de l'envoyer. Notre [guide du stage PFE](/fr/blog/stage-pfe-tunisie) explique quand et comment relancer. Préparez-vous ensuite avec notre liste de [questions d'entretien d'embauche](/fr/blog/entretien-d-embauche-questions), et continuez à parcourir les [stages PFE](/fr/opportunities/internships?program_type=pfe) en attendant les réponses.

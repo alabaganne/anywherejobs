@@ -78,6 +78,11 @@ Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'store'
 Route::inertia('/privacy', 'Privacy')->name('privacy');
 Route::inertia('/terms', 'Terms')->name('terms');
 
+// Guides taken down in December 2026.
+foreach (['/blog/what-makes-a-good-internship-platform' => '/blog', '/blog/how-companies-can-hire-interns-faster' => '/blog', '/fr/blog/bonne-plateforme-de-stage' => '/fr/blog', '/fr/blog/recruter-des-stagiaires-plus-vite' => '/fr/blog'] as $old => $new) {
+    Route::permanentRedirect($old, $new);
+}
+
 foreach (['' => '', 'fr' => 'fr.'] as $prefix => $name) {
     Route::prefix($prefix)->name($name)->group(function () {
         Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');

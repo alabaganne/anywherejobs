@@ -30,7 +30,7 @@ class CompanyRegistryTest extends TestCase
         $this->travelTo(Carbon::parse('2026-10-26 10:00:00', 'UTC'));
         SourceHttp::$resolveUsing = fn () => ['93.184.216.34'];
         Field::create(['name' => 'Web Development']);
-        config(['importer.scope' => null]);
+        config(['importer.scope' => null, 'importer.tunisia_only' => false]);
     }
 
     protected function tearDown(): void

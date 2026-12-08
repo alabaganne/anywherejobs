@@ -1,18 +1,18 @@
 ---
-title: "Stage PFE en Tunisie : le guide complet pour le décrocher"
-description: "Stage PFE en Tunisie : quand chercher, où trouver les offres, comment postuler et relancer, et quoi vérifier avant d'accepter une proposition."
+title: "Stage PFE 2027 en Tunisie : offres, calendrier et candidature"
+description: "Stage PFE 2027 en Tunisie : quand chercher, où trouver les offres et les PFE books, comment postuler et quoi vérifier avant de signer la convention."
 excerpt: "Un plan clair pour votre stage de fin d'études, de la première recherche jusqu'à la convention signée."
 category: Étudiants
 audience: students
 published_at: 2026-10-15
-updated_at: 2026-10-15
+updated_at: 2026-12-07
 translation: pfe-internship-tunisia
 draft: true
 links:
   - label: "Stages PFE"
     href: "/fr/opportunities/internships?program_type=pfe"
-  - label: "Opportunités en Tunisie"
-    href: "/fr/opportunities/tunisia"
+  - label: "Offres en Tunisie"
+    href: "/fr/opportunities?country=TN"
   - label: "Tous les stages"
     href: "/fr/opportunities/internships"
 faq:
@@ -28,11 +28,11 @@ faq:
     a: "Les ajustements sont normaux au fil du projet. Un vrai changement de sujet demande en général l'accord de votre encadrant universitaire : prévenez-le vite."
 ---
 
-Le stage PFE (projet de fin d'études) est le projet de dernière année exigé par de nombreuses licences, masters et écoles d'ingénieurs en Tunisie. Pour le décrocher, commencez à chercher dès l'automne qui précède, postulez à des sujets liés à votre spécialité avec un CV d'une page et une lettre courte, relancez une ou deux fois, puis vérifiez le sujet, l'encadrement et la convention avant d'accepter.
+Le stage PFE (projet de fin d'études) est le projet de dernière année exigé par de nombreuses licences, masters et écoles d'ingénieurs en Tunisie. Si votre PFE commence début 2027, c'est entre octobre 2026 et janvier 2027 qu'il faut postuler. Pour le décrocher, commencez à chercher dès l'automne qui précède, postulez à des sujets liés à votre spécialité avec un CV d'une page et une lettre courte, relancez une ou deux fois, puis vérifiez le sujet, l'encadrement et la convention avant d'accepter.
 
-## Qu'est-ce qu'un stage PFE ?
+## PFE : qu'est-ce qu'un stage de fin d'études ?
 
-Le PFE est un vrai projet mené en entreprise ou en laboratoire, le plus souvent pendant le dernier semestre. Il se termine par un mémoire et une soutenance devant un jury. Pour beaucoup d'étudiants, c'est aussi la porte d'entrée vers le premier emploi.
+PFE veut dire projet de fin d'études. C'est un vrai projet mené en entreprise ou en laboratoire, le plus souvent pendant le dernier semestre. Il se termine par un mémoire et une soutenance devant un jury. Pour beaucoup d'étudiants, c'est aussi la porte d'entrée vers le premier emploi.
 
 Les règles changent d'un établissement à l'autre. À l'ENIT, par exemple, le guide de l'élève ingénieur prévoit en 3e année un semestre et au moins 16 semaines réservées au PFE, encadré par au moins un enseignant. D'autres écoles fixent d'autres durées et d'autres dates : lisez d'abord le règlement de la vôtre.
 
@@ -75,8 +75,8 @@ Multipliez les canaux : chacun touche des entreprises différentes.
 Traitez chaque candidature comme un petit projet. Dix candidatures soignées valent mieux que cinquante fois le même mail.
 
 1. **Choisissez un sujet, pas seulement une entreprise.** Vérifiez qu'il colle à votre spécialité et aux attentes de votre école.
-2. **Adaptez votre CV.** Placez en haut les projets les plus proches du sujet. Notre guide pour [faire un CV de stage](/fr/blog/cv-pour-stage) détaille la méthode.
-3. **Rédigez une lettre ou un mail court.** Citez le sujet, vos dates et un projet qui prouve que vous savez faire. Notre guide de la [lettre de motivation pour un stage PFE](/fr/blog/lettre-de-motivation-stage-pfe) propose une structure et un exemple complet.
+2. **Adaptez votre CV.** Placez en haut les projets les plus proches du sujet. Notre guide du [CV ATS](/fr/blog/cv-ats) explique comment faire un CV que les logiciels de recrutement lisent bien.
+3. **Rédigez une lettre ou un mail court.** Citez le sujet, vos dates et un projet qui prouve que vous savez faire. Notre guide de la [lettre de motivation pour un stage PFE](/fr/blog/lettre-de-motivation-stage) propose une structure et un exemple complet.
 4. **Envoyez au bon endroit.** Utilisez le formulaire ou l'adresse indiqués dans l'offre. Pour une candidature spontanée, cherchez le contact RH ou le responsable d'équipe.
 5. **Suivez vos candidatures.** Un simple tableau suffit : entreprise, sujet, date d'envoi, contact, statut.
 
@@ -86,7 +86,7 @@ Les recruteurs reçoivent beaucoup de CV qui se ressemblent. Un lien GitHub, un 
 
 ### Préparez les tests et les entretiens
 
-Beaucoup de processus PFE comprennent un test technique, une étude de cas ou un entretien avec le futur encadrant. Préparez une présentation de deux minutes et soyez prêt à expliquer vos projets en détail. Entraînez-vous avec notre liste de [questions d'entretien de stage](/fr/blog/entretien-de-stage-questions).
+Beaucoup de processus PFE comprennent un test technique, une étude de cas ou un entretien avec le futur encadrant. Préparez une présentation de deux minutes et soyez prêt à expliquer vos projets en détail. Entraînez-vous avec notre liste de [questions d'entretien d'embauche](/fr/blog/entretien-d-embauche-questions).
 
 ## Comment relancer une entreprise après sa candidature ?
 
@@ -117,9 +117,9 @@ Faites confirmer les points importants par écrit, puis signez la convention ave
 
 ## Et après le PFE ?
 
-Préparez le mémoire dès les premières semaines : notes chaque semaine, captures d'écran, résultats, et un plan validé par vos deux encadrants. Notre guide sur le [rapport de stage et la soutenance du PFE](/fr/blog/rapport-de-stage-soutenance-pfe) vous aide à vous organiser.
+Préparez le mémoire dès les premières semaines : notes chaque semaine, captures d'écran, résultats, et un plan validé par vos deux encadrants. Notre guide du [rapport de stage PFE](/fr/blog/rapport-de-stage-pfe) donne le plan type, des exemples à adapter et la préparation de la soutenance.
 
-Une fois diplômé, certaines entreprises vous proposeront un [contrat SIVP](/fr/blog/contrat-sivp-tunisie), aujourd'hui appelé CIVP. Il s'adresse aux diplômés qui cherchent leur premier emploi, pas aux étudiants. Mieux vaut savoir comment il fonctionne avant d'en parler avec un recruteur.
+Une fois diplômé, certaines entreprises vous proposeront un [contrat CIVP](/fr/blog/contrat-civp-tunisie), l'ancien SIVP. Il s'adresse aux diplômés qui cherchent leur premier emploi, pas aux étudiants. Mieux vaut savoir comment il fonctionne avant d'en parler avec un recruteur.
 
 ## Sources
 

@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T20:41:17+00:00",
+  "title": "Design System: Le Bon Poste",
+  "extensions": {
+    "colorMeta": {
+      "brand-cobalt": {
+        "role": "primary",
+        "displayName": "Board Cobalt",
+        "canonical": "#0047FF",
+        "tonalRamp": [
+          "#001F6D",
+          "#002788",
+          "#002FAE",
+          "#003AD6",
+          "#0047FF",
+          "#5F8BFF",
+          "#96B3FF",
+          "#E2EAFF"
+        ]
+      },
+      "brand-cobalt-dark": {
+        "role": "primary",
+        "displayName": "Cobalt Dark",
+        "canonical": "#003AD6",
+        "tonalRamp": [
+          "#00175A",
+          "#001F6D",
+          "#002788",
+          "#002FAE",
+          "#003AD6",
+          "#0047FF",
+          "#2F6BFF",
+          "#96B3FF"
+        ]
+      },
+      "marker-yellow": {
+        "role": "secondary",
+        "displayName": "Marker Yellow",
+        "canonical": "#FFE14D",
+        "tonalRamp": [
+          "#5C4D00",
+          "#8A7400",
+          "#B89B00",
+          "#E0BD00",
+          "#FFE14D",
+          "#FFE97F",
+          "#FFF2B3",
+          "#FFFAE0"
+        ]
+      },
+      "pin-red": {
+        "role": "tertiary",
+        "displayName": "Pin Red",
+        "canonical": "#E63B2E",
+        "tonalRamp": [
+          "#4A0F0A",
+          "#7A1A12",
+          "#A8271C",
+          "#C9322A",
+          "#E63B2E",
+          "#EF6B5F",
+          "#F7A59C",
+          "#FCE3E0"
+        ]
+      },
+      "ink-deep": {
+        "role": "neutral",
+        "displayName": "Deep Ink",
+        "canonical": "#0B1B4A",
+        "tonalRamp": [
+          "#050D26",
+          "#0B1B4A",
+          "#1B2D66",
+          "#2C3A63",
+          "#565E73",
+          "#8D94A6",
+          "#C9CFDB",
+          "#EEF3FF"
+        ]
+      },
+      "ice": {
+        "role": "neutral",
+        "displayName": "Ice",
+        "canonical": "#EEF3FF",
+        "tonalRamp": [
+          "#A9B7DC",
+          "#C4D4FF",
+          "#D6DEF5",
+          "#DFE6F5",
+          "#E8EEFC",
+          "#EEF3FF",
+          "#F2F6FF",
+          "#FFFFFF"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule Blue",
+        "canonical": "#DFE6F5",
+        "tonalRamp": [
+          "#A9B7DC",
+          "#C4D4FF",
+          "#D6DEF5",
+          "#DFE6F5",
+          "#E6E9F0",
+          "#EEF1F6",
+          "#F2F6FF",
+          "#FFFFFF"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#C9CFDB",
+          "#E2E6EE",
+          "#EEF1F6",
+          "#F7F8FB",
+          "#FAFBFD",
+          "#FCFDFE",
+          "#FEFEFF",
+          "#FFFFFF"
+        ]
+      },
+      "subtle": {
+        "role": "neutral",
+        "displayName": "Subtle Slate",
+        "canonical": "#656D80",
+        "tonalRamp": [
+          "#1B2135",
+          "#2C3349",
+          "#424A60",
+          "#565E73",
+          "#656D80",
+          "#8D94A6",
+          "#C9CFDB",
+          "#EEF1F6"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#D6DEF5",
+        "tonalRamp": [
+          "#5F8BFF",
+          "#96B3FF",
+          "#A9B7DC",
+          "#C4D4FF",
+          "#D6DEF5",
+          "#E2EAFF",
+          "#EEF3FF",
+          "#F2F6FF"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home page title on the big sheet; Archivo 118% width, 800."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section and inner page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Role title on a sheet."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lead text and descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, tags, dates, places. Sentence case."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Pin-up entrance, 2px lift and highlighter draw."
+      },
+      {
+        "name": "pin-up",
+        "value": "560ms, 60ms step per sheet, from translate 0 -16px",
+        "purpose": "Sheets drop in one by one on load."
+      },
+      {
+        "name": "marker-draw",
+        "value": "420ms",
+        "purpose": "Highlighter draws under a role title on hover or focus."
+      },
+      {
+        "name": "lift",
+        "value": "200ms, translate 0 -2px",
+        "purpose": "Hover on linked sheets, notes and flyer."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "board-two-column",
+        "value": "1100px"
+      },
+      {
+        "name": "board-one-column",
+        "value": "640px"
+      },
+      {
+        "name": "tablet",
+        "value": "768px"
+      },
+      {
+        "name": "sign-in-split",
+        "value": "900px"
+      },
+      {
+        "name": "desktop-nav",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action: search, sign up, apply.",
+      "html": "<button class=\"ds-btn-primary\">Search roles</button>",
+      "css": ".ds-btn-primary{font-family:Archivo,ui-sans-serif,system-ui,sans-serif;background:#0047FF;color:#fff;border:1px solid #0047FF;border-radius:3px;padding:11px 24px;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s,border-color .2s}.ds-btn-primary:hover{background:#003AD6;border-color:#003AD6}.ds-btn-primary:focus-visible{outline:2px solid #0047FF;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Second action beside a primary.",
+      "html": "<button class=\"ds-btn-secondary\">See all roles</button>",
+      "css": ".ds-btn-secondary{font-family:Archivo,ui-sans-serif,system-ui,sans-serif;background:#fff;color:#0B1B4A;border:1px solid rgba(11,27,74,.2);border-radius:3px;padding:11px 24px;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}.ds-btn-secondary:hover{background:#0047FF;border-color:#0047FF;color:#fff}.ds-btn-secondary:focus-visible{outline:2px solid #0047FF;outline-offset:3px}"
+    },
+    {
+      "name": "Marker Button",
+      "kind": "button",
+      "refersTo": "button-marker",
+      "description": "Action on a cobalt board.",
+      "html": "<button class=\"ds-btn-marker\">Post a role</button>",
+      "css": ".ds-btn-marker{font-family:Archivo,ui-sans-serif,system-ui,sans-serif;background:#FFE14D;color:#0B1B4A;border:1px solid #FFE14D;border-radius:3px;padding:11px 24px;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s}.ds-btn-marker:hover{background:#F2CF00;border-color:#F2CF00}.ds-btn-marker:focus-visible{outline:2px solid #0B1B4A;outline-offset:3px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Search input with a leading icon on the head sheet.",
+      "html": "<label class=\"ds-field\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><input type=\"search\" placeholder=\"e.g. developer, data, PFE\"></label>",
+      "css": ".ds-field{position:relative;display:block;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;}.ds-field svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#6B7387;pointer-events:none}.ds-field input{height:52px;width:100%;box-sizing:border-box;border:1px solid rgba(11,27,74,.45);border-radius:3px;background:#fff;padding-left:46px;font:inherit;font-size:15px;color:#0B1B4A}.ds-field input::placeholder{color:#6B7387}.ds-field input:focus{border-color:#0047FF;outline:2px solid #0047FF;outline-offset:0}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Popular search shortcut with a count.",
+      "html": "<a class=\"ds-chip\" href=\"#\">In Tunisia <span>42</span></a>",
+      "css": ".ds-chip{font-family:Archivo,ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:3px;background:#EEF3FF;color:#0B1B4A;font-size:14px;text-decoration:none;transition:background-color .18s,color .18s}.ds-chip span{opacity:.65;font-variant-numeric:tabular-nums}.ds-chip:hover{background:#0047FF;color:#fff}.ds-chip:focus-visible{outline:2px solid #0047FF;outline-offset:3px}"
+    },
+    {
+      "name": "Role Sheet",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "One real role on a pinned paper sheet; lifts 2px and draws the highlighter on hover.",
+      "html": "<a class=\"ds-sheet\" href=\"#\"><span class=\"ds-pin\"></span><span class=\"ds-top\"><span class=\"ds-logo\">A</span><span class=\"ds-tag\">Internship</span></span><span class=\"ds-title\"><span class=\"ds-mark\">PFE: Full stack developer</span></span><span class=\"ds-co\">Example Company</span><span class=\"ds-date\">Posted 3 Dec 2026</span><span class=\"ds-place\">Tunis, Tunisia</span></a>",
+      "css": ".ds-sheet{font-family:Archivo,ui-sans-serif,system-ui,sans-serif;position:relative;display:flex;flex-direction:column;width:260px;box-sizing:border-box;padding:24px 20px 20px;background:#fff;color:#0B1B4A;border-radius:3px;text-decoration:none;transition:translate .2s cubic-bezier(.16,1,.3,1)}.ds-sheet:hover,.ds-sheet:focus-visible{translate:0 -2px}.ds-pin{position:absolute;top:-7px;left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 36% 34%,#ff9b8c 0 2.4px,#E63B2E 3.4px)}.ds-top{display:flex;justify-content:space-between;align-items:flex-start}.ds-logo{display:grid;place-items:center;width:40px;height:40px;border-radius:3px;background:#EEF3FF;font-weight:600}.ds-tag{background:#EEF3FF;color:#0047FF;border-radius:3px;padding:4px 8px;font-size:12.5px;font-weight:500}.ds-title{margin-top:16px;font-size:17px;line-height:1.35;font-weight:600}.ds-mark{background-image:linear-gradient(transparent 56%,#FFE14D 56% 92%,transparent 92%);background-repeat:no-repeat;background-size:0% 100%;transition:background-size .42s cubic-bezier(.16,1,.3,1)}.ds-sheet:hover .ds-mark,.ds-sheet:focus-visible .ds-mark{background-size:100% 100%}.ds-co{margin-top:4px;font-size:14px;opacity:.7}.ds-date{margin-top:4px;font-size:13px;opacity:.6}.ds-place{margin-top:12px;font-size:13.5px;opacity:.65}"
+    },
+    {
+      "name": "Sticky Note",
+      "kind": "custom",
+      "refersTo": "sticky-note",
+      "description": "Yellow note with a big count.",
+      "html": "<a class=\"ds-note\" href=\"#\"><span class=\"ds-count\">128</span><span class=\"ds-line\">open roles from 34 companies</span></a>",
+      "css": ".ds-note{font-family:Archivo,ui-sans-serif,system-ui,sans-serif;display:flex;flex-direction:column;justify-content:space-between;gap:24px;width:220px;box-sizing:border-box;padding:20px;background:#FFE14D;color:#0B1B4A;border-radius:2px;text-decoration:none;rotate:-1.6deg;transition:translate .2s cubic-bezier(.16,1,.3,1)}.ds-note:hover{translate:0 -2px}.ds-count{font-size:60px;font-weight:800;font-stretch:118%;letter-spacing:-.025em;line-height:1}.ds-line{font-size:15.5px;font-weight:500;line-height:1.3}"
+    },
+    {
+      "name": "Tear-off Flyer",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "Pinned flyer that invites companies to post a role.",
+      "html": "<a class=\"ds-flyer\" href=\"#\"><span class=\"ds-pin\"></span><span class=\"ds-copy\"><span class=\"ds-q\">Hiring in Tunisia?</span><span class=\"ds-a\">Post a role</span></span><span class=\"ds-strips\"><span>Le Bon Poste</span><span>Le Bon Poste</span><span>Le Bon Poste</span><span>Le Bon Poste</span></span></a>",
+      "css": ".ds-flyer{font-family:Archivo,ui-sans-serif,system-ui,sans-serif;position:relative;display:flex;flex-direction:column;width:220px;overflow:hidden;background:#fff;color:#0B1B4A;border-radius:3px;text-decoration:none;rotate:.8deg}.ds-pin{position:absolute;top:-7px;left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 36% 34%,#ff9b8c 0 2.4px,#E63B2E 3.4px)}.ds-copy{display:flex;flex-direction:column;gap:4px;padding:24px 20px 20px}.ds-q{font-size:14.5px;opacity:.7}.ds-a{font-size:19px;font-weight:600}.ds-strips{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;height:88px;border-top:1.5px dashed rgba(11,27,74,.3)}.ds-strips span{display:grid;place-items:center;writing-mode:vertical-rl;font-size:11px;font-weight:600;color:rgba(11,27,74,.6)}.ds-strips span+span{border-left:1.5px dashed rgba(11,27,74,.3)}"
+    },
+    {
+      "name": "Board Frame",
+      "kind": "custom",
+      "refersTo": "brand-cobalt",
+      "description": "Cobalt felt with faint pin holes inside a 12px deep ink frame.",
+      "html": "<div class=\"ds-board\"><div class=\"ds-paper\">Paper sheet</div></div>",
+      "css": ".ds-board{font-family:Archivo,ui-sans-serif,system-ui,sans-serif;padding:32px;border:12px solid #0B1B4A;background-color:#0047FF;background-image:radial-gradient(circle,rgba(11,27,74,.2) 1.1px,transparent 1.7px),radial-gradient(circle,rgba(11,27,74,.14) 1px,transparent 1.6px);background-size:37px 29px,23px 41px;background-position:0 0,11px 17px}.ds-paper{background:#fff;color:#0B1B4A;border-radius:3px;padding:28px;font-weight:800;font-stretch:118%;font-size:28px;letter-spacing:-.025em}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Icon buttons and small row actions in the workspace.",
+      "html": "<button class=\"ds-btn-quiet\">View all</button>",
+      "css": ".ds-btn-quiet{font-family:Archivo,ui-sans-serif,system-ui,sans-serif;background:transparent;color:#0B1B4A;border:1px solid transparent;border-radius:3px;padding:7px 14px;font-size:14px;font-weight:500;cursor:pointer;transition:background-color .2s,color .2s}.ds-btn-quiet:hover{background:#EEF3FF;color:#0047FF}.ds-btn-quiet:focus-visible{outline:2px solid #0047FF;outline-offset:2px}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The one white surface on the ice page.",
+      "html": "<div class=\"ds-card\"><h2>Recent applications</h2><p>Four roles in review.</p></div>",
+      "css": ".ds-card{font-family:Archivo,ui-sans-serif,system-ui,sans-serif;background:#fff;color:#0B1B4A;border-radius:3px;padding:28px}.ds-card h2{margin:0;font-size:20px;font-weight:700;line-height:1.3}.ds-card p{margin:8px 0 0;font-size:15px;color:rgba(11,27,74,.7)}"
+    },
+    {
+      "name": "Tag",
+      "kind": "badge",
+      "refersTo": "tag",
+      "description": "Tags, badges and statuses, tinted by tone.",
+      "html": "<span class=\"ds-tag\">In review</span>",
+      "css": ".ds-tag{font-family:Archivo,ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;background:#EEF3FF;color:#0B1B4A;border-radius:3px;padding:3px 8px;font-size:12.5px;line-height:20px;font-weight:600}"
+    },
+    {
+      "name": "Sidebar",
+      "kind": "navigation",
+      "refersTo": "sidebar",
+      "description": "Workspace navigation: deep ink with the current page in cobalt.",
+      "html": "<nav class=\"ds-side\"><a class=\"on\">Dashboard</a><a>Roles</a><a>Applications</a></nav>",
+      "css": ".ds-side{font-family:Archivo,ui-sans-serif,system-ui,sans-serif;display:flex;flex-direction:column;gap:2px;width:248px;background:#0B1B4A;padding:20px 14px}.ds-side a{border-radius:3px;padding:10px 12px;font-size:14.5px;font-weight:500;color:rgba(255,255,255,.75)}.ds-side a:hover{background:rgba(255,255,255,.1);color:#fff}.ds-side a.on{background:#0047FF;color:#fff}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Faculty Notice Board",
+    "overview": "The home page is the glass-cased notice board of a Tunisian engineering school, where PFE subjects and internships get pinned up. Each role is one white sheet, read sheet by sheet. The page refuses the usual job board layout: a centred headline on a navy band over a row of equal cards.\n\nThe board is cobalt felt with faint old pin holes, held in a deep ink frame. Paper sheets sit on it with small corners and a red push pin each. A yellow highlighter marks key words. Yellow sticky notes carry counts. Off the board, sections are white or ice, and the footer is deep ink. Everything is flat. Depth comes from overlap, tilt and the frame, never from shadows.\n\nThe voice is plain and local. Photos are generated scenes of people at work in Tunisia, pinned up as prints. They are never shown as real users, staff or offices.\n\nThe signed-in workspace shares the same tokens and components but stays quiet: a deep ink sidebar, a white top bar, white cards on ice, and the board only on the dashboard header.",
+    "keyCharacteristics": [
+      "A full-width cobalt board opens the home page and closes it; both run the whole window width.",
+      "One paper sheet per role, pinned, with a small fixed tilt when in a row.",
+      "Archivo: expanded and heavy for display, normal width for text.",
+      "Yellow is for the highlighter and sticky notes only.",
+      "Flat surfaces. No shadows, no glows, no one-sided accent borders.",
+      "Sentence-case buttons with 3px corners."
+    ],
+    "rules": [
+      {
+        "name": "The Felt and Frame Rule",
+        "body": "Cobalt is the board and the action colour. Deep ink frames it. Do not put cobalt text on the board or the board's dots on anything but cobalt.",
+        "section": "colors"
+      },
+      {
+        "name": "The Yellow Is Office Supplies Rule",
+        "body": "Yellow is a marker stroke or a sticky note. It is never a button fill on white, a background band, or a status colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Cream Rule",
+        "body": "Paper is pure white. No cream, beige or ivory anywhere.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "No uppercase and no letter spacing on public pages, including the small labels that the shared utilities would uppercase. The public stylesheet forces this.",
+        "section": "typography"
+      },
+      {
+        "name": "The Highlighter Rule",
+        "body": "Key words in a title get a yellow stroke. A role title draws it in on hover. Use it on one phrase per title at most.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Shadow Rule",
+        "body": "Do not add box-shadow, drop-shadow or glows to any public surface. A hover lifts the sheet 2px and that is all.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Tilt Only on Short Text Rule",
+        "body": "Tilts are small and fixed. Sheets that hold long text stay square.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep cobalt (#0047FF) as the brand colour for the board, primary buttons and links.",
+      "Do give every sheet a red pin (.pinned), and two for large sheets (.pinned-2).",
+      "Do use yellow only for the highlighter and sticky notes.",
+      "Do let the home hero board and the closing board run the full window width.",
+      "Do write buttons and small labels in sentence case.",
+      "Do keep fonts self-hosted. A new font or script needs a privacy policy update first.",
+      "Do keep photos as generated scenes, pinned as prints with empty alt text.",
+      "Do turn every motion off under reduced motion."
+    ],
+    "donts": [
+      "Don't add shadows or glows.",
+      "Don't add one-sided accent borders: no top stripes and no left bars. Use a tint or a solid fill.",
+      "Don't put a small label (an eyebrow or kicker) above a title.",
+      "Don't use cream, beige or ivory.",
+      "Don't tilt sheets that hold long text.",
+      "Don't present the photos as real users, staff, offices or partners.",
+      "Don't open a page with a centred headline on a navy band over a row of equal cards.",
+      "Don't use uppercase buttons here. They belong to the workspace.",
+      "Don't describe or restyle the /app workspace from this file."
+    ]
+  }
+}

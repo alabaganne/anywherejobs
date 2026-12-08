@@ -6,6 +6,8 @@ category: Professionnels
 audience: professionals
 published_at: 2026-10-13
 updated_at: 2026-10-15
+cover: /site-assets/blog/compare-job-offers.webp
+cover_alt: "Deux offres d’emploi imprimées, tenues côte à côte au-dessus d’un bureau à Tunis"
 translation: compare-job-opportunities-as-a-professional
 links:
   - label: "Offres d'emploi"

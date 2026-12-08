@@ -1,18 +1,20 @@
 ---
-title: "Internship interview questions and how to answer them"
-description: "Common internship interview questions with simple ways to answer, questions to ask the recruiter, and a one-week plan to prepare."
-excerpt: "The questions you will most likely hear in an internship interview, how to answer them with real examples, and how to prepare in a week."
+title: "Job interview questions and how to answer them"
+description: "Job interview questions for an internship or a first job: the common ones, simple answers with examples, and questions to ask the recruiter."
+excerpt: "The questions you will most likely hear in a job interview, how to answer them with real examples, and how to prepare in a week."
 category: Students
 audience: students
 published_at: 2026-10-15
-updated_at: 2026-10-15
+updated_at: 2026-12-07
 translation: internship-interview-questions
 draft: true
 links:
   - label: "Internships"
     href: "/opportunities/internships"
   - label: "Internships in Tunisia"
-    href: "/opportunities/tunisia?kind=internship"
+    href: "/opportunities/internships?country=TN"
+  - label: "Entry-level jobs"
+    href: "/opportunities/jobs?seniority=entry"
   - label: "PFE internships"
     href: "/opportunities/internships?program_type=pfe"
 faq:
@@ -26,11 +28,11 @@ faq:
     a: "Yes, a short page with your key examples and your questions for the recruiter. Glance at it, but do not read your answers from it."
 ---
 
-Most internship interviews ask the same few kinds of questions: who you are, why you want this internship, what you have already built or done, how you work with others, and practical details like dates. Prepare a short answer with one real example for each type, and practise saying them out loud. One focused week of preparation is usually enough.
+Most job interviews, for an internship or a first job, ask the same few kinds of questions: who you are, why you want this internship, what you have already built or done, how you work with others, and practical details like dates. Prepare a short answer with one real example for each type, and practise saying them out loud. One focused week of preparation is usually enough.
 
-## What questions are asked in an internship interview?
+## What questions are asked in a job interview?
 
-Recruiters know you are a student. They do not expect years of experience. They want to see that you can learn, that you understand the role, and that you will be easy to work with.
+For an internship or a first role, recruiters know you are starting out. They do not expect years of experience. They want to see that you can learn, that you understand the role, and that you will be easy to work with.
 
 Here are the main types of questions and what each one checks:
 
@@ -95,21 +97,23 @@ These come up often. Prepare one short story for each, or four or five stories t
 
 The goal is not to look perfect. It is to show that you learn and that you can work with others.
 
-## How do I answer tricky questions about weaknesses, pay and dates?
+## How do I answer tricky questions about weaknesses, salary and dates?
 
 ### "What is your main weakness?"
 
 Pick a real but small weakness, then say what you do about it. For example: "I used to say yes to too many tasks. Now I write down my tasks with deadlines and ask for priorities when I'm unsure."
 
-### Questions about pay
+### Questions about salary or pay
 
 If the offer does not say whether the internship is paid, it is fine to ask. Do it politely, near the end or when the recruiter brings it up. Keep the tone neutral: "Could you tell me if the internship includes a stipend?"
+
+For a job, look up salaries for the role before the interview, and give a realistic range if asked. Say whether you mean net or gross to avoid confusion.
 
 ### Dates and paperwork
 
 Know your exact start and end dates before the interview. If your school needs an internship agreement (convention de stage), say so and ask who handles it on the company side. Clear answers here make you look organised.
 
-## What should I ask the recruiter at the end?
+## What questions should I ask the recruiter at the end?
 
 Always have two or three questions ready. Good ones:
 
@@ -117,11 +121,12 @@ Always have two or three questions ready. Good ones:
 - "Who would I work with day to day?"
 - "What would make this internship a success for you?"
 - "How do you give feedback to interns?"
+- For a job: "What do the first weeks in the role look like?"
 - "What are the next steps after this interview?"
 
 Avoid questions that the offer already answers. They show you did not read it.
 
-## How do I prepare for an internship interview in one week?
+## How do I prepare for a job interview in one week?
 
 1. **Day 1:** Read the offer again. Highlight the tasks and skills. Write down why you match each one.
 2. **Day 2:** Research the company: website, products, recent news, and the team if you can find it.
@@ -131,14 +136,14 @@ Avoid questions that the offer already answers. They show you did not read it.
 6. **Day 6:** Prepare for the technical part if the role has one. Review the basics listed in the offer.
 7. **Day 7:** Sort out logistics. For an online interview, test your camera, microphone and connection, and find a quiet room. For an in-person interview, check the address and leave early.
 
-Also re-read your own CV and cover letter. The recruiter may ask about any line in them. If you need to improve them first, see our guides on the [internship CV](/blog/internship-cv) and the [internship cover letter](/blog/internship-cover-letter).
+Also re-read your own CV and cover letter. The recruiter may ask about any line in them. If you need to improve them first, see our guides on the [ATS CV](/blog/ats-cv) and the [internship cover letter](/blog/internship-cover-letter).
 
 ## What should I do after the interview?
 
 - Send a short thank-you email the same day or the next day. Mention one thing you discussed.
 - Write down the questions you were asked. They will help you next time.
 - If they gave you a date and you hear nothing after it, send one polite follow-up.
-- Keep applying until you sign an offer. One good interview is not yet an internship.
+- Keep applying until you sign an offer. One good interview is not yet a contract.
 
 If you are preparing for a final-year internship, our guide to the [PFE internship in Tunisia](/blog/pfe-internship-tunisia) explains what companies expect. For more ways to strengthen every application, read our [internship application tips](/blog/best-internship-application-tips). You can also browse current [internship offers](/opportunities/internships) and save your search so you can check new ones quickly.
 

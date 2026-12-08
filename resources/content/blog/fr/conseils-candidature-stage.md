@@ -6,6 +6,8 @@ category: Étudiants
 audience: students
 published_at: 2026-05-11
 updated_at: 2026-10-15
+cover: /site-assets/blog/internship-application-tips.webp
+cover_alt: "Une étudiante sur son ordinateur dans une bibliothèque, un CV imprimé à côté d’elle"
 translation: best-internship-application-tips
 links:
   - label: "Offres de stage"

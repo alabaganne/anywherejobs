@@ -1,18 +1,19 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { Head } from '@inertiajs/vue3';
+import PinnedNotes from '@/Components/Landing/PinnedNotes.vue';
 
+// The one page title. "page" sits in the workspace; "board" is the cobalt band that opens public inner pages.
 const props = defineProps({
-	title: { type: String, required: true },
+	title: { type: String, default: '' },
 	description: { type: String, default: '' },
-	// Browser tab title when it should differ from the heading.
+	// Browser tab title when it should differ from the heading (workspace only; public pages set their own).
 	documentTitle: { type: String, default: '' },
-	// Small uppercase label above the title.
-	label: { type: String, default: '' },
-	// "navy" shows a navy band with line art, like the public hero.
-	tone: { type: String, default: 'plain' },
+	variant: { type: String, default: 'page' },
+	titleId: { type: String, default: null },
+	// Board only: leaves room for a card the page pulls up over the bottom edge (.hero-overlap).
+	overlap: { type: Boolean, default: false },
 });
-const navy = computed(() => props.tone === 'navy');
 
 // Added after mount so it comes after the app-wide PageHead and its title wins.
 const mounted = ref(false);
@@ -20,32 +21,28 @@ onMounted(() => { mounted.value = true; });
 </script>
 
 <template>
-	<div v-if="navy" class="line-art relative mb-7 grid items-end gap-8 overflow-hidden rounded-card bg-navy px-10 pt-10 text-white max-[680px]:px-6 max-[680px]:pt-8" :class="$slots.art ? 'lg:grid-cols-[minmax(0,1fr)_auto]' : 'pb-10 max-[680px]:pb-8'">
-		<Head v-if="mounted" :title="`${documentTitle || title} | ${appName}`" />
-		<div class="min-w-0" :class="$slots.art ? 'pb-10 max-[680px]:pb-8' : ''">
-			<p v-if="label" class="mb-3 text-[13px] tracking-caps text-mist uppercase">{{ label }}</p>
-			<h1 class="text-[length:clamp(30px,3vw,42px)] font-medium leading-[1.15] [&_.accent]:text-blue-500"><slot name="title">{{ title }}</slot></h1>
-			<p v-if="description || $slots.description" class="mt-3 max-w-[560px] text-[16px] leading-[1.6] text-mist">
-				<slot name="description">{{ description }}</slot>
-			</p>
-			<div v-if="$slots.actions" class="mt-7 flex flex-wrap items-center gap-3">
-				<slot name="actions" />
+	<section v-if="variant === 'board'" :aria-labelledby="titleId" class="hero-dark">
+		<div class="public-container relative z-[1] flex items-start justify-between gap-12" :class="overlap ? 'pt-14 pb-[136px] max-[768px]:pt-10 max-[768px]:pb-[112px]' : 'pt-14 pb-16 max-[768px]:pt-10 max-[768px]:pb-12'">
+			<div class="min-w-0 max-w-[760px]">
+				<h1 :id="titleId" class="hero-title hero-enter text-white"><slot name="title">{{ title }}</slot></h1>
+				<p v-if="description" class="hero-lead hero-enter text-white/75" style="--i: 1">{{ description }}</p>
+				<div v-if="$slots.actions" class="hero-buttons hero-enter" style="--i: 2"><slot name="actions" /></div>
+				<slot name="below" />
 			</div>
+			<PinnedNotes />
 		</div>
-		<div v-if="$slots.art" class="hidden self-end lg:block"><slot name="art" /></div>
-	</div>
-	<div v-else class="flex items-end justify-between flex-wrap gap-4 mb-7">
-		<Head v-if="mounted" :title="`${documentTitle || title} | ${appName}`" />
+	</section>
+	<header v-else class="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+		<Head v-if="mounted && title" :title="`${documentTitle || title} | ${appName}`" />
 		<div class="min-w-0">
 			<slot name="before" />
-			<p v-if="label" class="mb-2.5 text-[13px] tracking-caps text-brand uppercase">{{ label }}</p>
-			<h1 class="text-[length:clamp(28px,2.6vw,36px)] font-medium leading-[1.15] text-navy">{{ title }}</h1>
-			<p v-if="description || $slots.description" class="text-subtle text-[16px] leading-[1.6] mt-2.5 max-w-[680px]">
+			<h1 :id="titleId" class="display text-[length:clamp(28px,2.8vw,40px)] leading-[1.08] text-ink-deep text-balance"><slot name="title">{{ title }}</slot></h1>
+			<p v-if="description || $slots.description" class="mt-3 max-w-[680px] text-[16px] leading-[1.6] text-ink-deep/70 text-pretty">
 				<slot name="description">{{ description }}</slot>
 			</p>
 		</div>
-		<div v-if="$slots.actions" class="flex items-center gap-2.5 flex-wrap">
+		<div v-if="$slots.actions" class="flex flex-wrap items-center gap-2.5">
 			<slot name="actions" />
 		</div>
-	</div>
+	</header>
 </template>

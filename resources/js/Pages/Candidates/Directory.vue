@@ -1,11 +1,13 @@
 <script setup>
+import Button from '@/Components/Ui/Button.vue';
+import Card from '@/Components/Ui/Card.vue';
 import { computed, ref, watch } from 'vue';
 import { router, usePage } from '@inertiajs/vue3';
-import { ArrowRight, Search, Users } from '@lucide/vue';
+import { ArrowRight, FileText, Search, Users } from '@lucide/vue';
 import CandidateCard from '@/Components/Candidate/CandidateCard.vue';
 import PublicLayout from '@/Layouts/Public.vue';
 import ClosingBanner from '@/Components/Landing/ClosingBanner.vue';
-import LandingHero from '@/Components/Landing/LandingHero.vue';
+import PageHeader from '@/Components/Ui/PageHeader.vue';
 import Pagination from '@/Components/Ui/Pagination.vue';
 
 const props = defineProps({
@@ -27,41 +29,59 @@ const visit = (changes) => {
 	router.get(`${prefix.value}/candidates`, Object.fromEntries(Object.entries(query).filter(([, value]) => value)), { preserveScroll: true, preserveState: true });
 };
 const filtered = computed(() => !!(props.filters.search || props.filters.field || props.filters.resume));
+// The count line says what is being counted: the field, the resume filter and the search.
+const summary = computed(() => {
+	const one = props.candidates.total === 1;
+	const field = props.fields.find((item) => item.id === props.filters.field)?.name;
+	return [
+		one ? text('profile', 'profil') : text('profiles', 'profils'),
+		field && text(`in ${field}`, `en ${field}`),
+		props.filters.resume && text('with a shared resume', 'avec un CV partagé'),
+		props.filters.search && text(`matching “${props.filters.search}”`, `pour « ${props.filters.search} »`),
+	].filter(Boolean).join(' ');
+});
+const chip = 'chip focus-ring shrink-0 whitespace-nowrap max-[768px]:min-h-11';
 </script>
 
 <template>
 	<PublicLayout>
-		<div class="landing bg-pale">
-			<LandingHero title-id="candidates-title" overlap :label="text('Candidate profiles', 'Profils de candidats')" :lead="text(`Each candidate chose to share this profile, and the ${appName} team checked it before it went live. Some also share their resume and contact details, so you can reach out directly.`, `Chaque candidat a choisi de partager ce profil, et l’équipe ${appName} l’a vérifié avant sa mise en ligne. Certains partagent aussi leur CV et leurs coordonnées pour que vous puissiez les contacter directement.`)">
-				{{ text('Candidates', 'Des candidats') }} <span class="accent">{{ text('ready for their next role.', 'prêts pour leur prochain poste.') }}</span>
-			</LandingHero>
+		<div class="landing bg-ice">
+			<PageHeader variant="board" title-id="candidates-title" overlap :description="text(`Each candidate chose to share this profile, and the ${appName} team checked it before it went live. Some also share their resume and contact details, so you can reach out directly.`, `Chaque candidat a choisi de partager ce profil, et l’équipe ${appName} l’a vérifié avant sa mise en ligne. Certains partagent aussi leur CV et leurs coordonnées pour que vous puissiez les contacter directement.`)">
+				<template #title>{{ text('Candidates', 'Des candidats') }} <span class="accent">{{ text('ready for their next role.', 'prêts pour leur prochain poste.') }}</span></template>
+			</PageHeader>
 
-			<div class="public-container hero-overlap pb-20">
-				<div class="rounded-card border border-line bg-white p-6 max-[768px]:p-4">
+			<div class="public-container hero-overlap pb-section">
+				<Card padding="sm">
 					<form class="flex gap-3 max-[480px]:flex-col" role="search" :action="`${prefix}/candidates`" method="get" @submit.prevent="visit({})">
 						<label class="field flex-1 min-w-0">
 							<span class="sr-only">{{ text('Search candidates', 'Rechercher des candidats') }}</span>
 							<Search aria-hidden="true" />
 							<input v-model="search" name="search" type="search" maxlength="100" :placeholder="text('Name, role, skill or location', 'Nom, poste, compétence ou lieu')" />
 						</label>
-						<button type="submit" class="cta cta-primary focus-ring h-[52px]">{{ text('Search', 'Rechercher') }}</button>
+						<Button type="submit" class="focus-ring">{{ text('Search', 'Rechercher') }}</Button>
 					</form>
-					<div class="mt-4 flex gap-2 py-1 -mx-4 px-4 overflow-x-auto [scrollbar-width:none] sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible" role="group" :aria-label="text('Filter candidates', 'Filtrer les candidats')">
-						<button type="button" class="chip focus-ring shrink-0 whitespace-nowrap" :class="{ 'is-active': !filters.field }" :aria-pressed="!filters.field" @click="visit({ field: null })">{{ text('All fields', 'Tous les domaines') }}</button>
-						<button v-for="field in fields" :key="field.id" type="button" class="chip focus-ring shrink-0 whitespace-nowrap" :class="{ 'is-active': filters.field === field.id }" :aria-pressed="filters.field === field.id" @click="visit({ field: field.id })">{{ field.name }}</button>
-						<button type="button" class="chip focus-ring shrink-0 whitespace-nowrap" :class="{ 'is-active': filters.resume }" :aria-pressed="!!filters.resume" @click="visit({ resume: filters.resume ? null : 1 })">{{ text('Resume shared', 'CV partagé') }}</button>
+					<!-- Fields first, then the resume switch. On phones the row scrolls sideways and fades at the edge. -->
+					<div class="-mx-4 mt-3 flex items-center gap-2 overflow-x-auto py-1.5 pr-12 pl-4 [scrollbar-width:none] [mask-image:linear-gradient(to_right,#000_calc(100%-44px),transparent)] min-[640px]:mx-0 min-[640px]:flex-wrap min-[640px]:overflow-visible min-[640px]:px-0 min-[640px]:[mask-image:none]" role="group" :aria-label="text('Filter candidates', 'Filtrer les candidats')">
+						<button type="button" :class="[chip, { 'is-active': !filters.field }]" :aria-pressed="!filters.field" @click="visit({ field: null })">{{ text('All fields', 'Tous les domaines') }}</button>
+						<button v-for="field in fields" :key="field.id" type="button" :class="[chip, { 'is-active': filters.field === field.id }]" :aria-pressed="filters.field === field.id" @click="visit({ field: field.id })">{{ field.name }}</button>
+						<span class="mx-1.5 h-6 w-px shrink-0 bg-ink-deep/20" aria-hidden="true"></span>
+						<button type="button" :class="[chip, '[&.is-active_svg]:text-white', { 'is-active': filters.resume }]" :aria-pressed="!!filters.resume" @click="visit({ resume: filters.resume ? null : 1 })"><FileText aria-hidden="true" />{{ text('Resume shared', 'CV partagé') }}</button>
 					</div>
-				</div>
+				</Card>
 
-				<section class="mt-10" :aria-label="text('All candidate profiles', 'Tous les profils de candidats')">
-					<p class="mb-5 text-[15px] text-subtle" aria-live="polite"><strong class="font-medium text-navy">{{ candidates.total }}</strong> {{ candidates.total === 1 ? text('profile', 'profil') : text('profiles', 'profils') }}</p>
-					<div v-if="!list.length" class="panel flex flex-col items-center px-5 py-16 text-center">
-						<span class="icon-tile" aria-hidden="true"><Users class="size-6" /></span>
-						<h2 class="mt-5 text-[22px] font-medium text-navy">{{ filtered ? text('No candidates found', 'Aucun candidat trouvé') : text('No public profiles yet', 'Aucun profil public pour le moment') }}</h2>
-						<p class="mt-2 text-subtle">{{ filtered ? text('Try another name, skill or field.', 'Essayez un autre nom, une autre compétence ou un autre domaine.') : text('Check back soon.', 'Revenez bientôt.') }}</p>
-						<Link v-if="filtered" :href="`${prefix}/candidates`" class="cta cta-secondary focus-ring mt-6">{{ text('Clear filters', 'Effacer les filtres') }}</Link>
+				<section class="mt-10 max-[768px]:mt-8" aria-labelledby="candidates-list-title">
+					<h2 id="candidates-list-title" class="sr-only">{{ text('All candidate profiles', 'Tous les profils de candidats') }}</h2>
+					<div class="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1" :class="!list.length && 'sr-only'">
+						<p class="text-[15px] text-ink-deep/70 tabular-nums" aria-live="polite"><strong class="font-medium text-ink-deep">{{ candidates.total }}</strong> {{ summary }}</p>
+						<Link v-if="filtered && list.length" :href="`${prefix}/candidates`" class="landing-link link-draw focus-ring" preserve-scroll>{{ text('Clear filters', 'Effacer les filtres') }}</Link>
 					</div>
-					<div v-else class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,340px),1fr))] gap-6">
+					<div v-if="!list.length" class="panel flex flex-col items-center px-5 py-16 text-center max-[768px]:py-12">
+						<span class="icon-tile" aria-hidden="true"><Users class="size-6" /></span>
+						<h3 class="mt-5 text-[22px] font-medium text-ink-deep">{{ filtered ? text('No candidates found', 'Aucun candidat trouvé') : text('No public profiles yet', 'Aucun profil public pour le moment') }}</h3>
+						<p class="mt-2 max-w-[46ch] text-ink-deep/70 text-pretty">{{ filtered ? text('Try another name, skill or field.', 'Essayez un autre nom, une autre compétence ou un autre domaine.') : text('Check back soon.', 'Revenez bientôt.') }}</p>
+						<Button v-if="filtered" :href="`${prefix}/candidates`" variant="secondary" class="focus-ring mt-6">{{ text('Clear filters', 'Effacer les filtres') }}</Button>
+					</div>
+					<div v-else class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-6 max-[480px]:gap-4">
 						<CandidateCard v-for="candidate in list" :key="candidate.id" :candidate="candidate" />
 					</div>
 					<Pagination :meta="candidates" />
@@ -69,8 +89,8 @@ const filtered = computed(() => !!(props.filters.search || props.filters.field |
 			</div>
 
 			<ClosingBanner :title="text('Want your profile here?', 'Vous voulez apparaître ici ?')" :body="text(`Fill in your candidate profile, then ask to show it on ${appName} from your profile page. We check every profile before it goes live.`, `Complétez votre profil de candidat, puis demandez à l’afficher sur ${appName} depuis votre page de profil. Nous vérifions chaque profil avant sa mise en ligne.`)">
-				<Link v-if="user" :href="route('profile.show')" class="cta cta-light focus-ring">{{ text('Open your profile', 'Ouvrir votre profil') }}<ArrowRight class="action-icon" aria-hidden="true" /></Link>
-				<Link v-else :href="`${prefix}/register`" class="cta cta-light focus-ring">{{ text('Create a free account', 'Créer un compte gratuit') }}<ArrowRight class="action-icon" aria-hidden="true" /></Link>
+				<Button v-if="user" :href="route('profile.show')" variant="light" class="focus-ring">{{ text('Open your profile', 'Ouvrir votre profil') }}<ArrowRight class="action-icon" aria-hidden="true" /></Button>
+				<Button v-else :href="`${prefix}/register`" variant="light" class="focus-ring">{{ text('Create a free account', 'Créer un compte gratuit') }}<ArrowRight class="action-icon" aria-hidden="true" /></Button>
 			</ClosingBanner>
 		</div>
 	</PublicLayout>

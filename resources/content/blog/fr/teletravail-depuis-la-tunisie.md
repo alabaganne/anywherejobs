@@ -1,20 +1,20 @@
 ---
-title: "Télétravail depuis la Tunisie : trouver un emploi remote"
-description: "Télétravail depuis la Tunisie : où trouver un emploi remote ouvert aux candidats en Tunisie, vérifier l'éligibilité, le type de contrat et le paiement."
-excerpt: "Où trouver des postes à distance qui acceptent vraiment les candidats basés en Tunisie, comment lire le type de contrat, et quoi vérifier avant le premier paiement."
+title: "Télétravail et travail en ligne depuis la Tunisie"
+description: "Télétravail en Tunisie : où trouver un emploi remote ou un travail en ligne ouvert aux candidats en Tunisie, le type de contrat et le paiement."
+excerpt: "Les vraies options de travail en ligne depuis la Tunisie, où trouver des postes à distance qui vous acceptent, et quoi vérifier avant le premier paiement."
 category: Professionnels
 audience: professionals
 published_at: 2026-10-15
-updated_at: 2026-10-15
+updated_at: 2026-12-07
 translation: remote-jobs-from-tunisia
 draft: true
 links:
-  - label: "Remote depuis la Tunisie"
-    href: "/fr/opportunities/remote-from-tunisia"
+  - label: "Offres en télétravail"
+    href: "/fr/opportunities?work_type=remote"
   - label: "Emplois en télétravail"
     href: "/fr/opportunities/jobs?work_type=remote"
   - label: "Offres avec relocalisation"
-    href: "/fr/opportunities/relocation"
+    href: "/fr/opportunities?relocation=1"
 faq:
   - q: "Peut-on travailler à distance pour une entreprise étrangère en vivant en Tunisie ?"
     a: "Souvent oui, si l'employeur accepte la Tunisie comme lieu de travail. La façon dont vous êtes recruté et payé a des effets fiscaux et juridiques : faites le point avec un comptable."
@@ -26,17 +26,30 @@ faq:
     a: "Lisez d'abord les deux contrats : clauses d'exclusivité et de conflit d'intérêts. Certains contrats l'interdisent, et cacher un second emploi peut coûter les deux."
 ---
 
-Le télétravail depuis la Tunisie pour une entreprise étrangère est possible, mais beaucoup d'offres marquées « remote » n'acceptent que certains pays. Cherchez des postes qui citent la Tunisie, l'Afrique, une grande région ou « partout », faites confirmer par l'employeur, puis vérifiez le type de contrat et la façon dont vous serez payé avant d'accepter. En tant que résident en Tunisie, vous restez soumis aux règles fiscales, sociales et de change : faites le point avec un comptable ou les sources officielles.
+Le télétravail et le travail en ligne depuis la Tunisie sont possibles, avec une entreprise tunisienne ou étrangère. Pour un employeur étranger, mais beaucoup d'offres marquées « remote » n'acceptent que certains pays. Cherchez des postes qui citent la Tunisie, l'Afrique, une grande région ou « partout », faites confirmer par l'employeur, puis vérifiez le type de contrat et la façon dont vous serez payé avant d'accepter. En tant que résident en Tunisie, vous restez soumis aux règles fiscales, sociales et de change : faites le point avec un comptable ou les sources officielles.
 
 ## Où trouver un emploi remote depuis la Tunisie ?
 
-- **{site}.** La page [remote depuis la Tunisie](/fr/opportunities/remote-from-tunisia) regroupe les offres dont la source indique que les candidats basés en Tunisie peuvent postuler. Vous pouvez enregistrer votre recherche et ouvrir la page de candidature d'origine depuis chaque annonce.
+- **{site}.** Le site ne publie que des postes que l'on peut occuper en vivant en Tunisie. Les [offres en télétravail](/fr/opportunities?work_type=remote) regroupent les postes à distance, avec pour chacun les pays d'où l'on peut postuler. Vous pouvez enregistrer votre recherche et ouvrir la page de candidature d'origine depuis chaque annonce.
 - **Les pages carrières des entreprises « remote-first ».** Beaucoup d'entreprises entièrement à distance publient la liste des pays où elles peuvent recruter. Commencez par là.
 - **Les sites d'offres spécialisés dans le télétravail.** Ils regroupent les postes à distance de nombreuses entreprises. Filtrez toujours par pays, car beaucoup de postes sont réservés aux États-Unis ou à l'Europe.
 - **LinkedIn.** Cherchez votre métier avec le filtre « télétravail », puis lisez les conditions de lieu de chaque annonce. Suivez les entreprises qui recrutent sur plusieurs régions.
 - **Les plateformes de freelance.** Utiles pour les contrats et les missions courtes. Vérifiez les frais, les moyens de paiement et les options de retrait depuis la Tunisie avant de vous lancer.
 - **Votre réseau.** Anciens collègues et camarades à l'étranger, projets open source et communautés en ligne entendent souvent parler des postes en premier.
 - **Les entreprises tunisiennes qui travaillent pour l'étranger.** Beaucoup proposent du télétravail ou de l'hybride avec un contrat local. C'est souvent la formule la plus simple pour la fiscalité et le salaire.
+
+## Travail en ligne en Tunisie : quelles options ?
+
+« Travail en ligne » recouvre quatre situations très différentes. Sachez laquelle vous cherchez avant de postuler.
+
+| Option | Pour qui | À vérifier |
+|---|---|---|
+| Emploi en télétravail dans une entreprise tunisienne | Ceux qui veulent un contrat local, un salaire en dinars et la CNSS | Les jours au bureau, le matériel fourni, les horaires |
+| Emploi à distance pour une entreprise étrangère | Les profils expérimentés, surtout en informatique, à l'aise en anglais | Que la Tunisie est bien acceptée, le type de contrat, le paiement |
+| Missions en freelance | Ceux qui savent trouver des clients et facturer | Les frais de la plateforme, le statut à déclarer, la réception des paiements |
+| Petits travaux en ligne pour étudiants | Saisie, traduction, cours particuliers, modération | Les arnaques : on ne paie jamais pour obtenir un travail |
+
+Les deux premières options sont des emplois salariés, avec un contrat et un salaire fixe. Ce sont celles que {site} publie. Pour les missions en freelance, renseignez-vous sur le statut d'auto-entrepreneur (autoentrepreneur.tn) avant de facturer vos premiers clients.
 
 ## Comment savoir si une offre en télétravail accepte les candidats en Tunisie ?
 
@@ -108,7 +121,7 @@ Les équipes à distance cherchent des personnes autonomes. Montrez que vous l'�
 - **Apportez des preuves.** Un portfolio, du code public, des études de cas ou des résultats chiffrés.
 - **Préparez des références** de managers ou de clients qui peuvent confirmer que vous livrez en autonomie.
 
-Si vous recevez plusieurs offres, comparez l'ensemble : rémunération après frais et impôts, type de contrat, avantages, horaires et perspectives. Notre guide pour [comparer des offres d'emploi](/fr/blog/comparer-des-offres-emploi) vous y aide. Vous pouvez aussi consulter les [offres à distance ouvertes depuis la Tunisie](/fr/opportunities/remote-from-tunisia).
+Si vous recevez plusieurs offres, comparez l'ensemble : rémunération après frais et impôts, type de contrat, avantages, horaires et perspectives. Notre guide pour [comparer des offres d'emploi](/fr/blog/comparer-des-offres-emploi) vous y aide. Vous pouvez aussi consulter les [offres en télétravail](/fr/opportunities?work_type=remote).
 
 ## Comment éviter les arnaques au télétravail ?
 

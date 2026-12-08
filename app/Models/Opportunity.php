@@ -13,7 +13,7 @@ class Opportunity extends Model
     use HasFactory;
 
     protected $fillable = [
-        'title', 'description', 'company_id', 'field_id', 'city_id', 'attachments',
+        'title', 'description', 'company_id', 'posted_by_id', 'field_id', 'city_id', 'attachments',
         'closing_at', 'work_type', 'duration_weeks', 'term', 'pay_amount', 'pay_unit',
         'status', 'kind', 'origin', 'application_mode', 'application_url', 'slug',
         'publication_status', 'posted_at', 'first_seen_at', 'last_verified_at',
@@ -100,6 +100,12 @@ class Opportunity extends Model
                 $opportunity->posted_at = now();
             }
         });
+    }
+
+    // Who shared it on the site; companies' own posts carry their account too.
+    public function poster()
+    {
+        return $this->belongsTo(User::class, 'posted_by_id');
     }
 
     public function company()

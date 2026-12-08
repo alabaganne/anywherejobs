@@ -2,6 +2,9 @@
 import { computed, h } from 'vue';
 import { Link } from '@inertiajs/vue3';
 import AppShell from '@/Layouts/AppShell.vue';
+import PageHeader from '@/Components/Ui/PageHeader.vue';
+import Button from '@/Components/Ui/Button.vue';
+import Card from '@/Components/Ui/Card.vue';
 import Pagination from '@/Components/Ui/Pagination.vue';
 import PublicReview from '@/Components/Candidate/PublicReview.vue';
 import { useText } from '@/composables/useText';
@@ -37,13 +40,11 @@ const meta = computed(() => props.candidates.meta ?? props.candidates);
 
 <template>
 	<div class="px-8 max-[680px]:px-5 pt-8 pb-14 w-full max-w-wrap mx-auto">
-		<div class="mb-6 flex items-end justify-between gap-4 flex-wrap">
-			<div>
-			<h1 class="text-[length:clamp(28px,2.6vw,36px)] font-medium leading-[1.15] text-navy">{{ text('Candidates', 'Candidats') }}</h1>
-			<p class="text-muted text-[15px] mt-1.5">{{ text(`Every candidate profile on ${appName}. Approve the ones that asked to be shown on the public site.`, `Tous les profils de candidats sur ${appName}. Approuvez ceux qui ont demandé à apparaître sur le site public.`) }}</p>
-			</div>
-			<Link class="cta cta-primary" :href="route('candidates.create')">{{ text('Add candidate', 'Ajouter un candidat') }}</Link>
-		</div>
+		<PageHeader :title="text('Candidates', 'Candidats')" :description="text(`Every candidate profile on ${appName}. Approve the ones that asked to be shown on the public site.`, `Tous les profils de candidats sur ${appName}. Approuvez ceux qui ont demandé à apparaître sur le site public.`)">
+			<template #actions>
+				<Button :href="route('candidates.create')">{{ text('Add candidate', 'Ajouter un candidat') }}</Button>
+			</template>
+		</PageHeader>
 
 		<nav class="flex flex-wrap gap-2 mb-5" :aria-label="text('Filter candidates', 'Filtrer les candidats')">
 			<Link
@@ -58,26 +59,28 @@ const meta = computed(() => props.candidates.meta ?? props.candidates);
 		</nav>
 
 		<div class="grid grid-cols-3 gap-[18px] max-[1180px]:grid-cols-2 max-[760px]:grid-cols-1">
-			<article
+			<Card
 				v-for="candidate in candidates.data"
 				:key="candidate.id"
-				class="bg-white border border-transparent rounded-card flex flex-col transition-all hover:border-blue-300 hover:-translate-y-[3px]"
+				tag="article"
+				padding="none"
+				class="flex flex-col"
 			>
 				<div class="px-6 py-8 flex flex-col items-center text-center">
-					<div class="w-[72px] h-[72px] rounded-card bg-brand grid place-items-center text-white font-medium text-[26px]">{{ initialsFor(candidate.name) }}</div>
-					<h3 class="mt-4 text-[20px] leading-[1.35] text-navy">{{ candidate.name }}</h3>
-					<span class="text-[13px] text-muted mt-1">{{ candidate.headline || candidate.field?.name || text('Candidate', 'Candidat') }}</span>
+					<div class="w-[72px] h-[72px] rounded-sheet bg-brand grid place-items-center text-white font-semibold text-[26px]">{{ initialsFor(candidate.name) }}</div>
+					<h3 class="mt-4 text-[20px] leading-[1.3] font-bold text-ink-deep">{{ candidate.name }}</h3>
+					<span class="text-[13px] text-ink-deep/60 mt-1">{{ candidate.headline || candidate.field?.name || text('Candidate', 'Candidat') }}</span>
 				</div>
 				<div v-if="candidate.public_status" class="px-6 pb-4">
 					<PublicReview :candidate="candidate" compact />
 				</div>
 				<div class="flex gap-2.5 px-6 pb-6 mt-auto">
-					<Link class="flex-1 justify-center h-[42px] inline-flex items-center font-medium text-[15px] rounded-card bg-blue-600 text-white hover:bg-blue-700 transition-colors" :href="route('candidates.show', candidate.id)">{{ text('Profile', 'Profil') }}</Link>
+					<Button class="flex-1" :href="route('candidates.show', candidate.id)">{{ text('Profile', 'Profil') }}</Button>
 				</div>
-			</article>
+			</Card>
 		</div>
 
-		<div v-if="!candidates.data.length" class="text-center py-[60px] text-muted">{{ filter === 'pending' ? text('No profiles are waiting for review.', 'Aucun profil n’attend de validation.') : filter === 'approved' ? text('No public profiles yet.', 'Aucun profil public pour le moment.') : text('No candidates found.', 'Aucun candidat trouvé.') }}</div>
+		<div v-if="!candidates.data.length" class="text-center py-[60px] text-ink-deep/60">{{ filter === 'pending' ? text('No profiles are waiting for review.', 'Aucun profil n’attend de validation.') : filter === 'approved' ? text('No public profiles yet.', 'Aucun profil public pour le moment.') : text('No candidates found.', 'Aucun candidat trouvé.') }}</div>
 
 		<Pagination :meta="meta" />
 	</div>

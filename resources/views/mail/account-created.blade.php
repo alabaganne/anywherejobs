@@ -3,7 +3,7 @@
 
 {!! __('Hi :name,', ['name' => $name]) !!}
 
-{{ __('An account was created for you on :app, where students and professionals find internships and jobs in Tunisia and worldwide.', ['app' => config('app.name')]) }}
+{{ __('An account was created for you on :app, where students and professionals find internships and jobs in Tunisia.', ['app' => config('app.name')]) }}
 
 {{ __('Choose a password to sign in. This also confirms your email address.') }}
 

@@ -119,10 +119,10 @@ Les recruteurs passent souvent peu de temps sur votre profil. Rendez ce moment u
 
 ## Comment faire sortir sa candidature du lot ?
 
-- Adaptez votre CV à l'offre. Placez en premier les technologies demandées, si vous les maîtrisez vraiment. Notre guide du [CV pour un stage](/fr/blog/cv-pour-stage) montre comment faire.
+- Adaptez votre CV à l'offre. Placez en premier les technologies demandées, si vous les maîtrisez vraiment. Notre guide du [CV pour un stage](/fr/blog/cv-ats) montre comment faire.
 - Mettez vos liens GitHub et démo en haut du CV.
 - Écrivez un message court et précis : une ligne sur l'entreprise, une sur le projet qui vous intéresse, une sur votre meilleur projet en lien.
-- Préparez-vous à un test technique ou à un exercice de code en direct. Entraînez-vous à expliquer votre raisonnement à voix haute. Notre guide sur les [questions d'entretien de stage](/fr/blog/entretien-de-stage-questions) couvre le reste de l'entretien.
+- Préparez-vous à un test technique ou à un exercice de code en direct. Entraînez-vous à expliquer votre raisonnement à voix haute. Notre guide sur les [questions d'entretien de stage](/fr/blog/entretien-d-embauche-questions) couvre le reste de l'entretien.
 
 Postulez dans plusieurs entreprises en parallèle et tenez un tableau simple : où, quand, et quelle réponse. Une recherche régulière vaut mieux qu'un gros effort ponctuel.
 

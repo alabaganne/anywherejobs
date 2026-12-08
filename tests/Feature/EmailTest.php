@@ -44,7 +44,7 @@ class EmailTest extends TestCase
     {
         $this->assertStringContainsString(config('site.brand.wordmark_png'), $html);
         $this->assertStringContainsString('#0047ff', $html);
-        $this->assertStringContainsString('IT internships and jobs around the world', $html);
+        $this->assertStringContainsString('Jobs and internships in Tunisia', $html);
         $this->assertStringNotContainsString('Laravel', $html);
     }
 

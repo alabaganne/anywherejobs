@@ -72,14 +72,13 @@ const sections = computed(() => [
 <template>
 	<PublicLayout>
 		<LegalPage
-			:label="text('Legal', 'Mentions légales')"
 			:title="text('Terms of use', 'Conditions d’utilisation')"
 			:lead="text(`The rules for using ${appName}, for candidates and for companies.`, `Les règles d’utilisation du site ${appName}, pour les candidats et pour les entreprises.`)"
 			:updated="text('Last updated: 20 October 2026', 'Dernière mise à jour : 20 octobre 2026')"
 			:toc-label="text('On this page', 'Sur cette page')"
 			:sections="sections"
 		>
-			<p class="mt-14 rounded-card bg-pale px-6 py-5 text-[15px] text-subtle">{{ text('See also our', 'Voir aussi notre') }} <Link :href="`${prefix}/privacy`" class="focus-ring font-medium text-brand underline underline-offset-4 hover:text-navy">{{ text('privacy policy', 'politique de confidentialité') }}</Link>.</p>
+			<p class="mt-12 rounded-sheet bg-ice px-6 py-5 text-[15px] leading-[1.7] text-ink-deep/70">{{ text('See also our', 'Voir aussi notre') }} <Link :href="`${prefix}/privacy`" class="focus-ring rounded-[2px] font-medium text-brand underline decoration-brand/30 underline-offset-4 transition-colors duration-180 hover:text-ink-deep hover:decoration-current">{{ text('privacy policy', 'politique de confidentialité') }}</Link>.</p>
 		</LegalPage>
 	</PublicLayout>
 </template>

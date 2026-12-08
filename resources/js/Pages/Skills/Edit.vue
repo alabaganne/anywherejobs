@@ -3,6 +3,10 @@ import { ChevronRight } from '@lucide/vue';
 import { computed, h } from 'vue';
 import { Link, router, useForm } from '@inertiajs/vue3';
 import AppShell from '@/Layouts/AppShell.vue';
+import PageHeader from '@/Components/Ui/PageHeader.vue';
+import Button from '@/Components/Ui/Button.vue';
+import Card from '@/Components/Ui/Card.vue';
+import Field from '@/Components/Ui/Field.vue';
 import { useText } from '@/composables/useText';
 
 defineOptions({
@@ -43,29 +47,27 @@ const destroy = () => {
 
 <template>
 	<div class="px-8 max-[680px]:px-5 pt-8 pb-14 w-full max-w-[640px] mx-auto">
-		<div class="flex items-center gap-2 text-[13.5px] text-muted font-medium mb-[22px] [&_svg]:w-3.5 [&_svg]:h-3.5 [&_svg]:text-muted-2">
-			<Link class="hover:text-blue-700" :href="route('skills.index')">{{ text('Skills', 'Compétences') }}</Link>
-			<component :is="icons.chevron" aria-hidden="true" />
-			<span class="text-ink-700 font-medium">{{ editing ? skill.name : text('New skill', 'Nouvelle compétence') }}</span>
-		</div>
+		<PageHeader :title="editing ? text('Edit skill', 'Modifier la compétence') : text('Add a skill', 'Ajouter une compétence')">
+			<template #before>
+				<div class="mb-3 flex items-center gap-2 text-[13.5px] font-medium text-ink-deep/60 [&_svg]:size-3.5 [&_svg]:text-ink-deep/45">
+					<Link class="hover:text-brand" :href="route('skills.index')">{{ text('Skills', 'Compétences') }}</Link>
+					<component :is="icons.chevron" aria-hidden="true" />
+					<span class="font-medium text-ink-deep/70">{{ editing ? skill.name : text('New skill', 'Nouvelle compétence') }}</span>
+				</div>
+			</template>
+            <template v-if="editing" #description>{{ text(`Used by ${skill.opportunities_count} ${skill.opportunities_count === 1 ? 'role' : 'roles'} and ${skill.candidates_count} ${skill.candidates_count === 1 ? 'candidate' : 'candidates'}.`, `Utilisée par ${skill.opportunities_count} ${skill.opportunities_count > 1 ? 'offres' : 'offre'} et ${skill.candidates_count} ${skill.candidates_count > 1 ? 'candidats' : 'candidat'}.`) }}</template>
+		</PageHeader>
 
-		<div class="mb-6">
-			<h1 class="text-[length:clamp(28px,2.6vw,36px)] font-medium leading-[1.15] text-navy">{{ editing ? text('Edit skill', 'Modifier la compétence') : text('Add a skill', 'Ajouter une compétence') }}</h1>
-			<p v-if="editing" class="text-muted text-[15px] mt-1.5">{{ text(`Used by ${skill.opportunities_count} ${skill.opportunities_count === 1 ? 'role' : 'roles'} and ${skill.candidates_count} ${skill.candidates_count === 1 ? 'candidate' : 'candidates'}.`, `Utilisée par ${skill.opportunities_count} ${skill.opportunities_count > 1 ? 'offres' : 'offre'} et ${skill.candidates_count} ${skill.candidates_count > 1 ? 'candidats' : 'candidat'}.`) }}</p>
-		</div>
-
-		<form class="bg-white border border-transparent rounded-card" @submit.prevent="submit">
-			<div class="px-8 max-[560px]:px-5 py-[26px]">
-				<label class="block text-[14px] font-medium mb-2 text-navy" for="name">{{ text('Name', 'Nom') }}</label>
-				<input id="name" v-model="form.name" class="fld" type="text" maxlength="80" :placeholder="text('e.g. Laravel', 'p. ex. Laravel')">
-				<div v-if="form.errors.name" class="text-xs text-red-600 mt-[7px]">{{ form.errors.name }}</div>
+		<Card tag="form" padding="none" @submit.prevent="submit">
+			<div class="p-7 max-[680px]:p-5">
+				<Field id="name" v-model="form.name" :label="text('Name', 'Nom')" maxlength="80" :placeholder="text('e.g. Laravel', 'p. ex. Laravel')" :error="form.errors.name" />
 			</div>
-			<div class="px-8 max-[560px]:px-5 py-4 border-t border-line-2 flex items-center gap-2.5 bg-white rounded-b-card">
-				<button v-if="editing" class="cta !px-[18px] !py-2.5 cta-danger" type="button" @click="destroy">{{ text('Delete', 'Supprimer') }}</button>
+			<div class="flex items-center gap-2.5 border-t border-rule px-7 py-4 max-[680px]:px-5">
+				<Button v-if="editing" variant="danger" @click="destroy">{{ text('Delete', 'Supprimer') }}</Button>
 				<div class="flex-1"></div>
-				<Link class="cta cta-secondary" :href="route('skills.index')">{{ text('Cancel', 'Annuler') }}</Link>
-				<button class="cta cta-primary" type="submit" :disabled="form.processing">{{ editing ? text('Save changes', 'Enregistrer les modifications') : text('Create skill', 'Créer la compétence') }}</button>
+				<Button variant="secondary" :href="route('skills.index')">{{ text('Cancel', 'Annuler') }}</Button>
+				<Button type="submit" :disabled="form.processing">{{ editing ? text('Save changes', 'Enregistrer les modifications') : text('Create skill', 'Créer la compétence') }}</Button>
 			</div>
-		</form>
+		</Card>
 	</div>
 </template>

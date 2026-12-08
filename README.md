@@ -155,6 +155,14 @@ php artisan db:seed --class=DemoAccountsSeeder --force
 
 Both use the password `password`, set again on every run. Running it again adds nothing else. Model events are off while it runs, so it sends no email, queues no AI translation or review and adds no indexing notices. It does not use Faker, which production installs leave out. Like every `example.com` account, the demo student never counts as a profile for imports.
 
+To see the site as if people used it, seed made-up market data on your own machine (it refuses to run outside local and testing):
+
+```bash
+php artisan db:seed --class=TunisiaMarketSeeder
+```
+
+It adds 12 made-up companies (five with accounts, `hr@<name>.example`), 20 members (`first.last@example.com`, half with public profiles), 25 roles in Tunisia or open to people living there (10 shared by members), about 60 applications and some saved roles. Every account uses `password`, and every role says it is made up. Running it again adds nothing new.
+
 ## Job leads
 
 Admins get a Job leads page (`/app/leads`): a daily list of software roles the owner can take from Monastir, Tunisia. `php artisan leads:daily` runs at 07:00 Tunis time for every admin with a candidate profile (`--user=` for one, `--date=` for another day). It looks at listings first seen in the last 3 days and at the private job board finds (state `lead`), then leaves out, with the reason saved in `lead_skips`:
@@ -181,7 +189,7 @@ Gmail can add applications too, read only. Create an OAuth client in Google Clou
 
 ## Public pages and search visibility
 
-`/opportunities` is the main catalogue: All / Internships / Jobs tabs and one row of filters (field, skills, type, country, work mode, experience, date, Open worldwide). Under the heading it shows how many listings in the tab are open now and how many older ones are archived (closed, expired or past the 60-day window), counted every 10 minutes. Signed-in users get the same list inside the workspace at `/app/opportunities`; every signed-in page lives under `/app`, and old paths like `/dashboard` redirect there. The old `/opportunities/tunisia`, `/remote-from-tunisia` and `/relocation` pages redirect to the matching filters with a 301. The home page speaks to everyone; the old `/for-students` and `/for-professionals` pages redirect to it. Opportunity details have stable IDs and readable slugs. Legacy internship URLs redirect to their canonical opportunity URLs.
+`/opportunities` is the main catalogue: All / Internships / Jobs tabs and one row of filters (field, skills, type, country, work mode, experience, date). Under the heading it shows how many listings in the tab are open now and how many older ones are archived (closed, expired or past the 60-day window), counted every 10 minutes. Signed-in users get the same list inside the workspace at `/app/opportunities`; every signed-in page lives under `/app`, and old paths like `/dashboard` redirect there. The old `/opportunities/tunisia`, `/remote-from-tunisia` and `/relocation` pages redirect to the matching filters with a 301. The home page speaks to everyone; the old `/for-students` and `/for-professionals` pages redirect to it. Opportunity details have stable IDs and readable slugs. Legacy internship URLs redirect to their canonical opportunity URLs.
 
 Public HTML includes the listing text, metadata and canonical links. Eligible detail pages include `JobPosting` structured data based on visible, supported facts. Missing application or location evidence can prevent rich-result markup without making an otherwise useful detail page private. Closed, suppressed, stale or duplicate listings have separate availability and indexing behavior. Search and arbitrary filter combinations are kept out of the index; curated landing pages provide crawlable entry points.
 

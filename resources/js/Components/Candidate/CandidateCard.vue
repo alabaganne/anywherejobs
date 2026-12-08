@@ -1,7 +1,9 @@
 <script setup>
 import { computed } from 'vue';
-import { Link, usePage } from '@inertiajs/vue3';
+import { usePage } from '@inertiajs/vue3';
 import { ArrowRight, Briefcase, FileText, GraduationCap, MapPin } from '@lucide/vue';
+import Card from '@/Components/Ui/Card.vue';
+import Tag from '@/Components/Ui/Tag.vue';
 
 const props = defineProps({ candidate: { type: Object, required: true } });
 const page = usePage();
@@ -17,31 +19,29 @@ const years = computed(() => {
 </script>
 
 <template>
-	<Link :href="candidate.url" class="group flex flex-col min-w-0 bg-white border border-line rounded-card transition-colors duration-180 hover:border-brand/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
-		<div class="flex items-start gap-4 p-6 pb-5 max-[480px]:p-5 max-[480px]:pb-4">
-			<span class="grid place-items-center shrink-0 size-14 rounded-card bg-brand text-white text-xl font-medium" aria-hidden="true">{{ initials }}</span>
+	<Card :href="candidate.url" padding="none" class="group !flex min-w-0 flex-col p-6 max-[480px]:p-5">
+		<div class="flex items-start gap-3.5">
+			<span class="grid size-12 shrink-0 place-items-center rounded-sheet bg-brand text-[17px] font-semibold text-white" aria-hidden="true">{{ initials }}</span>
 			<div class="min-w-0 flex-1">
-				<h2 class="text-[19px] font-medium leading-tight text-navy truncate transition-colors duration-180 group-hover:text-brand">{{ candidate.name }}</h2>
-				<p class="text-[15px] text-ink-700 mt-1.5 line-clamp-2">{{ candidate.headline || candidate.field || text('Candidate', 'Candidat') }}</p>
-				<span v-if="candidate.has_resume" class="mt-2 inline-flex items-center gap-1 rounded-md bg-green-50 text-green-700 text-[12.5px] font-medium px-2.5 py-1"><FileText :size="13" aria-hidden="true" />{{ text('Resume', 'CV') }}</span>
+				<h2 class="text-[18px] leading-[1.35] font-semibold break-words text-ink-deep transition-colors duration-180 group-hover:text-brand">{{ candidate.name }}</h2>
+				<p class="mt-1 line-clamp-2 text-[14px] leading-snug text-ink-deep/70">{{ candidate.headline || candidate.field || text('Candidate', 'Candidat') }}</p>
 			</div>
+			<Tag v-if="candidate.has_resume" tone="success" class="shrink-0"><FileText aria-hidden="true" />{{ text('Resume', 'CV') }}</Tag>
 		</div>
 
-		<div class="px-6 flex-1 max-[480px]:px-5">
-			<ul v-if="(candidate.field && candidate.headline) || candidate.location || years" class="flex flex-wrap gap-x-4 gap-y-1.5 text-[14px] text-subtle [&_li]:inline-flex [&_li]:items-center [&_li]:gap-1.5 [&_li]:min-w-0 [&_svg]:shrink-0 [&_svg]:text-subtle-2">
-				<li v-if="candidate.field && candidate.headline"><GraduationCap :size="15" aria-hidden="true" />{{ candidate.field }}</li>
-				<li v-if="candidate.location"><MapPin :size="15" aria-hidden="true" />{{ candidate.location }}</li>
-				<li v-if="years"><Briefcase :size="15" aria-hidden="true" />{{ years }}</li>
-			</ul>
-			<p v-if="candidate.summary" class="mt-4 text-[15px] leading-[1.7] text-subtle line-clamp-3" dir="auto">{{ candidate.summary }}</p>
-			<ul v-if="candidate.skills.length" class="mt-4 flex flex-wrap gap-1.5" :aria-label="text('Skills', 'Compétences')">
-				<li v-for="skill in candidate.skills.slice(0, SKILLS)" :key="skill" class="px-2.5 py-1 rounded-md bg-blue-50 text-brand text-[12.5px]">{{ skill }}</li>
-				<li v-if="candidate.skills_count > SKILLS" class="px-2.5 py-1 rounded-md bg-slate-100 text-navy text-[12.5px]">+{{ candidate.skills_count - SKILLS }}</li>
-			</ul>
-		</div>
+		<ul v-if="(candidate.field && candidate.headline) || candidate.location || years" class="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[13.5px] text-ink-deep/60 [&_li]:inline-flex [&_li]:min-w-0 [&_li]:items-center [&_li]:gap-1.5 [&_svg]:shrink-0 [&_svg]:text-ink-deep/45">
+			<li v-if="candidate.field && candidate.headline"><GraduationCap :size="15" aria-hidden="true" />{{ candidate.field }}</li>
+			<li v-if="candidate.location"><MapPin :size="15" aria-hidden="true" />{{ candidate.location }}</li>
+			<li v-if="years" class="tabular-nums"><Briefcase :size="15" aria-hidden="true" />{{ years }}</li>
+		</ul>
+		<p v-if="candidate.summary" class="mt-4 line-clamp-3 text-[15px] leading-[1.7] text-ink-deep/70" dir="auto">{{ candidate.summary }}</p>
+		<ul v-if="candidate.skills.length" class="mt-4 flex flex-wrap gap-1.5" :aria-label="text('Skills', 'Compétences')">
+			<li v-for="skill in candidate.skills.slice(0, SKILLS)" :key="skill"><Tag>{{ skill }}</Tag></li>
+			<li v-if="candidate.skills_count > SKILLS"><Tag class="tabular-nums">+{{ candidate.skills_count - SKILLS }}</Tag></li>
+		</ul>
 
-		<div class="mt-5 mx-6 max-[480px]:mx-5 py-4 border-t border-line flex items-center gap-2 text-[13px] font-medium tracking-caps uppercase text-brand">
-			{{ text('View profile', 'Voir le profil') }}<ArrowRight :size="16" class="transition-transform group-hover:translate-x-[3px]" aria-hidden="true" />
-		</div>
-	</Link>
+		<p class="mt-auto flex items-center justify-between gap-3 pt-5 text-[13px] font-semibold text-brand">
+			{{ text('View profile', 'Voir le profil') }}<ArrowRight :size="16" class="card-arrow" aria-hidden="true" />
+		</p>
+	</Card>
 </template>

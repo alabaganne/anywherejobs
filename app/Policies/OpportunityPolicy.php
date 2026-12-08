@@ -43,8 +43,9 @@ class OpportunityPolicy
      */
     public function create(User $user)
     {
+        // Anyone can share a role; a company fills in its profile first.
         if (! $user->isCompany()) {
-            return false;
+            return true;
         }
 
         $company = $user->userable;
@@ -64,7 +65,8 @@ class OpportunityPolicy
      */
     public function isOwner(User $user, Opportunity $opportunity)
     {
-        return $user->isAdmin() || ($user->isCompany() && $user->userable?->id === $opportunity->company_id);
+        return $user->isAdmin() || $opportunity->posted_by_id === $user->id
+            || ($user->isCompany() && $user->userable?->id === $opportunity->company_id);
     }
 
     /**

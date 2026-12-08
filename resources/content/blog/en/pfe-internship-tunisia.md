@@ -1,18 +1,18 @@
 ---
-title: "PFE internship in Tunisia: the complete guide to landing one"
-description: "Find a PFE internship in Tunisia: when to start, where to look, how to apply and follow up, and what to check in an offer before you say yes."
+title: "PFE internship 2027 in Tunisia: offers, timeline and applying"
+description: "PFE internship 2027 in Tunisia: when to start, where to find offers and PFE books, how to apply and what to check before you sign the agreement."
 excerpt: "A step-by-step plan for your end-of-studies internship, from the first search to the signed internship agreement."
 category: Students
 audience: students
 published_at: 2026-10-15
-updated_at: 2026-10-15
+updated_at: 2026-12-07
 translation: pfe-internship-tunisia
 draft: true
 links:
   - label: "PFE internships"
     href: "/opportunities/internships?program_type=pfe"
-  - label: "Opportunities in Tunisia"
-    href: "/opportunities/tunisia"
+  - label: "Roles in Tunisia"
+    href: "/opportunities?country=TN"
   - label: "All internships"
     href: "/opportunities/internships"
 faq:
@@ -28,9 +28,9 @@ faq:
     a: "Small changes are normal as the work moves on. A real change of topic usually needs your academic supervisor's approval, so tell them early."
 ---
 
-A PFE internship (projet de fin d'études) is the final-year project that many Tunisian licence, master and engineering programs require before you graduate. To land one, start searching in the autumn before your start date, apply to topics that match your specialty with a one-page CV and a short letter, follow up once or twice, and check the topic, supervision and paperwork before you accept.
+A PFE internship (projet de fin d'études) is the final-year project that many Tunisian licence, master and engineering programs require before you graduate. If your PFE starts in early 2027, the time to apply is between October 2026 and January 2027. To land one, start searching in the autumn before your start date, apply to topics that match your specialty with a one-page CV and a short letter, follow up once or twice, and check the topic, supervision and paperwork before you accept.
 
-## What is a PFE internship?
+## PFE: what is an end-of-studies internship?
 
 The PFE is a real project you carry out in a company or a lab, usually during your last semester. It ends with a written report (mémoire) and a defense in front of a jury. For many students, it is also the first step into a job.
 
@@ -75,7 +75,7 @@ Use several channels at once. Each one reaches different companies.
 Treat each application like a small project. Ten careful applications beat fifty copies of the same email.
 
 1. **Pick a topic, not just a company.** Check that it fits your specialty and what your school expects.
-2. **Adapt your CV.** Put the projects closest to the topic at the top. Our guide on [writing an internship CV](/blog/internship-cv) shows how.
+2. **Adapt your CV.** Put the projects closest to the topic at the top. Our [ATS CV guide](/blog/ats-cv) shows how to write a CV that hiring software reads well.
 3. **Write a short letter or email.** Name the topic, give your dates, and cite one project that proves you can do the work. Our [PFE cover letter guide](/blog/internship-cover-letter) has a structure and a full example.
 4. **Send it to the right place.** Use the form or address in the offer. For a spontaneous application, find the HR contact or the team lead.
 5. **Track everything.** A simple sheet works: company, topic, date sent, contact, status.
@@ -86,7 +86,7 @@ Recruiters see many CVs that look alike. A GitHub link, a portfolio, a short dem
 
 ### Get ready for tests and interviews
 
-Many PFE processes include a technical test, a case study or a short interview with your future supervisor. Prepare a two-minute introduction and be ready to explain your projects in detail. Practice with our list of [internship interview questions](/blog/internship-interview-questions).
+Many PFE processes include a technical test, a case study or a short interview with your future supervisor. Prepare a two-minute introduction and be ready to explain your projects in detail. Practice with our list of [job interview questions](/blog/job-interview-questions).
 
 ## How should you follow up after applying?
 
@@ -119,7 +119,7 @@ Get the main points confirmed in writing, then sign the internship agreement wit
 
 Plan the report from the first weeks. Take notes every week, keep screenshots and results, and agree on an outline with both supervisors. Our guide to the [internship report and PFE defense](/blog/internship-report-pfe-defense) helps you get organized.
 
-After graduation, some companies offer an [SIVP contract](/blog/sivp-contract-tunisia), now called CIVP. It is for graduates looking for their first job, not for students. Learn how it works before you discuss it with a recruiter.
+After graduation, some companies offer a [CIVP contract](/blog/civp-contract-tunisia), the former SIVP. It is for graduates looking for their first job, not for students. Learn how it works before you discuss it with a recruiter.
 
 ## Sources
 

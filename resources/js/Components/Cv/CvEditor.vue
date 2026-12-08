@@ -3,6 +3,9 @@ import { computed, nextTick, ref, watch } from 'vue';
 import { ArrowDown, ArrowUp, ChevronDown, Plus, Trash2, X } from '@lucide/vue';
 import BulletList from '@/Components/Cv/BulletList.vue';
 import TagInput from '@/Components/Cv/TagInput.vue';
+import Button from '@/Components/Ui/Button.vue';
+import Checkbox from '@/Components/Ui/Checkbox.vue';
+import Field from '@/Components/Ui/Field.vue';
 import { useText } from '@/composables/useText';
 
 const { text } = useText();
@@ -11,8 +14,7 @@ const { text } = useText();
 const cv = defineModel({ type: Object, required: true });
 const props = defineProps({ section: { type: String, required: true } });
 
-const label = 'block text-[14px] font-medium text-navy';
-const field = 'fld mt-1.5 !py-2.5 !text-[14px]';
+const label = 'block text-[14px] font-semibold text-ink-deep';
 
 const contactHints = computed(() => [text('Email', 'E-mail'), text('Phone', 'Téléphone'), text('City, country', 'Ville, pays'), text('Website or LinkedIn', 'Site web ou LinkedIn')]);
 const lists = computed(() => ({
@@ -75,84 +77,83 @@ const removeContact = (index) => { cv.value.contact = contact.value.filter((_, a
 	<div ref="root">
 		<div v-if="section === 'header'" class="grid gap-5">
 			<div class="grid gap-4 @lg:grid-cols-2">
-				<label :class="label">{{ text('Full name', 'Nom complet') }}<input v-model="cv.name" dir="auto" :class="field" maxlength="150" autocomplete="name"></label>
-				<label :class="label">{{ text('Headline', 'Titre') }}<input v-model="cv.headline" dir="auto" :class="field" maxlength="150" :placeholder="text('Full-stack developer', 'Développeur full-stack')"></label>
+				<Field v-model="cv.name" :label="text('Full name', 'Nom complet')" dir="auto" maxlength="150" autocomplete="name" />
+				<Field v-model="cv.headline" :label="text('Headline', 'Titre')" dir="auto" maxlength="150" :placeholder="text('Full-stack developer', 'Développeur full-stack')" />
 			</div>
 			<div>
 				<p :class="label">{{ text('Contact details', 'Coordonnées') }}</p>
-				<p class="text-[12.5px] text-muted mt-0.5">{{ text('One per line, shown at the top of your CV.', 'Une par ligne, affichées en haut de votre CV.') }}</p>
+				<p class="text-[13px] text-ink-deep/60 mt-0.5">{{ text('One per line, shown at the top of your CV.', 'Une par ligne, affichées en haut de votre CV.') }}</p>
 				<div class="grid gap-2 mt-2.5">
 					<div v-for="(line, index) in contact" :key="index" class="flex items-center gap-2">
-						<input :value="line" dir="auto" class="fld !py-2.5 !text-[14px]" maxlength="255" :placeholder="contactHints[index] || text('Another line', 'Une autre ligne')" :aria-label="text(`Contact line ${index + 1}`, `Ligne de coordonnées ${index + 1}`)" @input="setContact(index, $event.target.value)">
-						<button type="button" class="grid place-items-center size-9 shrink-0 rounded-lg text-muted-2 hover:bg-red-50 hover:text-red-700 focus-visible:outline-2 focus-visible:outline-blue-500" :aria-label="text(`Remove contact line ${index + 1}`, `Retirer la ligne de coordonnées ${index + 1}`)" @click="removeContact(index)"><X class="size-4" aria-hidden="true" /></button>
+						<input :value="line" dir="auto" class="fld" maxlength="255" :placeholder="contactHints[index] || text('Another line', 'Une autre ligne')" :aria-label="text(`Contact line ${index + 1}`, `Ligne de coordonnées ${index + 1}`)" @input="setContact(index, $event.target.value)">
+						<Button variant="quiet" size="sm" square class="shrink-0" :aria-label="text(`Remove contact line ${index + 1}`, `Retirer la ligne de coordonnées ${index + 1}`)" @click="removeContact(index)"><X aria-hidden="true" /></Button>
 					</div>
 				</div>
-				<button v-if="contact.length < 8" type="button" class="mt-2 inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[13px] font-medium text-blue-700 hover:bg-blue-50" @click="addContact"><Plus class="size-4" aria-hidden="true" /> {{ text('Add a line', 'Ajouter une ligne') }}</button>
+				<Button v-if="contact.length < 8" variant="quiet" size="sm" class="mt-2" @click="addContact"><Plus aria-hidden="true" /> {{ text('Add a line', 'Ajouter une ligne') }}</Button>
 			</div>
 		</div>
 
 		<div v-else-if="section === 'summary'">
-			<label :class="label" for="cv-summary">{{ text('Summary', 'Résumé') }}</label>
-			<textarea id="cv-summary" v-model="cv.summary" dir="auto" class="fld mt-1.5 !text-[14px] leading-relaxed min-h-[220px] field-sizing-content" maxlength="5000"></textarea>
-			<p class="text-[12.5px] text-muted mt-1.5 text-right">{{ (cv.summary || '').length }} / 5000</p>
+			<Field id="cv-summary" v-model="cv.summary" :label="text('Summary', 'Résumé')" as="textarea" dir="auto" class="[&_textarea]:min-h-[220px] [&_textarea]:field-sizing-content" maxlength="5000" />
+			<p class="text-[13px] text-ink-deep/60 mt-1.5 text-right">{{ (cv.summary || '').length }} / 5000</p>
 		</div>
 
 		<div v-else-if="list" class="grid gap-3">
-			<div v-for="(item, index) in items" :key="index" data-entry class="rounded-card border transition-colors" :class="open === index ? 'border-blue-200 bg-white' : 'border-line bg-paper-2 hover:border-slate-300'">
+			<div v-for="(item, index) in items" :key="index" data-entry class="rounded-sheet border transition-colors" :class="open === index ? 'border-brand bg-white' : 'border-rule bg-ice hover:border-ink-deep/45'">
 				<div class="flex items-center gap-1 pr-2">
-					<button type="button" class="flex-1 min-w-0 flex items-center gap-3 text-left px-4 py-3.5 rounded-card focus-visible:outline-2 focus-visible:outline-blue-500" :aria-expanded="open === index" @click="open = open === index ? -1 : index">
+					<button type="button" class="flex-1 min-w-0 flex items-center gap-3 text-left px-4 py-3.5 rounded-sheet focus-visible:outline-2 focus-visible:outline-blue-500" :aria-expanded="open === index" @click="open = open === index ? -1 : index">
 						<span class="min-w-0 flex-1">
-							<span class="block text-[14.5px] font-medium text-ink truncate" dir="auto">{{ list.title(item) }}</span>
-							<span v-if="list.meta(item)" class="block text-[12.5px] text-muted truncate mt-0.5" dir="auto">{{ list.meta(item) }}</span>
+							<span class="block text-[15px] font-semibold text-ink-deep truncate" dir="auto">{{ list.title(item) }}</span>
+							<span v-if="list.meta(item)" class="block text-[13px] text-ink-deep/60 truncate mt-0.5" dir="auto">{{ list.meta(item) }}</span>
 						</span>
-						<ChevronDown class="size-4 shrink-0 text-muted-2 transition-transform" :class="{ 'rotate-180': open === index }" aria-hidden="true" />
+						<ChevronDown class="size-4 shrink-0 text-ink-deep/45 transition-transform" :class="{ 'rotate-180': open === index }" aria-hidden="true" />
 					</button>
-					<button type="button" class="grid place-items-center size-8 rounded-lg text-muted-2 hover:bg-paper-3 hover:text-ink disabled:opacity-30 disabled:pointer-events-none" :disabled="index === 0" :aria-label="text(`Move ${list.title(item)} up`, `Monter ${list.title(item)}`)" @click="move(index, -1)"><ArrowUp class="size-4" aria-hidden="true" /></button>
-					<button type="button" class="grid place-items-center size-8 rounded-lg text-muted-2 hover:bg-paper-3 hover:text-ink disabled:opacity-30 disabled:pointer-events-none" :disabled="index === items.length - 1" :aria-label="text(`Move ${list.title(item)} down`, `Descendre ${list.title(item)}`)" @click="move(index, 1)"><ArrowDown class="size-4" aria-hidden="true" /></button>
-					<button type="button" class="grid place-items-center size-8 rounded-lg text-muted-2 hover:bg-red-50 hover:text-red-700" :aria-label="text(`Remove ${list.title(item)}`, `Retirer ${list.title(item)}`)" @click="remove(index)"><Trash2 class="size-4" aria-hidden="true" /></button>
+					<Button variant="quiet" size="sm" square :disabled="index === 0" :aria-label="text(`Move ${list.title(item)} up`, `Monter ${list.title(item)}`)" @click="move(index, -1)"><ArrowUp aria-hidden="true" /></Button>
+					<Button variant="quiet" size="sm" square :disabled="index === items.length - 1" :aria-label="text(`Move ${list.title(item)} down`, `Descendre ${list.title(item)}`)" @click="move(index, 1)"><ArrowDown aria-hidden="true" /></Button>
+					<Button variant="quiet" size="sm" square :aria-label="text(`Remove ${list.title(item)}`, `Retirer ${list.title(item)}`)" @click="remove(index)"><Trash2 aria-hidden="true" /></Button>
 				</div>
 
 				<div v-if="open === index" class="grid gap-4 px-4 pb-5 pt-1 @lg:grid-cols-2">
 					<template v-if="section === 'experience'">
-						<label :class="label">{{ text('Job title', 'Intitulé du poste') }}<input v-model="item.title" dir="auto" :class="field"></label>
-						<label :class="label">{{ text('Company', 'Entreprise') }}<input v-model="item.company" dir="auto" :class="field"></label>
-						<label :class="label">{{ text('Location', 'Lieu') }}<input v-model="item.location" dir="auto" :class="field" :placeholder="text('City, country', 'Ville, pays')"></label>
-						<label class="flex items-center gap-2 text-[14px] font-medium text-navy @lg:self-end @lg:pb-3"><input v-model="item.current" type="checkbox" class="rounded"> {{ text('I work here now', 'Je travaille ici actuellement') }}</label>
-						<label :class="label">{{ text('Start', 'Début') }}<input v-model="item.start" dir="auto" :class="field" placeholder="2024-09"></label>
-						<label :class="label">{{ text('End', 'Fin') }}<input v-model="item.end" dir="auto" :class="field" :disabled="item.current" :placeholder="item.current ? text('Now', 'Aujourd’hui') : '2025-06'"></label>
+						<Field v-model="item.title" :label="text('Job title', 'Intitulé du poste')" dir="auto" />
+						<Field v-model="item.company" :label="text('Company', 'Entreprise')" dir="auto" />
+						<Field v-model="item.location" :label="text('Location', 'Lieu')" dir="auto" :placeholder="text('City, country', 'Ville, pays')" />
+						<label class="flex items-center gap-2 text-[14px] font-semibold text-ink-deep @lg:self-end @lg:pb-3"><Checkbox v-model="item.current" /> {{ text('I work here now', 'Je travaille ici actuellement') }}</label>
+						<Field v-model="item.start" :label="text('Start', 'Début')" dir="auto" placeholder="2024-09" />
+						<Field v-model="item.end" :label="text('End', 'Fin')" dir="auto" :disabled="item.current" :placeholder="item.current ? text('Now', 'Aujourd’hui') : '2025-06'" />
 						<div class="@lg:col-span-2">
 							<p :class="label">{{ text('What you did', 'Ce que vous avez fait') }}</p>
-							<p class="text-[12.5px] text-muted mt-0.5 mb-2.5">{{ text('One point per line. Press Enter to start the next one.', 'Un point par ligne. Appuyez sur Entrée pour passer au suivant.') }}</p>
+							<p class="text-[13px] text-ink-deep/60 mt-0.5 mb-2.5">{{ text('One point per line. Press Enter to start the next one.', 'Un point par ligne. Appuyez sur Entrée pour passer au suivant.') }}</p>
 							<BulletList :model-value="item.highlights || []" @update:model-value="item.highlights = $event" />
 						</div>
 					</template>
 					<template v-else-if="section === 'education'">
-						<label class="@lg:col-span-2" :class="label">{{ text('School', 'Établissement') }}<input v-model="item.school" dir="auto" :class="field"></label>
-						<label :class="label">{{ text('Degree', 'Diplôme') }}<input v-model="item.degree" dir="auto" :class="field"></label>
-						<label :class="label">{{ text('Field of study', 'Domaine d’études') }}<input v-model="item.field" dir="auto" :class="field"></label>
-						<label :class="label">{{ text('Start', 'Début') }}<input v-model="item.start" dir="auto" :class="field" placeholder="2021"></label>
-						<label :class="label">{{ text('End', 'Fin') }}<input v-model="item.end" dir="auto" :class="field" placeholder="2024"></label>
+						<Field v-model="item.school" :label="text('School', 'Établissement')" dir="auto" class="@lg:col-span-2" />
+						<Field v-model="item.degree" :label="text('Degree', 'Diplôme')" dir="auto" />
+						<Field v-model="item.field" :label="text('Field of study', 'Domaine d’études')" dir="auto" />
+						<Field v-model="item.start" :label="text('Start', 'Début')" dir="auto" placeholder="2021" />
+						<Field v-model="item.end" :label="text('End', 'Fin')" dir="auto" placeholder="2024" />
 					</template>
 					<template v-else>
-						<label :class="label">{{ text('Project name', 'Nom du projet') }}<input v-model="item.name" dir="auto" :class="field"></label>
-						<label :class="label">{{ text('Link', 'Lien') }}<input v-model="item.url" dir="auto" :class="field" placeholder="github.com/you/project"></label>
-						<label class="@lg:col-span-2" :class="label">{{ text('What it is', 'En quoi ça consiste') }}<textarea v-model="item.summary" dir="auto" class="fld mt-1.5 !text-[14px] leading-relaxed !min-h-[96px] field-sizing-content"></textarea></label>
+						<Field v-model="item.name" :label="text('Project name', 'Nom du projet')" dir="auto" />
+						<Field v-model="item.url" :label="text('Link', 'Lien')" dir="auto" placeholder="github.com/you/project" />
+						<Field v-model="item.summary" :label="text('What it is', 'En quoi ça consiste')" as="textarea" dir="auto" class="@lg:col-span-2 [&_textarea]:field-sizing-content" />
 					</template>
 				</div>
 			</div>
 
-			<p v-if="!items.length" class="rounded-card border border-dashed border-line px-5 py-8 text-center text-sm text-muted">{{ text('Nothing here yet. This section is left off your CV until you add something.', 'Rien pour l’instant. Cette rubrique ne figure pas sur votre CV tant que vous n’y ajoutez rien.') }}</p>
-			<button type="button" class="cta cta-secondary cta-sm justify-self-start" @click="add"><Plus class="size-4" aria-hidden="true" /> {{ list.add }}</button>
+			<p v-if="!items.length" class="rounded-sheet border border-dashed border-rule px-5 py-8 text-center text-[14px] text-ink-deep/60">{{ text('Nothing here yet. This section is left off your CV until you add something.', 'Rien pour l’instant. Cette rubrique ne figure pas sur votre CV tant que vous n’y ajoutez rien.') }}</p>
+			<Button variant="secondary" size="sm" class="justify-self-start" @click="add"><Plus aria-hidden="true" /> {{ list.add }}</Button>
 		</div>
 
 		<div v-else-if="section === 'skills'">
 			<TagInput v-model="cv.skills" :label="text('Skills', 'Compétences')" :placeholder="text('Type a skill and press Enter', 'Saisissez une compétence et appuyez sur Entrée')" />
-			<p class="text-[12.5px] text-muted mt-2">{{ text('Paste a comma-separated list to add several at once. Put the ones this role asks for first.', 'Collez une liste séparée par des virgules pour en ajouter plusieurs d’un coup. Placez en premier celles que demande cette offre.') }}</p>
+			<p class="text-[13px] text-ink-deep/60 mt-2">{{ text('Paste a comma-separated list to add several at once. Put the ones this role asks for first.', 'Collez une liste séparée par des virgules pour en ajouter plusieurs d’un coup. Placez en premier celles que demande cette offre.') }}</p>
 		</div>
 
 		<div v-else-if="section === 'languages'">
 			<TagInput v-model="cv.languages" :label="text('Languages', 'Langues')" :placeholder="text('French (native), English (C1)…', 'Français (langue maternelle), anglais (C1)…')" />
-			<p class="text-[12.5px] text-muted mt-2">{{ text('Add your level in brackets if you like.', 'Vous pouvez ajouter votre niveau entre parenthèses.') }}</p>
+			<p class="text-[13px] text-ink-deep/60 mt-2">{{ text('Add your level in brackets if you like.', 'Vous pouvez ajouter votre niveau entre parenthèses.') }}</p>
 		</div>
 	</div>
 </template>

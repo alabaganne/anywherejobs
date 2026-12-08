@@ -5,14 +5,21 @@ export default { layout: opportunityLayout };
 <script setup>
 import { computed, onMounted, ref } from 'vue';
 import { Link, router, usePage, useForm } from '@inertiajs/vue3';
-import { ArrowUpRight, Bookmark, Check, Copy, Download, Globe, MapPinOff, Sparkles } from '@lucide/vue';
+import { ArrowRight, ArrowUpRight, Bookmark, Check, ChevronDown, Copy, Download, Globe, Lock, MapPin, MapPinOff, Sparkles } from '@lucide/vue';
+import Button from '@/Components/Ui/Button.vue';
+import Card from '@/Components/Ui/Card.vue';
+import Field from '@/Components/Ui/Field.vue';
+import Tag from '@/Components/Ui/Tag.vue';
 import CompanyLogo from '@/Components/Ui/CompanyLogo.vue';
 import RoleCard from '@/Components/Opportunity/RoleCard.vue';
 import VerifiedBadge from '@/Components/Company/VerifiedBadge.vue';
 import ApplicationKitPanel from '@/Components/Opportunity/ApplicationKitPanel.vue';
 import KitTeaser from '@/Components/Opportunity/KitTeaser.vue';
+import ListingText from '@/Components/Opportunity/ListingText.vue';
 import StatusPill from '@/Components/Ui/StatusPill.vue';
+import PinnedNotes from '@/Components/Landing/PinnedNotes.vue';
 import { markOpened, openedAt, isSaved, toggleSaved } from '@/composables/useOpportunityActivity';
+import { useListingFacts } from '@/composables/useListingFacts';
 import { appPath, isAppPath, sitePath } from '@/utils/url';
 const props = defineProps({ opportunity: { type: Object, required: true }, related: { type: [Object, Array], default: () => ({ data: [] }) }, translation: { type: String, default: null }, kits: { type: Array, default: () => [] }, kitLocales: { type: Array, default: () => [] }, kitThemes: { type: Array, default: () => [] }, review: { type: Object, default: null } });
 const relatedListings = computed(() => Array.isArray(props.related) ? props.related : props.related?.data || []);
@@ -37,13 +44,14 @@ const tracking = ref(false);
 const reportOpen = ref(false);
 const report = useForm({ reason: 'incorrect', details: '' });
 const submitReport = () => report.post(route('opportunities.report', props.opportunity.id), { preserveScroll: true, onSuccess: () => { report.reset(); reportOpen.value = false; } });
-const day = (date) => new Intl.DateTimeFormat(dateLocale.value, { dateStyle: 'long', timeZone: 'Africa/Tunis' }).format(new Date(date));
+const { countries, whoCanApply, places, offered, day } = useListingFacts(() => props.opportunity);
 const formatDay = (date) => new Intl.DateTimeFormat(dateLocale.value, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
 const deadline = computed(() => {
     if (props.opportunity.expires_at) return new Intl.DateTimeFormat(dateLocale.value, { dateStyle: 'long', timeZone: 'Africa/Tunis' }).format(new Date(props.opportunity.expires_at));
     if (props.opportunity.closing_date) return formatDay(props.opportunity.closing_date);
     return text('No deadline listed', 'Aucune date limite indiquée');
 });
+const hasDeadline = computed(() => !!(props.opportunity.expires_at || props.opportunity.closing_date));
 const workTypes = computed(() => fr.value ? { remote: 'À distance', hybrid: 'Hybride', onsite: 'Sur site', unknown: 'Non précisé' } : { remote: 'Remote', hybrid: 'Hybrid', onsite: 'Onsite', unknown: 'Not specified' });
 const seniorityLabel = computed(() => ({ entry: text('Entry level', 'Débutant'), graduate: text('Graduate', 'Jeune diplômé'), mid: text('Mid level', 'Confirmé'), senior: 'Senior', lead: text('Lead', 'Responsable'), executive: text('Executive', 'Direction') }[props.opportunity.seniority] || props.opportunity.seniority));
 const programLabel = computed(() => ({ pfe: 'PFE', summer: text('Summer internship', 'Stage d’été'), apprenticeship: text('Apprenticeship', 'Alternance'), graduate: text('Graduate programme', 'Programme jeunes diplômés'), other: text('Other programme', 'Autre programme') }[props.opportunity.program_type] || props.opportunity.program_type));
@@ -60,29 +68,9 @@ const payLabel = computed(() => {
     return `${amount ?? ''} ${pay.currency || text('(currency not specified)', '(devise non précisée)')}${pay.unit ? ` / ${periods[pay.unit] || pay.unit}` : ''}`;
 });
 const employmentLabels = computed(() => [...new Set((props.opportunity.employment_types || []).map(employmentLabel))]);
-const countryName = (code) => {
-    try { return new Intl.DisplayNames([page.props.locale || 'en'], { type: 'region' }).of(code) || code; } catch { return code; }
-};
-const countryList = (codes) => (codes || []).map(countryName).join(', ');
-// Sources sometimes send a location with no place in it, so only entries with text count.
-const workLocations = computed(() => (props.opportunity.locations || [])
-    .map((location) => location.location?.trim() || [location.city, location.country_code && countryName(location.country_code)].filter(Boolean).join(', '))
-    .filter(Boolean));
-const whoCanApply = computed(() => {
-    const role = props.opportunity;
-    if (role.applicant_scope === 'anywhere') return text('Open to applicants worldwide.', 'Ouvert aux candidats du monde entier.');
-    if (role.applicant_scope === 'listed') return role.eligible_countries?.length
-        ? text(`Open to applicants in ${countryList(role.eligible_countries)}.`, `Ouvert aux candidats de ces pays : ${countryList(role.eligible_countries)}.`)
-        : text('Only applicants in some countries can apply. The listing says which.', 'Seuls les candidats de certains pays peuvent postuler. L’offre précise lesquels.');
-    if (role.applicant_scope === 'local') return role.country_code
-        ? text(`You need to be allowed to work in ${countryName(role.country_code)} already.`, `Il faut déjà avoir le droit de travailler dans ce pays : ${countryName(role.country_code)}.`)
-        : text('You need to be allowed to work in the job’s country already.', 'Il faut déjà avoir le droit de travailler dans le pays du poste.');
-    return '';
-});
-const offered = (value) => ({ yes: text('Offered', 'Proposé'), no: text('Not offered', 'Non proposé') }[value]);
 const hasPlaceDetails = computed(() => {
     const role = props.opportunity;
-    return !!(whoCanApply.value || workLocations.value.length || role.start_date || role.remote_scope || role.eligible_countries?.length || role.excluded_countries?.length || offered(role.relocation) || offered(role.visa_sponsorship));
+    return !!(whoCanApply.value || places.value.length || role.start_date || role.remote_scope || role.eligible_countries?.length || role.excluded_countries?.length || offered(role.relocation) || offered(role.visa_sponsorship));
 });
 // Visitors sign up (or log in) before they apply, then come back to this role.
 const nextQuery = computed(() => `?next=${encodeURIComponent(page.url.split('#')[0])}`);
@@ -102,7 +90,19 @@ const track = () => {
         onFinish: () => { tracking.value = false; },
     });
 };
-const fact = computed(() => ['rounded-md px-3 py-1.5', inApp.value ? 'bg-pale text-navy' : 'bg-white/10 text-white']);
+// On the public dark band the tags turn translucent white.
+const fact = computed(() => !inApp.value && '!bg-white/10 !text-white');
+const kindTone = computed(() => inApp.value ? 'info' : 'light');
+const faintChip = computed(() => !inApp.value && '!bg-white/5 !text-mist');
+const okChip = computed(() => !inApp.value && '!bg-green-400/15 !text-green-300');
+const warnChip = computed(() => !inApp.value && '!bg-amber-400/15 !text-amber-200');
+const cardTitle = 'text-[20px] leading-[1.3] font-bold text-ink-deep';
+const facts = 'grid grid-cols-[minmax(0,13.5rem)_minmax(0,1fr)] gap-x-5 gap-y-3 text-[15px] leading-6 max-[640px]:grid-cols-1 max-[640px]:gap-y-0.5 max-[640px]:[&>dd]:mb-3 max-[640px]:[&>dd:last-child]:mb-0';
+const term = 'text-ink-deep/70';
+const value = 'text-ink-deep tabular-nums';
+const missing = 'text-ink-deep/60';
+const note = 'text-[13px] leading-5 text-ink-deep/60';
+const companyUrl = computed(() => props.opportunity.company?.public_url ? (inApp.value ? appPath(props.opportunity.company.public_url) : sitePath(props.opportunity.company.public_url)) : '');
 // Skip the place chip when it only repeats the work mode ("Remote · Remote").
 const placeChip = computed(() => {
     const role = props.opportunity;
@@ -147,72 +147,202 @@ const remove = () => {
 </script>
 <template>
     <section :class="inApp ? 'public-container pt-7' : 'hero-dark'">
-        <div :class="!inApp && 'public-container relative z-[1] pt-10 pb-14 max-[768px]:pt-8 max-[768px]:pb-10'">
-            <div v-if="review" class="mb-6 rounded-card bg-white p-6 sm:p-7">
-                <div class="flex flex-wrap items-center justify-between gap-3 text-[14px]"><Link :href="route('imports.review', review.filters)" class="text-subtle hover:text-brand">← {{ text('Review queue', 'File d’examen') }}</Link><Link v-if="review.next_id" :href="route('imports.items.show', { item: review.next_id, ...review.filters })" class="font-medium text-brand">{{ text('Skip to the next one', 'Passer à la suivante') }}</Link></div>
-                <div class="mt-4 flex flex-wrap items-center gap-2.5"><StatusPill set="import" :status="review.state" /><span class="text-[13px] text-subtle">{{ review.source.name }}<template v-if="review.source.trusted"> ({{ text('trusted', 'de confiance') }})</template> · {{ text('checked', 'vérifiée') }} {{ checkedAt }}</span></div>
-                <p v-if="review.quality" class="text-[13px] text-ink-700 mt-3">{{ text('AI rating', 'Note de l’IA') }} : {{ review.quality }}<template v-if="review.quality_reason"> ({{ review.quality_reason }})</template></p>
-                <p v-if="review.ai_reason" class="text-[13px] text-ink-700 mt-1.5">{{ text('AI check', 'Vérification par l’IA') }} : {{ review.ai_reason }}</p>
-                <p v-if="review.error" class="text-[13px] text-red-600 mt-1.5">{{ review.error }}</p>
-                <p v-for="(error, key) in page.props.errors" :key="key" class="text-[13px] text-red-600 mt-1.5" role="alert">{{ error }}</p>
+        <div :class="!inApp && 'public-container relative z-[1] pt-9 pb-12 max-[768px]:pt-7 max-[768px]:pb-9'">
+            <Card v-if="review" class="on-light mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 text-[14px]"><Link :href="route('imports.review', review.filters)" class="text-ink-deep/70 hover:text-brand">← {{ text('Review queue', 'File d’examen') }}</Link><Link v-if="review.next_id" :href="route('imports.items.show', { item: review.next_id, ...review.filters })" class="font-medium text-brand">{{ text('Skip to the next one', 'Passer à la suivante') }}</Link></div>
+                <div class="mt-4 flex flex-wrap items-center gap-2.5"><StatusPill set="import" :status="review.state" /><span class="text-[13px] text-ink-deep/60">{{ review.source.name }}<template v-if="review.source.trusted"> ({{ text('trusted', 'de confiance') }})</template> · {{ text('checked', 'vérifiée') }} {{ checkedAt }}</span></div>
+                <p v-if="review.quality" class="text-[13px] text-ink-deep/70 mt-3">{{ text('AI rating', 'Note de l’IA') }} : {{ review.quality }}<template v-if="review.quality_reason"> ({{ review.quality_reason }})</template></p>
+                <p v-if="review.ai_reason" class="text-[13px] text-ink-deep/70 mt-1.5">{{ text('AI check', 'Vérification par l’IA') }} : {{ review.ai_reason }}</p>
+                <p v-if="review.error" class="text-[13px] text-red-700 mt-1.5">{{ review.error }}</p>
+                <p v-for="(error, key) in page.props.errors" :key="key" class="text-[13px] text-red-700 mt-1.5" role="alert">{{ error }}</p>
                 <div class="mt-5 flex flex-wrap items-center gap-2">
-                    <button v-if="!['closed', 'published'].includes(review.state)" type="button" class="cta cta-primary cta-sm" @click="approve">{{ text('Approve', 'Approuver') }}</button>
-                    <button v-if="review.source.can_trust && !review.source.trusted && !['closed', 'published'].includes(review.state)" type="button" class="cta cta-secondary cta-sm" @click="trustSource">{{ text('Approve and trust source', 'Approuver et faire confiance à la source') }}</button>
-                    <button v-if="review.state !== 'rejected'" type="button" class="cta cta-danger cta-sm" :aria-expanded="rejecting" @click="rejecting = !rejecting">{{ text('Reject', 'Refuser') }}</button>
-                    <a class="inline-flex items-center gap-1 text-[13px] font-medium text-ink-700 px-2 py-[7px] hover:text-blue-700" :href="review.original_url" target="_blank" rel="noopener noreferrer">{{ review.post_url ? text('Job page', 'Page de l’offre') : text('Original', 'Original') }} <ArrowUpRight :size="15" aria-hidden="true" /></a>
-                    <a v-if="review.post_url" class="inline-flex items-center gap-1 text-[13px] font-medium text-ink-700 px-2 py-[7px] hover:text-blue-700" :href="review.post_url" target="_blank" rel="noopener noreferrer">{{ text('Post', 'Publication') }} <ArrowUpRight :size="15" aria-hidden="true" /></a>
-                    <a v-if="review.public_url" class="text-[13px] font-medium text-ink-700 px-2 py-[7px] hover:text-blue-700" :href="review.public_url">{{ text('Open live page', 'Ouvrir la page en ligne') }}</a>
+                    <Button v-if="!['closed', 'published'].includes(review.state)" size="sm" @click="approve">{{ text('Approve', 'Approuver') }}</Button>
+                    <Button v-if="review.source.can_trust && !review.source.trusted && !['closed', 'published'].includes(review.state)" variant="secondary" size="sm" @click="trustSource">{{ text('Approve and trust source', 'Approuver et faire confiance à la source') }}</Button>
+                    <Button v-if="review.state !== 'rejected'" variant="danger" size="sm" :aria-expanded="rejecting" @click="rejecting = !rejecting">{{ text('Reject', 'Refuser') }}</Button>
+                    <Button variant="quiet" size="sm" :href="review.original_url" external target="_blank" rel="noopener noreferrer">{{ review.post_url ? text('Job page', 'Page de l’offre') : text('Original', 'Original') }} <ArrowUpRight aria-hidden="true" /></Button>
+                    <Button v-if="review.post_url" variant="quiet" size="sm" :href="review.post_url" external target="_blank" rel="noopener noreferrer">{{ text('Post', 'Publication') }} <ArrowUpRight aria-hidden="true" /></Button>
+                    <Button v-if="review.public_url" variant="quiet" size="sm" :href="review.public_url" external>{{ text('Open live page', 'Ouvrir la page en ligne') }}</Button>
                 </div>
-                <form v-if="rejecting" class="mt-4 flex flex-wrap items-end gap-3" @submit.prevent="reject"><label class="grow text-[14px] font-medium text-navy">{{ text('Why reject it?', 'Pourquoi la refuser ?') }}<input v-model="rejection.reason" class="fld mt-1.5 !py-2.5" minlength="5" required></label><button class="cta !py-2.5 cta-danger" :disabled="rejection.processing">{{ text('Reject listing', 'Refuser l’offre') }}</button></form>
+                <form v-if="rejecting" class="mt-4 flex flex-wrap items-end gap-3" @submit.prevent="reject"><Field v-model="rejection.reason" class="grow" :label="text('Why reject it?', 'Pourquoi la refuser ?')" minlength="5" required /><Button type="submit" variant="danger" :disabled="rejection.processing">{{ text('Reject listing', 'Refuser l’offre') }}</Button></form>
+            </Card>
+            <nav v-else :aria-label="text('Breadcrumb', 'Fil d’Ariane')" class="mb-6 flex flex-wrap items-center gap-x-2 text-[14px] max-[640px]:mb-5" :class="inApp ? 'text-ink-deep/70' : 'text-mist'">
+                <Link :href="`${prefix}/opportunities`" class="focus-ring inline-flex min-h-11 items-center rounded-sm underline-offset-4 hover:underline" :class="inApp ? 'hover:text-brand' : 'hover:text-white'">{{ text('Roles', 'Offres') }}</Link>
+                <span aria-hidden="true">/</span>
+                <Link :href="`${prefix}/opportunities/${opportunity.kind === 'job' ? 'jobs' : 'internships'}`" class="focus-ring inline-flex min-h-11 items-center rounded-sm underline-offset-4 hover:underline" :class="inApp ? 'hover:text-brand' : 'hover:text-white'">{{ opportunity.kind === 'job' ? text('Jobs', 'Emplois') : text('Internships', 'Stages') }}</Link>
+                <span aria-hidden="true" class="max-[640px]:hidden">/</span>
+                <span aria-current="page" class="min-w-0 truncate max-[640px]:hidden" :class="inApp ? 'text-ink-deep' : 'text-white'">{{ opportunity.title }}</span>
+            </nav>
+            <div :class="!inApp && 'flex items-start justify-between gap-12'">
+            <header class="min-w-0 grow" :class="inApp && 'rounded-sheet bg-white p-7 max-[640px]:p-5'">
+                <div class="flex items-start gap-5 max-[640px]:flex-col max-[640px]:gap-4" :class="!inApp && 'hero-enter'">
+                    <CompanyLogo class="size-16 shrink-0 rounded-sheet text-xl max-[640px]:size-12 max-[640px]:text-base" :class="!inApp && 'border border-white/30'" :name="opportunity.company?.name || text('Company', 'Entreprise')" :src="opportunity.company?.image" />
+                    <div class="min-w-0">
+                        <h1 class="text-balance break-words" :class="inApp ? 'text-[length:clamp(26px,3.6vw,46px)] leading-[1.15] font-bold text-ink-deep' : 'display text-[length:clamp(30px,3.6vw,50px)] leading-[1.06] text-white'">{{ opportunity.title }}</h1>
+                        <p class="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[16px]" :class="inApp ? 'text-ink-deep/70' : 'text-mist'">
+                            <Link v-if="companyUrl" :href="companyUrl" class="focus-ring rounded-sm underline-offset-4 hover:underline" :class="inApp ? 'text-ink-deep hover:text-brand' : 'text-white'">{{ opportunity.company?.name }}</Link>
+                            <span v-else :class="inApp ? 'text-ink-deep' : 'text-white'">{{ opportunity.company?.name }}</span>
+                            <VerifiedBadge v-if="opportunity.company?.verified" compact :dark="!inApp" />
+                            <template v-if="opportunity.field?.name"><span aria-hidden="true">·</span><span>{{ opportunity.field.name }}</span></template>
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 flex flex-wrap gap-2 text-[14px]" :class="!inApp && 'hero-enter'" style="--i: 1">
+                    <Tag :tone="kindTone">{{ opportunity.kind === 'job' ? text('Job', 'Emploi') : text('Internship', 'Stage') }}</Tag>
+                    <Tag v-if="placeChip" :class="fact"><MapPin aria-hidden="true" />{{ placeChip }}</Tag>
+                    <Tag v-if="opportunity.work_type === 'unknown'" :class="faintChip">{{ text('Work mode not specified', 'Mode de travail non précisé') }}</Tag>
+                    <Tag v-else-if="opportunity.work_type" :class="fact">{{ workTypes[opportunity.work_type] || opportunity.work_type }}</Tag>
+                    <Tag v-if="opportunity.seniority" :class="fact">{{ seniorityLabel }}</Tag>
+                    <Tag v-if="opportunity.kind !== 'job' && opportunity.duration_weeks" :class="fact" class="tabular-nums">{{ opportunity.duration_weeks }} {{ text('weeks', 'semaines') }}</Tag>
+                    <Tag v-if="opportunity.program_type" :class="fact">{{ programLabel }}</Tag>
+                    <Tag v-for="label in employmentLabels" :key="label" :class="fact">{{ label }}</Tag>
+                    <Tag v-if="opportunity.applicant_scope === 'anywhere'" tone="success" :class="okChip"><Globe aria-hidden="true" />{{ text('Open worldwide', 'Ouvert au monde entier') }}</Tag>
+                    <Tag v-if="opportunity.closed_to_tunisia" tone="warning" :class="warnChip"><MapPinOff aria-hidden="true" />{{ text('Not open to Tunisia', 'Non ouvert à la Tunisie') }}</Tag>
+                </div>
+                <p v-if="!opportunity.is_open" class="mt-6 flex max-w-[820px] items-start gap-3 rounded-sheet border px-4 py-3.5 text-[15px] leading-6" :class="inApp ? 'border-rule bg-ice text-ink-deep/70' : 'hero-enter border-white/25 bg-white/8 text-mist'" style="--i: 2">
+                    <Lock :size="18" class="mt-[3px] shrink-0" :class="inApp ? 'text-ink-deep' : 'text-white'" aria-hidden="true" />
+                    <span><strong class="font-semibold" :class="inApp ? 'text-ink-deep' : 'text-white'">{{ text('This role is closed.', 'Cette offre est clôturée.') }}</strong> {{ text('Applications are no longer available here. Your saved listing and application history remain accessible.', 'Il n’est plus possible de postuler ici. Vos favoris et votre historique de candidature restent accessibles.') }}</span>
+                </p>
+            </header>
+            <PinnedNotes v-if="!inApp" />
             </div>
-            <nav v-else :aria-label="text('Breadcrumb', 'Fil d’Ariane')" class="mb-7 flex flex-wrap gap-2 text-[14px]" :class="inApp ? 'text-subtle' : 'text-mist'"><Link :href="`${prefix}/opportunities`" class="focus-ring rounded-sm" :class="inApp ? 'hover:text-brand' : 'hover:text-white'">{{ text('Roles', 'Offres') }}</Link><span aria-hidden="true">/</span><Link :href="`${prefix}/opportunities/${opportunity.kind === 'job' ? 'jobs' : 'internships'}`" class="focus-ring rounded-sm" :class="inApp ? 'hover:text-brand' : 'hover:text-white'">{{ opportunity.kind === 'job' ? text('Jobs', 'Emplois') : text('Internships', 'Stages') }}</Link><span aria-hidden="true">/</span><span aria-current="page" :class="inApp ? 'text-navy' : 'text-white'">{{ opportunity.title }}</span></nav>
-            <header :class="inApp && 'rounded-card border border-line bg-white p-6 sm:p-8'">
-                <div class="flex items-start gap-5 max-[640px]:flex-col max-[640px]:gap-4"><CompanyLogo class="size-16 shrink-0 rounded-card text-xl max-[640px]:size-12" :name="opportunity.company?.name || text('Company', 'Entreprise')" :src="opportunity.company?.image" /><div class="min-w-0"><p class="landing-label">{{ opportunity.kind === 'job' ? text('Job', 'Offre d’emploi') : text('Internship', 'Offre de stage') }}</p><h1 class="mt-2 text-[length:clamp(26px,3.6vw,46px)] leading-[1.2] font-medium text-balance break-words" :class="inApp ? 'text-navy' : 'text-white'">{{ opportunity.title }}</h1><p class="mt-3 text-[16px]" :class="inApp ? 'text-subtle' : 'text-mist'">{{ opportunity.company?.name }}<span v-if="opportunity.field?.name"> · {{ opportunity.field.name }}</span></p></div></div>
-                <div class="mt-7 flex flex-wrap gap-2 text-[14px]"><span v-if="placeChip" :class="fact">{{ placeChip }}</span><span v-if="opportunity.work_type" :class="fact">{{ workTypes[opportunity.work_type] || opportunity.work_type }}</span><span v-if="opportunity.seniority" :class="fact">{{ seniorityLabel }}</span><span v-if="opportunity.kind !== 'job' && opportunity.duration_weeks" :class="fact">{{ opportunity.duration_weeks }} {{ text('weeks', 'semaines') }}</span><span v-if="opportunity.program_type" :class="fact">{{ programLabel }}</span><span v-for="label in employmentLabels" :key="label" :class="fact">{{ label }}</span><span v-if="opportunity.applicant_scope === 'anywhere'" class="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium" :class="inApp ? 'bg-green-50 text-green-700' : 'bg-green-400/15 text-green-300'"><Globe :size="15" aria-hidden="true" />{{ text('Open worldwide', 'Ouvert au monde entier') }}</span><span v-if="opportunity.closed_to_tunisia" class="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium" :class="inApp ? 'bg-amber-50 text-amber-800' : 'bg-amber-400/15 text-amber-200'"><MapPinOff :size="15" aria-hidden="true" />{{ text('Not open to Tunisia', 'Non ouvert à la Tunisie') }}</span></div>
-                <p v-if="!opportunity.is_open" class="mt-6 rounded-card bg-amber-50 p-4 text-amber-900">{{ text('This role is closed. Applications are no longer available here. Your saved listing and application history remain accessible.', 'Cette offre est clôturée. Il n’est plus possible de postuler ici. Vos favoris et votre historique de candidature restent accessibles.') }}</p>
-                            </header>
         </div>
     </section>
-    <div :class="inApp ? 'pb-16' : 'bg-pale pt-12 pb-20 max-[768px]:pt-8'">
+    <div :class="inApp ? 'pb-16' : 'bg-ice pt-10 pb-section max-[768px]:pt-6'">
         <div class="public-container" :class="inApp && 'pt-6'">
-            <div class="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-6 items-start">
-                <div class="space-y-6">
-                    <section v-if="hasPlaceDetails || opportunity.skills?.length" class="rounded-card border border-line bg-white p-6 sm:p-8"><template v-if="hasPlaceDetails"><h2 class="text-[22px] leading-snug font-medium text-navy mb-5">{{ text('Location and who can apply', 'Lieu et candidats acceptés') }}</h2><p v-if="whoCanApply" class="text-ink-700 leading-7 mb-5">{{ whoCanApply }}</p><dl class="space-y-4 text-[15px]"><div><dt class="font-medium text-navy">{{ text('Work locations', 'Lieux de travail') }}</dt><dd class="text-subtle mt-1"><ul v-if="workLocations.length"><li v-for="(location, index) in workLocations" :key="index">{{ location }}</li></ul><span v-else class="text-slate-400">{{ text('Not specified', 'Non précisé') }}</span></dd></div><div v-if="opportunity.start_date"><dt class="font-medium text-navy">{{ text('Start date', 'Date de début') }}</dt><dd class="text-subtle mt-1">{{ formatDay(opportunity.start_date) }}</dd></div><div v-if="opportunity.remote_scope"><dt class="font-medium text-navy">{{ text('Remote scope', 'Télétravail') }}</dt><dd class="text-subtle mt-1">{{ opportunity.remote_scope }}</dd></div><div v-if="opportunity.eligible_countries?.length && opportunity.applicant_scope !== 'listed'"><dt class="font-medium text-navy">{{ text('Countries that can apply', 'Pays acceptés') }}</dt><dd class="text-subtle mt-1">{{ countryList(opportunity.eligible_countries) }}</dd></div><div v-if="opportunity.excluded_countries?.length"><dt class="font-medium text-navy">{{ text('Countries that cannot apply', 'Pays exclus') }}</dt><dd class="text-subtle mt-1">{{ countryList(opportunity.excluded_countries) }}</dd></div><div v-if="offered(opportunity.relocation)"><dt class="font-medium text-navy">{{ text('Relocation help', 'Aide à la relocalisation') }}</dt><dd class="text-subtle mt-1">{{ offered(opportunity.relocation) }}</dd></div><div v-if="offered(opportunity.visa_sponsorship)"><dt class="font-medium text-navy">{{ text('Visa sponsorship', 'Parrainage de visa') }}</dt><dd class="text-subtle mt-1">{{ offered(opportunity.visa_sponsorship) }}</dd></div></dl></template><div v-if="opportunity.skills?.length" :class="hasPlaceDetails && 'mt-7 border-t border-line pt-6'"><h2 class="text-[18px] font-medium text-navy mb-4">{{ text('Skills and expertise', 'Compétences') }}</h2><div class="flex flex-wrap gap-2"><span v-for="skill in opportunity.skills" :key="skill" class="rounded-md bg-blue-50 px-3 py-1.5 text-[14px] text-brand">{{ skill }}</span></div></div></section>
-                    <section class="rounded-card border border-line bg-white p-6 sm:p-8"><h2 class="text-[22px] leading-snug font-medium text-navy mb-2">{{ text('About this role', 'À propos de cette offre') }}</h2><p v-if="opportunity.original_language_label" class="text-sm text-subtle-2 mb-5">{{ opportunity.translated ? text(`Translated from ${opportunity.original_language_label} by AI. The original is below.`, `Traduit par IA (langue d’origine : ${opportunity.original_language_label}). L’original est plus bas.`) : text(`Posted in ${opportunity.original_language_label}.`, `Publiée en ${opportunity.original_language_label}.`) }}</p><div v-else class="mb-5"></div><div ref="description" :lang="opportunity.translated ? page.props.locale : opportunity.language || undefined" dir="auto" class="scroll-mt-28 whitespace-pre-line text-[16px] text-ink-700 leading-8 break-words max-[640px]:text-[15px] max-[640px]:leading-7" :class="longText && !showAll && 'max-h-[560px] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]'">{{ opportunity.description }}</div><button v-if="longText" type="button" class="focus-ring mt-4 rounded-sm text-[15px] font-medium text-brand" :aria-expanded="showAll" @click="toggleDescription">{{ showAll ? text('Show less', 'Afficher moins') : text('Show the full description', 'Afficher toute la description') }}</button><details v-if="opportunity.original" class="mt-6 rounded-card bg-pale group"><summary class="cursor-pointer list-none px-5 py-4 font-medium text-navy flex items-center justify-between gap-3 focus-ring rounded-card">{{ text(`Original listing (${opportunity.original.label || 'original language'})`, `Offre d’origine (${opportunity.original.label || 'langue d’origine'})`) }}<span aria-hidden="true" class="text-brand transition-transform group-open:rotate-45 text-xl leading-none">+</span></summary><div :lang="opportunity.original.language || undefined" dir="auto" class="px-5 pb-5"><p class="text-[18px] font-medium text-navy">{{ opportunity.original.title }}</p><div class="whitespace-pre-line text-[15px] text-ink-700 leading-7 break-words mt-3">{{ opportunity.original.description }}</div></div></details><div v-if="opportunity.attachments?.length" class="mt-8 border-t border-line pt-6"><h2 class="text-[18px] font-medium text-navy mb-4">{{ text('Role attachments', 'Pièces jointes') }}</h2><a v-for="attachment in opportunity.attachments" :key="attachment.url" :href="attachment.url" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 py-2 text-brand break-all"><Download :size="18" />{{ attachment.name }}</a></div></section>
+            <div class="grid items-start gap-6 min-[1024px]:grid-cols-[minmax(0,1fr)_360px]">
+                <div class="grid min-w-0 gap-6 [&>*]:min-w-0">
+                    <Card v-if="hasPlaceDetails || opportunity.skills?.length" tag="section">
+                        <template v-if="hasPlaceDetails">
+                            <h2 :class="cardTitle">{{ text('Location and who can apply', 'Lieu et candidats acceptés') }}</h2>
+                            <dl :class="facts" class="mt-5">
+                                <dt :class="term">{{ text('Who can apply', 'Qui peut postuler') }}</dt>
+                                <dd :class="whoCanApply ? value : missing">{{ whoCanApply || text('Not specified by the source', 'Non précisé par la source') }}</dd>
+                                <dt :class="term">{{ text('Work locations', 'Lieux de travail') }}</dt>
+                                <dd :class="places.length ? value : missing"><ul v-if="places.length"><li v-for="(place, index) in places" :key="index">{{ place }}</li></ul><template v-else>{{ text('Not specified', 'Non précisé') }}</template></dd>
+                                <template v-if="opportunity.start_date"><dt :class="term">{{ text('Start date', 'Date de début') }}</dt><dd :class="value">{{ formatDay(opportunity.start_date) }}</dd></template>
+                                <template v-if="opportunity.remote_scope"><dt :class="term">{{ text('Remote scope', 'Télétravail') }}</dt><dd :class="value">{{ opportunity.remote_scope }}</dd></template>
+                                <template v-if="opportunity.eligible_countries?.length && opportunity.applicant_scope !== 'listed'"><dt :class="term">{{ text('Countries that can apply', 'Pays acceptés') }}</dt><dd :class="value">{{ countries(opportunity.eligible_countries) }}</dd></template>
+                                <template v-if="opportunity.excluded_countries?.length"><dt :class="term">{{ text('Countries that cannot apply', 'Pays exclus') }}</dt><dd :class="value">{{ countries(opportunity.excluded_countries) }}</dd></template>
+                                <template v-if="offered(opportunity.relocation)"><dt :class="term">{{ text('Relocation help', 'Aide à la relocalisation') }}</dt><dd :class="value">{{ offered(opportunity.relocation) }}</dd></template>
+                                <template v-if="offered(opportunity.visa_sponsorship)"><dt :class="term">{{ text('Visa sponsorship', 'Parrainage de visa') }}</dt><dd :class="value">{{ offered(opportunity.visa_sponsorship) }}</dd></template>
+                            </dl>
+                        </template>
+                        <div v-if="opportunity.skills?.length" :class="hasPlaceDetails && 'mt-7 border-t border-rule pt-6'">
+                            <h3 class="text-[16px] font-semibold text-ink-deep">{{ text('Skills and expertise', 'Compétences') }}</h3>
+                            <ul class="mt-3.5 flex flex-wrap gap-2"><li v-for="skill in opportunity.skills" :key="skill"><Tag tone="info">{{ skill }}</Tag></li></ul>
+                        </div>
+                    </Card>
+                    <Card tag="section">
+                        <h2 :class="cardTitle">{{ text('About this role', 'À propos de cette offre') }}</h2>
+                        <p v-if="opportunity.original_language_label" class="mt-1.5 text-[14px] text-ink-deep/60">{{ opportunity.translated ? text(`Translated from ${opportunity.original_language_label} by AI. The original is below.`, `Traduit par IA (langue d’origine : ${opportunity.original_language_label}). L’original est plus bas.`) : text(`Posted in ${opportunity.original_language_label}.`, `Publiée en ${opportunity.original_language_label}.`) }}</p>
+                        <div ref="description" :lang="opportunity.translated ? page.props.locale : opportunity.language || undefined" dir="auto" class="mt-5 scroll-mt-28 text-[16px] leading-[1.75] text-ink-deep/80 max-[640px]:text-[15px] max-[640px]:leading-[1.7]" :class="longText && !showAll && 'max-h-[560px] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_72%,transparent)]'"><ListingText :text="opportunity.description" /></div>
+                        <Button v-if="longText" variant="quiet" size="sm" class="mt-3" :aria-expanded="showAll" @click="toggleDescription">{{ showAll ? text('Show less', 'Afficher moins') : text('Show the full description', 'Afficher toute la description') }}<ChevronDown class="transition-transform duration-200 ease-out-expo motion-reduce:transition-none" :class="showAll && 'rotate-180'" aria-hidden="true" /></Button>
+                        <details v-if="opportunity.original" class="group mt-6 rounded-sheet bg-ice">
+                            <summary class="focus-ring flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 rounded-sheet px-5 py-3 font-semibold text-ink-deep transition-colors duration-180 hover:text-brand [&::-webkit-details-marker]:hidden">{{ text(`Original listing (${opportunity.original.label || 'original language'})`, `Offre d’origine (${opportunity.original.label || 'langue d’origine'})`) }}<ChevronDown :size="20" class="shrink-0 text-brand transition-transform duration-200 ease-out-expo group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" /></summary>
+                            <div :lang="opportunity.original.language || undefined" dir="auto" class="px-5 pb-5"><p class="text-[16px] font-semibold text-ink-deep">{{ opportunity.original.title }}</p><ListingText class="mt-3 text-[15px] leading-[1.7] text-ink-deep/80" :text="opportunity.original.description" /></div>
+                        </details>
+                        <div v-if="opportunity.attachments?.length" class="mt-8 border-t border-rule pt-6">
+                            <h3 class="text-[16px] font-semibold text-ink-deep">{{ text('Role attachments', 'Pièces jointes') }}</h3>
+                            <ul class="mt-2"><li v-for="attachment in opportunity.attachments" :key="attachment.url"><Button variant="quiet" size="sm" :href="attachment.url" external target="_blank" rel="noopener noreferrer" class="break-all"><Download aria-hidden="true" />{{ attachment.name }}</Button></li></ul>
+                        </div>
+                    </Card>
                     <ApplicationKitPanel v-if="showKit" :opportunity="opportunity" :kits="kits" :kit-locales="kitLocales" :themes="kitThemes" />
                     <KitTeaser v-else-if="kitTeaser" :signup-url="`${publicPrefix}/register${nextQuery}`" :login-url="`${publicPrefix}/login${nextQuery}`" />
-                    
-                    <section class="rounded-card border border-line bg-white p-6 sm:p-8"><h2 class="text-[22px] leading-snug font-medium text-navy mb-5">{{ text('Source and dates', 'Source et dates') }}</h2><dl class="grid sm:grid-cols-2 gap-5 text-[15px]"><div><dt class="font-medium text-navy">{{ text('Posted', 'Publiée le') }}</dt><dd class="mt-1 text-subtle"><template v-if="opportunity.posted_at">{{ day(opportunity.posted_at) }}</template><span v-else class="text-slate-400">{{ text('Not given by the source', 'Non indiquée par la source') }}</span></dd></div><div><dt class="font-medium text-navy">{{ text(`Added to ${appName}`, `Ajoutée sur ${appName} le`) }}</dt><dd class="mt-1 text-subtle">{{ opportunity.added_at ? day(opportunity.added_at) : text('Date unavailable', 'Date indisponible') }}</dd></div><div><dt class="font-medium text-navy">{{ text('Application deadline', 'Date limite de candidature') }}</dt><dd class="mt-1 text-subtle">{{ deadline }}</dd></div><div><dt class="font-medium text-navy">Source</dt><dd class="mt-1 text-subtle"><a v-if="opportunity.source_url" :href="opportunity.source_url" target="_blank" rel="noopener noreferrer" class="text-brand underline" @click="markOpened(opportunity)" @auxclick="markOpened(opportunity)">{{ opportunity.source_name || text('Original listing', 'Offre d’origine') }}</a><span v-else-if="opportunity.origin === 'imported'">{{ opportunity.source_name }}</span><span v-else>{{ text(`Posted by the employer on ${appName}`, `Publiée par l’employeur sur ${appName}`) }}</span></dd></div><div v-if="opportunity.origin === 'imported'"><dt class="font-medium text-navy">{{ text('Last successful source check', 'Dernière vérification de la source') }}</dt><dd class="mt-1 text-subtle">{{ opportunity.last_verified_label || text('Not yet verified', 'Pas encore vérifiée') }}</dd></div></dl></section>
-                </div>
-                <aside class="space-y-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto [scrollbar-width:thin]">
-                    <section id="application-options" class="scroll-mt-24 rounded-card border border-line bg-white p-6"><template v-if="payKnown"><p class="text-[13px] tracking-caps uppercase text-subtle">{{ text('Pay', 'Rémunération') }}</p><p class="mt-1.5 mb-5 text-[20px] leading-snug font-medium text-navy">{{ payLabel }}</p></template><p v-else class="mb-4 text-[14px] text-slate-500">{{ payLabel }}</p>
-                        <p v-if="review" class="text-sm text-subtle leading-6">{{ text('Preview of the listing page. Apply buttons show once it is live.', 'Aperçu de la page de l’offre. Les boutons pour postuler apparaissent une fois l’offre en ligne.') }}</p>
-                        <template v-else-if="ownsIt"><Link :href="route('opportunities.edit', opportunity.id)" class="cta cta-primary w-full">{{ text('Edit role', 'Modifier l’offre') }}</Link><Link v-if="!external" :href="route('opportunities.applications.index', opportunity.id)" class="cta cta-secondary w-full mt-3">{{ text('Review applicants', 'Voir les candidats') }}</Link><button type="button" class="text-red-600 text-sm font-medium mt-4 w-full" @click="remove">{{ text('Remove role', 'Retirer l’offre') }}</button></template>
-                        <template v-else>
-                            <Link v-if="opportunity.application" :href="route('applications.show', opportunity.application.id)" class="flex items-center justify-center gap-2 p-3 rounded-card bg-green-50 text-green-800 font-medium mb-4"><Check :size="18" />{{ external ? text('View your application tracking', 'Voir le suivi de votre candidature') : text('View your application', 'Voir votre candidature') }}</Link>
-                            <template v-if="opportunity.is_open">
-                                <template v-if="!user"><Link :href="`${publicPrefix}/register${nextQuery}`" class="cta cta-primary w-full">{{ text('Sign up to apply', 'Inscrivez-vous pour postuler') }}</Link><p class="text-xs text-subtle-2 leading-6 mt-3">{{ text('It’s free and takes a minute. You come back to this role right after.', 'C’est gratuit et rapide. Vous revenez sur cette offre juste après.') }}</p><Link :href="`${publicPrefix}/login${nextQuery}`" class="block mt-3 text-sm font-medium text-brand">{{ text('Already have an account? Log in', 'Déjà inscrit ? Connectez-vous') }}</Link></template>
-                                <template v-else-if="external && opportunity.application_url"><a :href="opportunity.application_url" target="_blank" rel="noopener noreferrer" class="cta cta-primary w-full" @click="markOpened(opportunity)" @auxclick="markOpened(opportunity)">{{ text('Apply on source website', 'Postuler sur le site de la source') }}<ArrowUpRight :size="18" /></a><p v-if="openedLabel" class="text-sm font-medium text-ink-700 mt-3">{{ text('You opened this listing on', 'Vous avez ouvert cette offre le') }} {{ openedLabel }}.</p><p class="text-xs text-subtle-2 leading-6 mt-3">{{ text(`Opens the employer’s page. Nothing is sent from ${appName}.`, `Ouvre la page de l’employeur. Rien n’est envoyé depuis ${appName}.`) }}</p><button v-if="candidate && !opportunity.application" type="button" :disabled="tracking" class="cta cta-secondary w-full mt-4" @click="track"><Check :size="18" />{{ tracking ? text('Saving…', 'Enregistrement…') : text('I applied', 'J’ai postulé') }}</button><p v-if="candidate && !opportunity.application" class="text-xs text-subtle-2 leading-6 mt-2">{{ text('Saves it to your private tracker, where you can add notes and update the status.', 'L’ajoute à votre suivi privé, où vous pouvez ajouter des notes et changer le statut.') }}</p><p v-if="trackError" class="mt-2 text-sm text-red-700" role="alert">{{ trackError }}</p></template>
-                                <Link v-else-if="candidate && !opportunity.application" :href="route('applications.create', opportunity.id)" class="cta cta-primary w-full">{{ text(`Apply on ${appName}`, `Postuler sur ${appName}`) }}</Link><p v-else-if="!candidate" class="text-sm text-subtle">{{ text('Use a candidate account to apply.', 'Utilisez un compte candidat pour postuler.') }}</p>
+
+                    <Card tag="section">
+                        <h2 :class="cardTitle">{{ text('Source and dates', 'Source et dates') }}</h2>
+                        <dl :class="facts" class="mt-5">
+                            <dt :class="term">{{ text('Posted', 'Publiée le') }}</dt>
+                            <dd :class="opportunity.posted_at ? value : missing">{{ opportunity.posted_at ? day(opportunity.posted_at) : text('Not given by the source', 'Non indiquée par la source') }}</dd>
+                            <dt :class="term">{{ text(`Added to ${appName}`, `Ajoutée sur ${appName} le`) }}</dt>
+                            <dd :class="opportunity.added_at ? value : missing">{{ opportunity.added_at ? day(opportunity.added_at) : text('Date unavailable', 'Date indisponible') }}</dd>
+                            <dt :class="term">{{ text('Application deadline', 'Date limite de candidature') }}</dt>
+                            <dd :class="hasDeadline ? value : missing">{{ deadline }}</dd>
+                            <dt :class="term">Source</dt>
+                            <dd :class="value">
+                                <a v-if="opportunity.source_url" :href="opportunity.source_url" target="_blank" rel="noopener noreferrer" class="focus-ring inline-flex items-center gap-1 rounded-sheet text-brand underline decoration-brand/40 underline-offset-4 transition-colors duration-180 hover:decoration-brand" @click="markOpened(opportunity)" @auxclick="markOpened(opportunity)">{{ opportunity.source_name || text('Original listing', 'Offre d’origine') }}<ArrowUpRight :size="15" class="shrink-0" aria-hidden="true" /></a>
+                                <span v-else-if="opportunity.origin === 'imported'">{{ opportunity.source_name }}</span>
+                                <span v-else-if="opportunity.shared">{{ text(`Shared by a member of ${appName}`, `Partagée par un membre du site`) }}</span>
+                                <span v-else>{{ text(`Posted by the employer on ${appName}`, `Publiée par l’employeur sur ${appName}`) }}</span>
+                            </dd>
+                            <template v-if="opportunity.origin === 'imported'">
+                                <dt :class="term">{{ text('Last successful source check', 'Dernière vérification de la source') }}</dt>
+                                <dd :class="opportunity.last_verified_label ? value : missing">{{ opportunity.last_verified_label || text('Not yet verified', 'Pas encore vérifiée') }}</dd>
                             </template>
-                            <div v-else class="rounded-card bg-pale p-4 text-sm text-subtle">{{ text('Applications are closed.', 'Les candidatures sont closes.') }}<Link :href="`${prefix}/opportunities`" class="block text-brand font-medium mt-3">{{ text('Browse open roles', 'Voir les offres ouvertes') }}</Link></div>
+                        </dl>
+                    </Card>
+                </div>
+                <aside class="grid gap-5 min-[1024px]:sticky min-[1024px]:top-24 min-[1024px]:max-h-[calc(100dvh-7rem)] min-[1024px]:overflow-y-auto [scrollbar-width:thin]">
+                    <Card id="application-options" tag="section" padding="sm" class="scroll-mt-24">
+                        <template v-if="payKnown"><p class="text-[14px] text-ink-deep/70">{{ text('Pay', 'Rémunération') }}</p><p class="mt-1 mb-5 text-[20px] leading-snug font-semibold text-ink-deep tabular-nums">{{ payLabel }}</p></template>
+                        <p v-else class="mb-4 text-[14px] text-ink-deep/60">{{ payLabel }}</p>
+                        <p v-if="review" class="text-sm text-ink-deep/70 leading-6">{{ text('Preview of the listing page. Apply buttons show once it is live.', 'Aperçu de la page de l’offre. Les boutons pour postuler apparaissent une fois l’offre en ligne.') }}</p>
+                        <template v-else-if="ownsIt"><Button :href="route('opportunities.edit', opportunity.id)" block>{{ text('Edit role', 'Modifier l’offre') }}</Button><Button v-if="!external" :href="route('opportunities.applications.index', opportunity.id)" variant="secondary" block class="mt-3">{{ text('Review applicants', 'Voir les candidats') }}</Button><Button variant="danger" size="sm" block class="mt-2" @click="remove">{{ text('Remove role', 'Retirer l’offre') }}</Button></template>
+                        <template v-else>
+                            <Button v-if="opportunity.application" :href="route('applications.show', opportunity.application.id)" variant="secondary" block class="mb-4"><Check aria-hidden="true" />{{ external ? text('View your application tracking', 'Voir le suivi de votre candidature') : text('View your application', 'Voir votre candidature') }}</Button>
+                            <template v-if="opportunity.is_open">
+                                <template v-if="!user">
+                                    <Button :href="`${publicPrefix}/register${nextQuery}`" block>{{ text('Sign up to apply', 'Inscrivez-vous pour postuler') }}</Button>
+                                    <p :class="note" class="mt-3">{{ text('It’s free and takes a minute. You come back to this role right after.', 'C’est gratuit et rapide. Vous revenez sur cette offre juste après.') }}</p>
+                                    <Button :href="`${publicPrefix}/login${nextQuery}`" variant="quiet" size="sm">{{ text('Already have an account? Log in', 'Déjà inscrit ? Connectez-vous') }}</Button>
+                                </template>
+                                <template v-else-if="external && opportunity.application_url">
+                                    <Button :href="opportunity.application_url" external target="_blank" rel="noopener noreferrer" block @click="markOpened(opportunity)" @auxclick="markOpened(opportunity)">{{ text('Apply on source website', 'Postuler sur le site de la source') }}<ArrowUpRight aria-hidden="true" /></Button>
+                                    <p v-if="openedLabel" class="mt-3 text-sm font-medium text-ink-deep/70 tabular-nums">{{ text('You opened this listing on', 'Vous avez ouvert cette offre le') }} {{ openedLabel }}.</p>
+                                    <p :class="note" class="mt-3">{{ text(`Opens the employer’s page. Nothing is sent from ${appName}.`, `Ouvre la page de l’employeur. Rien n’est envoyé depuis ${appName}.`) }}</p>
+                                    <Button v-if="candidate && !opportunity.application" variant="secondary" block :disabled="tracking" class="mt-4" @click="track"><Check aria-hidden="true" />{{ tracking ? text('Saving…', 'Enregistrement…') : text('I applied', 'J’ai postulé') }}</Button>
+                                    <p v-if="candidate && !opportunity.application" :class="note" class="mt-2">{{ text('Saves it to your private tracker, where you can add notes and update the status.', 'L’ajoute à votre suivi privé, où vous pouvez ajouter des notes et changer le statut.') }}</p>
+                                    <p v-if="trackError" class="mt-2 text-sm text-red-700" role="alert">{{ trackError }}</p>
+                                </template>
+                                <Button v-else-if="candidate && !opportunity.application" :href="route('applications.create', opportunity.id)" block>{{ text(`Apply on ${appName}`, `Postuler sur ${appName}`) }}</Button>
+                                <p v-else-if="!candidate" class="text-sm text-ink-deep/70">{{ text('Use a candidate account to apply.', 'Utilisez un compte candidat pour postuler.') }}</p>
+                            </template>
+                            <div v-else class="rounded-sheet bg-ice px-4 py-3 text-[14px] text-ink-deep/70"><p class="flex items-center gap-2 font-semibold text-ink-deep"><Lock :size="16" class="shrink-0" aria-hidden="true" />{{ text('Applications are closed.', 'Les candidatures sont closes.') }}</p><Button :href="`${prefix}/opportunities`" variant="quiet" size="sm" class="group"><span>{{ text('Browse open roles', 'Voir les offres ouvertes') }}</span><ArrowRight class="card-arrow" aria-hidden="true" /></Button></div>
                         </template>
-                        <button v-if="!review && (candidate || !user)" type="button" class="cta cta-secondary w-full mt-4" :aria-pressed="saved" @click="save"><Bookmark :size="17" :fill="saved ? 'currentColor' : 'none'" />{{ saved ? text('Saved role', 'Offre sauvegardée') : text('Save role', 'Sauvegarder l’offre') }}</button><p v-if="!user && saved" class="text-xs text-subtle-2 mt-2 text-center">{{ text('Saved on this device. Log in to keep it everywhere.', 'Sauvegardée sur cet appareil. Connectez-vous pour la garder partout.') }}</p><a v-if="showKit || kitTeaser" href="#tailored-cv" class="inline-flex justify-center gap-2 text-sm font-medium text-brand mt-4 w-full"><Sparkles :size="16" aria-hidden="true" />{{ text('Tailor your CV and letter for this role', 'Adapter votre CV et votre lettre à cette offre') }}</a><button v-if="!review" type="button" class="inline-flex justify-center gap-2 text-sm text-subtle mt-4 w-full" @click="copy"><Copy :size="16" />{{ copied ? text('Link copied', 'Lien copié') : text('Copy role link', 'Copier le lien de l’offre') }}</button><p v-if="copyFailed" class="text-xs text-subtle-2 mt-2 text-center" role="status">{{ text('Could not copy. Copy the link from the address bar instead.', 'Copie impossible. Copiez le lien depuis la barre d’adresse.') }}</p>
-                        <div v-if="admin && !review" class="mt-6 rounded-card bg-pale p-4"><p class="text-[13px] tracking-caps uppercase text-subtle mb-3">{{ text('Manage listing', 'Gérer l’offre') }}</p><Link :href="route('opportunities.edit', opportunity.id)" class="cta cta-secondary w-full">{{ text('Edit role', 'Modifier l’offre') }}</Link><Link v-if="!external" :href="route('opportunities.applications.index', opportunity.id)" class="cta cta-secondary w-full mt-3">{{ text('Review applicants', 'Voir les candidats') }}</Link><button type="button" class="text-red-600 text-sm font-medium mt-4 w-full" @click="remove">{{ text('Remove role', 'Retirer l’offre') }}</button></div>
+                        <Button v-if="!review && (candidate || !user)" variant="secondary" block class="mt-4" :aria-pressed="saved" @click="save"><Bookmark :fill="saved ? 'currentColor' : 'none'" aria-hidden="true" />{{ saved ? text('Saved role', 'Offre sauvegardée') : text('Save role', 'Sauvegarder l’offre') }}</Button>
+                        <p v-if="!user && saved" :class="note" class="mt-2 text-center">{{ text('Saved on this device. Log in to keep it everywhere.', 'Sauvegardée sur cet appareil. Connectez-vous pour la garder partout.') }}</p>
+                        <div v-if="!review" class="mt-2 grid justify-items-center">
+                            <Button v-if="showKit || kitTeaser" href="#tailored-cv" external variant="quiet" size="sm" class="text-center"><Sparkles aria-hidden="true" />{{ text('Tailor your CV and letter for this role', 'Adapter votre CV et votre lettre à cette offre') }}</Button>
+                            <Button v-if="!review" variant="quiet" size="sm" @click="copy"><component :is="copied ? Check : Copy" aria-hidden="true" /><span aria-live="polite">{{ copied ? text('Link copied', 'Lien copié') : text('Copy role link', 'Copier le lien de l’offre') }}</span></Button>
+                        </div>
+                        <p v-if="copyFailed" :class="note" class="mt-1 text-center" role="status">{{ text('Could not copy. Copy the link from the address bar instead.', 'Copie impossible. Copiez le lien depuis la barre d’adresse.') }}</p>
+                        <div v-if="(admin || opportunity.shared_by_me) && !review" class="mt-5 rounded-sheet bg-ice p-4"><p class="mb-3 text-[14px] font-semibold text-ink-deep">{{ text('Manage listing', 'Gérer l’offre') }}</p><Button :href="route('opportunities.edit', opportunity.id)" variant="secondary" block>{{ text('Edit role', 'Modifier l’offre') }}</Button><Button v-if="!external" :href="route('opportunities.applications.index', opportunity.id)" variant="secondary" block class="mt-3">{{ text('Review applicants', 'Voir les candidats') }}</Button><Button variant="danger" size="sm" block class="mt-2" @click="remove">{{ text('Remove role', 'Retirer l’offre') }}</Button></div>
+                    </Card>
+                    <Card tag="section" padding="sm">
+                        <div class="flex items-center gap-3.5">
+                            <CompanyLogo class="size-11 shrink-0 rounded-sheet text-sm" :name="opportunity.company?.name || text('Company', 'Entreprise')" :src="opportunity.company?.image" />
+                            <div class="min-w-0"><h2 class="flex flex-wrap items-center gap-x-1.5 text-[16px] leading-snug font-semibold break-words text-ink-deep">{{ opportunity.company?.name }}<VerifiedBadge v-if="opportunity.company?.verified" compact /></h2><p v-if="opportunity.company?.city?.name" class="mt-0.5 text-[14px] text-ink-deep/70">{{ opportunity.company.city.name }}</p></div>
+                        </div>
+                        <div class="mt-3 grid justify-items-start">
+                            <Button v-if="companyUrl" :href="companyUrl" variant="quiet" size="sm" class="group"><span>{{ text('See all roles at', 'Voir toutes les offres chez') }} {{ opportunity.company.name }}</span><ArrowRight class="card-arrow" aria-hidden="true" /></Button>
+                            <Button v-if="opportunity.company?.website" :href="opportunity.company.website" external target="_blank" rel="noopener noreferrer" variant="quiet" size="sm">{{ text('Visit employer website', 'Visiter le site de l’employeur') }}<ArrowUpRight aria-hidden="true" /></Button>
+                        </div>
+                        <p v-if="!opportunity.company?.user_id" :class="note" class="mt-2">{{ text(`This employer does not have a managed account on ${appName}.`, `Cet employeur n’a pas de compte géré sur ${appName}.`) }}</p>
+                    </Card>
+                    <section v-if="!review" class="rounded-sheet border border-rule px-6 py-4 max-[640px]:px-5">
+                        <p class="text-[14px] leading-6 text-ink-deep/70">{{ text('A broken link, inaccurate details, or a suspicious role?', 'Un lien cassé, des informations inexactes ou une offre suspecte ?') }}</p>
+                        <Button variant="quiet" size="sm" :aria-expanded="reportOpen" aria-controls="report-form" @click="reportOpen = !reportOpen">{{ text('Report an issue', 'Signaler un problème') }}</Button>
+                        <form v-if="reportOpen" id="report-form" class="mt-2 mb-2 grid gap-3" @submit.prevent="submitReport">
+                            <Field v-model="report.reason" as="select" :label="text('Issue', 'Problème')"><option value="closed">{{ text('Already closed', 'Déjà clôturée') }}</option><option value="broken_link">{{ text('Broken application link', 'Lien de candidature cassé') }}</option><option value="incorrect">{{ text('Incorrect information', 'Informations incorrectes') }}</option><option value="scam">{{ text('Suspicious listing', 'Offre suspecte') }}</option><option value="duplicate">{{ text('Duplicate', 'Doublon') }}</option><option value="other">{{ text('Other', 'Autre') }}</option></Field>
+                            <Field v-model="report.details" as="textarea" :label="text('Details (optional)', 'Détails (facultatif)')" rows="3" maxlength="2000" />
+                            <p v-for="(error, key) in report.errors" :key="key" class="text-[13px] text-red-700" role="alert">{{ error }}</p>
+                            <Button type="submit" block :disabled="report.processing">{{ report.processing ? text('Sending…', 'Envoi…') : text('Send report', 'Envoyer le signalement') }}</Button>
+                        </form>
                     </section>
-                    <section class="rounded-card border border-line bg-white p-6"><div class="flex flex-wrap items-center gap-2"><h2 class="text-[20px] font-medium text-navy">{{ opportunity.company?.name }}</h2><VerifiedBadge v-if="opportunity.company?.verified" /></div><p v-if="opportunity.company?.city?.name" class="text-sm text-subtle mt-3">{{ opportunity.company.city.name }}</p><Link v-if="opportunity.company?.public_url" :href="inApp ? appPath(opportunity.company.public_url) : sitePath(opportunity.company.public_url)" class="flex gap-2 text-sm font-medium text-brand mt-5">{{ text('See all roles at', 'Voir toutes les offres chez') }} {{ opportunity.company.name }}</Link><a v-if="opportunity.company?.website" :href="opportunity.company.website" target="_blank" rel="noopener noreferrer" class="inline-flex gap-2 text-sm font-medium text-brand mt-3">{{ text('Visit employer website', 'Visiter le site de l’employeur') }}<ArrowUpRight :size="17" /></a><p v-if="!opportunity.company?.user_id" class="mt-4 text-xs text-subtle-2 leading-6">{{ text(`This employer does not have a managed account on ${appName}.`, `Cet employeur n’a pas de compte géré sur ${appName}.`) }}</p></section>
-                    <section v-if="!review" class="rounded-card border border-line p-5"><p class="text-sm text-subtle">{{ text('A broken link, inaccurate details, or a suspicious role?', 'Un lien cassé, des informations inexactes ou une offre suspecte ?') }}</p><button type="button" class="inline-block text-sm text-brand font-medium mt-3" @click="reportOpen = !reportOpen">{{ text('Report an issue', 'Signaler un problème') }}</button><form v-if="reportOpen" class="mt-4 space-y-3" @submit.prevent="submitReport"><label class="block text-sm font-medium">{{ text('Issue', 'Problème') }}<select v-model="report.reason" class="w-full rounded-card border-line mt-2"><option value="closed">{{ text('Already closed', 'Déjà clôturée') }}</option><option value="broken_link">{{ text('Broken application link', 'Lien de candidature cassé') }}</option><option value="incorrect">{{ text('Incorrect information', 'Informations incorrectes') }}</option><option value="scam">{{ text('Suspicious listing', 'Offre suspecte') }}</option><option value="duplicate">{{ text('Duplicate', 'Doublon') }}</option><option value="other">{{ text('Other', 'Autre') }}</option></select></label><label class="block text-sm font-medium">{{ text('Details (optional)', 'Détails (facultatif)') }}<textarea v-model="report.details" rows="3" maxlength="2000" class="w-full rounded-card border-line mt-2" /></label><p v-for="(error, key) in report.errors" :key="key" class="text-xs text-red-600">{{ error }}</p><button type="submit" :disabled="report.processing" class="cta cta-primary w-full">{{ text('Send report', 'Envoyer le signalement') }}</button></form></section>
                 </aside>
             </div>
-            <section v-if="relatedListings.length" class="mt-20"><h2 class="section-title mb-8">{{ text('More', 'D’autres') }} <span class="accent">{{ text('roles', 'offres') }}</span> {{ text('to explore', 'à découvrir') }}</h2><div class="grid gap-6 lg:grid-cols-2"><RoleCard v-for="item in relatedListings" :key="item.id" :opportunity="item" /></div></section>
+            <section v-if="relatedListings.length" class="mt-section" aria-labelledby="related-title">
+                <h2 id="related-title" class="section-title mb-8 max-[768px]:mb-6">{{ text('More', 'D’autres') }} <span class="accent">{{ text('roles', 'offres') }}</span> {{ text('to explore', 'à découvrir') }}</h2>
+                <div class="grid gap-6 min-[1024px]:grid-cols-2"><RoleCard v-for="item in relatedListings" :key="item.id" :opportunity="item" /></div>
+            </section>
         </div>
     </div>
-    <div v-if="applyBar && barVisible" class="lg:hidden fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-white px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]">
-        <Link v-if="opportunity.application" :href="route('applications.show', opportunity.application.id)" class="cta cta-secondary grow !px-4">{{ text('Your application', 'Votre candidature') }}</Link>
-        <Link v-else-if="!user" :href="`${publicPrefix}/register${nextQuery}`" class="cta cta-primary grow !px-4">{{ text('Sign up to apply', 'S’inscrire pour postuler') }}</Link>
-        <a v-else-if="external && opportunity.application_url" :href="opportunity.application_url" target="_blank" rel="noopener noreferrer" class="cta cta-primary grow !px-4" @click="markOpened(opportunity)" @auxclick="markOpened(opportunity)">{{ text('Apply', 'Postuler') }}<ArrowUpRight :size="18" aria-hidden="true" /></a>
-        <Link v-else-if="!external" :href="route('applications.create', opportunity.id)" class="cta cta-primary grow !px-4">{{ text('Apply', 'Postuler') }}</Link>
-        <a v-else href="#application-options" class="cta cta-primary grow !px-4">{{ text('How to apply', 'Comment postuler') }}</a>
-        <button type="button" class="grid size-[52px] shrink-0 place-items-center rounded-card border border-brand bg-white text-navy" :aria-pressed="saved" :aria-label="saved ? text('Saved role', 'Offre sauvegardée') : text('Save role', 'Sauvegarder l’offre')" @click="save"><Bookmark :size="20" :fill="saved ? 'currentColor' : 'none'" aria-hidden="true" /></button>
+    <div v-if="applyBar && barVisible" class="on-light fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-rule bg-white px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] min-[1024px]:hidden">
+        <Button v-if="opportunity.application" :href="route('applications.show', opportunity.application.id)" variant="secondary" class="min-w-0 grow">{{ text('Your application', 'Votre candidature') }}</Button>
+        <Button v-else-if="!user" :href="`${publicPrefix}/register${nextQuery}`" class="min-w-0 grow">{{ text('Sign up to apply', 'S’inscrire pour postuler') }}</Button>
+        <Button v-else-if="external && opportunity.application_url" :href="opportunity.application_url" external target="_blank" rel="noopener noreferrer" class="min-w-0 grow" @click="markOpened(opportunity)" @auxclick="markOpened(opportunity)">{{ text('Apply', 'Postuler') }}<ArrowUpRight aria-hidden="true" /></Button>
+        <Button v-else-if="!external" :href="route('applications.create', opportunity.id)" class="min-w-0 grow">{{ text('Apply', 'Postuler') }}</Button>
+        <Button v-else href="#application-options" external class="min-w-0 grow">{{ text('How to apply', 'Comment postuler') }}</Button>
+        <Button :variant="saved ? 'primary' : 'secondary'" square class="shrink-0" :aria-pressed="saved" :aria-label="saved ? text('Saved role', 'Offre sauvegardée') : text('Save role', 'Sauvegarder l’offre')" @click="save"><Bookmark :fill="saved ? 'currentColor' : 'none'" aria-hidden="true" /></Button>
     </div>
 </template>

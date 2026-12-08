@@ -10,18 +10,53 @@
 	background-position: center;
 }
 
+/* Browser surfaces on public and sign-in pages (.public-site on the layout root). */
+.public-site {
+	caret-color: var(--color-brand);
+}
+.public-site ::selection {
+	background: var(--color-brand);
+	color: #fff;
+}
+.public-site :is(.on-dark, .hero-dark, .band-navy, .closing-band, .bg-brand, .bg-navy) ::selection {
+	background: #fff;
+	color: var(--color-navy);
+}
+.public-site .on-light ::selection {
+	background: var(--color-brand);
+	color: #fff;
+}
+/* White focus rings on navy and cobalt, cobalt ones on the white cards inside them. */
+.public-site :is(.on-dark, .hero-dark, .band-navy, .closing-band) :focus-visible {
+	outline-color: #fff;
+}
+.public-site .on-light :focus-visible {
+	outline-color: var(--color-brand);
+}
+
+/* One-line text links draw their underline, set from the middle of the link so tall tap targets keep it under the text. */
+.link-draw {
+	background: linear-gradient(currentColor, currentColor) no-repeat 0 calc(50% + .74em) / 0 1.5px;
+	transition: background-size 280ms var(--ease-out-expo), color 180ms;
+}
+.link-draw:hover,
+.link-draw:focus-visible,
+.link-draw[aria-current='page'] {
+	background-size: 100% 1.5px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.link-draw { transition: color 180ms; }
+}
+
 /* Page sections: white and ice blue surfaces, navy headings, cobalt actions. */
 .landing {
 	@apply bg-white text-navy;
 }
-.landing-label {
-	@apply flex items-center gap-2.5 text-[15px] leading-6 tracking-caps text-brand uppercase;
-}
 .landing-link {
-	@apply inline-flex items-center gap-2 rounded-[2px] py-[5px] text-[14px] font-medium tracking-caps text-brand uppercase transition-colors duration-180 hover:text-navy;
+	@apply inline-flex min-h-11 items-center gap-2 rounded-[2px] text-[15.5px] font-semibold text-brand transition-colors duration-180 hover:text-navy;
 }
 .landing-link .action-icon {
-	@apply transition-transform duration-180 motion-reduce:transition-none;
+	@apply transition-transform duration-200 ease-out-expo motion-reduce:transition-none;
 }
 .landing-link:hover .action-icon {
 	@apply translate-x-[3px] motion-reduce:translate-x-0;
@@ -32,8 +67,12 @@
 .accent {
 	@apply text-brand;
 }
+/* One spacing scale: .section for a band, .section-sm for a strip between bands. */
 .section {
-	@apply py-22 max-[1024px]:py-18 max-[768px]:py-14;
+	@apply py-section;
+}
+.section-sm {
+	@apply py-section-sm;
 }
 .band-pale {
 	@apply bg-pale;
@@ -50,14 +89,11 @@
 .band-navy .section-title, .hero-dark .section-title {
 	@apply text-white;
 }
-.band-navy .landing-label {
-	@apply text-white/85;
-}
 .band-navy .accent {
 	@apply text-blue-400;
 }
 .section-description {
-	@apply mt-4 max-w-[560px] text-[17px] leading-[1.7] text-subtle;
+	@apply mt-4 max-w-[560px] text-[17px] leading-[1.7] text-subtle text-pretty;
 }
 .band-navy .section-description {
 	@apply text-mist;
@@ -67,10 +103,7 @@
 }
 /* Centred title block above a grid. */
 .section-intro {
-	@apply mx-auto mb-14 max-w-[740px] text-center max-[768px]:mb-10;
-}
-.section-intro .landing-label {
-	@apply justify-center;
+	@apply mx-auto mb-12 max-w-[740px] text-center max-[768px]:mb-8;
 }
 .section-intro .section-description {
 	@apply mx-auto;
@@ -83,36 +116,42 @@
 .hero-dark {
 	@apply relative overflow-hidden bg-navy text-white;
 }
-.hero-dark .landing-label {
-	@apply text-white/85;
-}
 .hero-dark .accent {
-	@apply text-blue-500;
+	@apply text-blue-400;
 }
 .hero-dark .hero-lead {
 	@apply text-mist;
 }
-.hero-dark .focus-ring:focus-visible {
-	@apply outline-white;
-}
 .hero-overlap {
 	@apply relative z-[2] -mt-[88px] max-[768px]:-mt-[72px];
 }
+/* Inner pages; the home page uses .hero-title-lg. */
 .hero-title {
-	@apply mt-[18px] text-[length:clamp(40px,5.6vw,72px)] leading-[1.1] font-medium text-balance;
+	@apply text-[length:clamp(34px,4.6vw,56px)] leading-[1.12] font-medium text-balance;
+}
+.hero-title-lg {
+	@apply text-[length:clamp(40px,5.4vw,88px)] leading-[1.08];
 }
 .hero-lead {
-	@apply mt-[22px] max-w-[580px] text-[18px] leading-[1.7] text-subtle max-[768px]:text-[16.5px];
+	@apply mt-5 max-w-[600px] text-[18px] leading-[1.65] text-subtle text-pretty max-[768px]:mt-4 max-[768px]:text-[16.5px];
 }
 .hero-buttons {
-	@apply mt-9 flex flex-wrap items-center gap-x-5 gap-y-3;
+	@apply mt-8 flex flex-wrap items-center gap-x-5 gap-y-3;
+}
+/* The hero comes in once on load: each part rises in turn. Parts are visible without it. */
+.hero-enter {
+	animation: var(--animate-rise);
+	animation-delay: calc(var(--i, 0) * 90ms);
+}
+@media (prefers-reduced-motion: reduce) {
+	.hero-enter { animation: none; }
 }
 
 /* Search field with a leading icon */
 .field { position: relative; display: block; }
 .field > svg { position: absolute; left: 16px; top: 50%; width: 18px; height: 18px; color: var(--color-subtle-2); transform: translateY(-50%); pointer-events: none; }
 .field input, .field select {
-	@apply h-[52px] w-full rounded-card border border-slate-300 bg-white pl-[46px] text-[15px] text-ink placeholder:text-muted-2;
+	@apply h-[52px] w-full rounded-sheet border border-ink-deep/45 bg-white pl-[46px] text-[15px] text-ink-deep placeholder:text-ink-deep/45 hover:border-ink-deep/70;
 }
 .field input:focus, .field select:focus {
 	@apply border-brand shadow-none outline-2 outline-offset-0 outline-brand;
@@ -128,6 +167,10 @@
 .chip.is-active {
 	@apply border-brand bg-brand text-white hover:text-white;
 }
+/* Chips on the navy hero. */
+.chip-dark {
+	@apply inline-flex min-h-[44px] items-center gap-2 rounded-card border border-white/25 bg-white/8 px-4 py-[7px] text-[14px] text-white transition-colors duration-180 hover:border-white hover:bg-white hover:text-navy;
+}
 
 /* Icon tile used in feature grids */
 .icon-tile {
@@ -139,7 +182,7 @@
 
 /* Guide lists */
 .guide-grid {
-	@apply grid grid-cols-3 gap-x-7 gap-y-12 max-[1024px]:grid-cols-2 max-[768px]:grid-cols-1;
+	@apply grid grid-cols-3 gap-x-7 gap-y-12 max-[1024px]:grid-cols-2 max-[768px]:grid-cols-1 max-[768px]:gap-y-9;
 }
 .guide-category {
 	@apply text-[13px] tracking-caps text-brand uppercase;
@@ -147,26 +190,29 @@
 
 /* Questions and answers in native disclosures, split by hairlines. */
 .faq-list {
-	@apply grid gap-7;
+	@apply grid gap-6;
 }
 .faq-item {
-	@apply border-b border-navy/10 pb-7 last:border-b-0 last:pb-0;
+	@apply border-b border-navy/10 pb-6 last:border-b-0 last:pb-0;
 }
 .faq-item summary {
-	@apply flex cursor-pointer list-none items-start justify-between gap-6 rounded-[4px] text-[19px] leading-[1.5] text-navy max-[768px]:text-[17px];
+	@apply flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 rounded-[4px] text-[19px] leading-[1.5] text-navy transition-colors duration-180 hover:text-brand max-[768px]:text-[17px];
 }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-toggle {
-	@apply grid size-10 shrink-0 place-items-center rounded-full border border-navy text-navy transition-[rotate,background-color,color] duration-180 motion-reduce:transition-none;
+	@apply grid size-10 shrink-0 place-items-center rounded-full border border-navy text-navy transition-[rotate,background-color,color,border-color] duration-200 ease-out-expo motion-reduce:transition-none;
 }
 .faq-toggle svg {
 	@apply size-[18px];
+}
+.faq-item summary:hover .faq-toggle {
+	@apply border-brand text-brand;
 }
 .faq-item[open] .faq-toggle {
 	@apply rotate-180 border-brand bg-brand text-white;
 }
 .faq-item > p {
-	@apply mt-4 max-w-[640px] pr-16 text-[16px] leading-[1.75] text-subtle max-[768px]:pr-0;
+	@apply mt-3 max-w-[640px] pr-16 text-[16px] leading-[1.75] text-subtle max-[768px]:pr-0;
 }
 
 /* The closing card sits flush on the footer, even on short pages. */
@@ -177,3 +223,119 @@ main > .landing:has(> .closing-band) { display: flex; flex: 1; flex-direction: c
 main:not(:has(.closing-band)) + footer {
 	@apply border-t border-navy/10;
 }
+.public-site main + footer { border-top: 0; }
+
+/*
+  Le Bon Poste on the public and sign-in pages (.public-site): a cobalt notice board,
+  white paper sheets held by red pins, a yellow highlighter, deep ink type, Archivo.
+  The workspace shares the tokens, buttons and fields.
+*/
+.public-site {
+	color: var(--color-ink-deep);
+}
+
+/* Display type: Archivo wide and heavy, on every page. */
+:is(.hero-title, .section-title, .display) {
+	font-stretch: 118%;
+	font-weight: 800;
+	letter-spacing: -0.025em;
+}
+.public-site .hero-title { font-size: clamp(34px, 4.4vw, 60px); line-height: 1.04; }
+.public-site .hero-title-lg { font-size: clamp(40px, 6vw, 92px); line-height: .98; }
+.public-site .section-title { font-size: clamp(30px, 3.3vw, 48px); line-height: 1.06; }
+.public-site .hero-lead, .public-site .section-description { line-height: 1.6; }
+.public-site .accent { color: var(--color-brand); }
+.public-site :is(.hero-dark, .band-navy) .accent { color: var(--color-marker); }
+
+/* The cobalt felt of the board, with faint old pin holes; dark page headers use it too. */
+.board,
+.public-site :is(.hero-dark, .band-navy) {
+	background-color: var(--color-brand);
+	background-image:
+		radial-gradient(circle, rgb(11 27 74 / .2) 1.1px, transparent 1.7px),
+		radial-gradient(circle, rgb(11 27 74 / .14) 1px, transparent 1.6px);
+	background-size: 37px 29px, 23px 41px;
+	background-position: 0 0, 11px 17px;
+}
+.board { border: 12px solid var(--color-ink-deep); }
+
+/* A paper sheet; .pinned puts a push pin at the top, .pinned-2 one in each top corner. */
+.sheet {
+	position: relative;
+	min-width: 0;
+	border-radius: var(--radius-sheet);
+	background: #fff;
+	color: var(--color-ink-deep);
+}
+.pinned::before, .pinned-2::before, .pinned-2::after {
+	content: '';
+	position: absolute;
+	top: -7px;
+	z-index: 1;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 36% 34%, #ff9b8c 0 2.4px, var(--color-pin) 3.4px);
+	pointer-events: none;
+}
+.pinned::before { left: calc(50% - 8px); }
+.pinned-2::before { left: 24px; }
+.pinned-2::after { right: 24px; }
+.sticky-note { border-radius: 2px; background: var(--color-marker); color: var(--color-ink-deep); }
+/* A printed photo: white paper border round the picture. */
+.print { border-radius: 2px; background: #fff; padding: 10px; }
+
+/* A highlighter stroke under the words; .marker-draw draws it on hover of the parent .group. */
+.marker, .marker-draw {
+	background-image: linear-gradient(transparent 56%, var(--color-marker) 56% 92%, transparent 92%);
+	background-repeat: no-repeat;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+.marker-draw {
+	background-size: 0% 100%;
+	transition: background-size 420ms var(--ease-out-expo);
+}
+.group:is(:hover, :focus-visible) .marker-draw { background-size: 100% 100%; }
+
+/* Tear-off strips at the foot of a flyer. */
+.tear-strips {
+	display: grid;
+	grid-auto-columns: minmax(0, 1fr);
+	grid-auto-flow: column;
+	border-top: 1.5px dashed rgb(11 27 74 / .3);
+}
+.tear-strips > span {
+	display: grid;
+	place-items: center;
+	padding-block: 8px;
+	writing-mode: vertical-rl;
+	font-size: 11px;
+	font-weight: 600;
+	color: rgb(11 27 74 / .6);
+}
+.tear-strips > span + span { border-left: 1.5px dashed rgb(11 27 74 / .3); }
+
+/* Sheets are pinned up one after another when the page opens; they are visible without it. */
+.pin-up {
+	animation: pin-up 560ms var(--ease-out-expo) both;
+	animation-delay: calc(var(--i, 0) * 60ms);
+}
+@keyframes pin-up {
+	from { translate: 0 -16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.pin-up, .marker-draw { animation: none; transition: none; }
+}
+
+/* Pages pass on-dark buttons to the closing board; on its white sheet they read as primary and secondary. */
+.closing-sheet .cta-light { border-color: var(--color-brand); background-color: var(--color-brand); color: #fff; }
+.closing-sheet .cta-light:hover { border-color: var(--color-brand-dark); background-color: var(--color-brand-dark); color: #fff; }
+.closing-sheet .cta-ghost { border-color: var(--color-rule); background-color: #fff; color: var(--color-ink-deep); }
+.closing-sheet .cta-ghost:hover { border-color: var(--color-brand); background-color: var(--color-brand); color: #fff; }
+
+/* Sheets and notes in a row hang a little askew, each its own way. */
+.pinned-row > :nth-child(4n+1) { rotate: -1deg; }
+.pinned-row > :nth-child(4n+2) { rotate: 0.8deg; }
+.pinned-row > :nth-child(4n+3) { rotate: -0.5deg; }
+.pinned-row > :nth-child(4n+4) { rotate: 1.1deg; }

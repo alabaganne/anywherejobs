@@ -55,7 +55,7 @@ Talk to people too. A short message to a former classmate who now works at a com
 
 ## Is SIVP a good option for a first job?
 
-SIVP is a public programme for first-time job seekers who hold a higher-education diploma, managed through ANETI. In recent ANETI texts it is called CIVP. Its rules have changed over time, so we keep the details in a separate guide: read our article on the [SIVP contract in Tunisia](/blog/sivp-contract-tunisia) and check the current rules with ANETI.
+SIVP is a public programme for first-time job seekers who hold a higher-education diploma, managed through ANETI. In recent ANETI texts it is called CIVP. Its rules have changed over time, so we keep the details in a separate guide: read our article on the [CIVP contract in Tunisia](/blog/civp-contract-tunisia) and check the current rules with ANETI.
 
 Before you accept one, ask yourself three questions:
 
@@ -93,7 +93,7 @@ This is general information, not legal advice. For your own situation, read the 
 Look at where things stop:
 
 - **Few or no interviews?** The problem is likely your CV or your targets. Rewrite your CV for each type of role, and ask someone in the field to review it.
-- **Interviews but no offers?** Work on your interview answers. Our guide to [interview questions](/blog/internship-interview-questions) is written for interns, but the same methods work for junior roles.
+- **Interviews but no offers?** Work on your interview answers. Our guide to [interview questions](/blog/job-interview-questions) is written for interns, but the same methods work for junior roles.
 - **No offers in your field?** Widen your search to nearby roles, other cities, or remote work.
 
 Meanwhile, keep building: a short course, a personal project, volunteering, or a small freelance task. It gives you something new to talk about in each interview.

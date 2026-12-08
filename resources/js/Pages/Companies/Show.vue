@@ -3,9 +3,13 @@ import { ArrowUpRight, CalendarDays, ChevronRight, Clock3, MapPin, Users } from 
 import { computed, h } from 'vue';
 import { Link, useForm, usePage } from '@inertiajs/vue3';
 import AppShell from '@/Layouts/AppShell.vue';
+import Button from '@/Components/Ui/Button.vue';
+import Card from '@/Components/Ui/Card.vue';
+import Tag from '@/Components/Ui/Tag.vue';
 import CompanyFacts from '@/Components/Company/CompanyFacts.vue';
 import CompanyHiring from '@/Components/Company/CompanyHiring.vue';
 import CompanyLogo from '@/Components/Ui/CompanyLogo.vue';
+import Field from '@/Components/Ui/Field.vue';
 import Pagination from '@/Components/Ui/Pagination.vue';
 import ProfileBanner from '@/Components/Candidate/ProfileBanner.vue';
 import VerifiedBadge from '@/Components/Company/VerifiedBadge.vue';
@@ -26,7 +30,6 @@ const icons = {
 	pin: MapPin,
 	clock: Clock3,
 };
-const button = 'inline-flex items-center justify-center gap-1.5 font-medium text-sm px-4 py-2.5 rounded-card transition-colors';
 
 const opportunities = computed(() => props.company.opportunities?.data ?? props.company.opportunities ?? []);
 const pagination = computed(() => props.company.opportunities?.meta);
@@ -62,10 +65,10 @@ const roleInitials = (title) =>
 
 <template>
 	<div class="px-8 max-[680px]:px-5 pt-8 pb-14 w-full max-w-wrap mx-auto">
-		<div class="flex items-center gap-2 text-[13.5px] text-muted font-medium mb-[22px] [&_svg]:w-3.5 [&_svg]:h-3.5 [&_svg]:text-muted-2">
-			<Link class="hover:text-blue-700" :href="route('app.companies.index')">{{ text('Companies', 'Entreprises') }}</Link>
+		<div class="flex items-center gap-2 text-[13.5px] text-ink-deep/60 font-medium mb-[22px] [&_svg]:w-3.5 [&_svg]:h-3.5 [&_svg]:text-ink-deep/45">
+			<Link class="hover:text-brand" :href="route('app.companies.index')">{{ text('Companies', 'Entreprises') }}</Link>
 			<component :is="icons.chevron" aria-hidden="true" />
-			<span class="text-ink-700 font-medium">{{ company.name }}</span>
+			<span class="font-medium text-ink-deep/70">{{ company.name }}</span>
 		</div>
 
 		<ProfileBanner class="mb-6" :name="company.name" :headline="headline" :items="[
@@ -73,62 +76,62 @@ const roleInitials = (title) =>
 			{ icon: Users, label: company.size && text(`${company.size} people`, `${company.size} personnes`) },
 			{ icon: CalendarDays, label: company.founded_year && text(`Founded in ${company.founded_year}`, `Fondée en ${company.founded_year}`) },
 		]">
-			<template #avatar><CompanyLogo class="w-[78px] h-[78px] rounded-card text-[28px]" :name="company.name" :src="company.image" /></template>
-			<template #badge><VerifiedBadge v-if="company.verified" dark class="text-xs!" /></template>
-			<Link v-if="canEdit" :class="[button, 'bg-blue-600 text-white hover:bg-blue-700']" :href="route('companies.edit', company.id)">{{ text('Edit company', 'Modifier l’entreprise') }}</Link>
-			<Link v-else-if="hiring.open" :class="[button, 'bg-blue-600 text-white hover:bg-blue-700']" :href="route('app.opportunities.index', { companies: [company.id] })">{{ text(`View ${hiring.open} open ${hiring.open === 1 ? 'role' : 'roles'}`, `Voir ${hiring.open} ${hiring.open > 1 ? 'offres ouvertes' : 'offre ouverte'}`) }}</Link>
-			<Link v-if="!ownsCompany && company.user_id" :class="[button, 'bg-white text-navy-900 hover:bg-pale']" :href="route('messages.show', company.user_id)">{{ text('Message company', 'Écrire à l’entreprise') }}</Link>
-			<a v-if="company.website" :href="company.website" target="_blank" rel="noopener noreferrer" :class="[button, 'bg-white text-navy-900 hover:bg-pale']">{{ text('Website', 'Site web') }}<ArrowUpRight :size="15" aria-hidden="true" /></a>
+			<template #avatar><CompanyLogo class="w-[78px] h-[78px] text-[28px]" :name="company.name" :src="company.image" /></template>
+			<template #badge><VerifiedBadge v-if="company.verified" /></template>
+			<Button v-if="canEdit" size="sm" :href="route('companies.edit', company.id)">{{ text('Edit company', 'Modifier l’entreprise') }}</Button>
+			<Button v-else-if="hiring.open" size="sm" :href="route('app.opportunities.index', { companies: [company.id] })">{{ text(`View ${hiring.open} open ${hiring.open === 1 ? 'role' : 'roles'}`, `Voir ${hiring.open} ${hiring.open > 1 ? 'offres ouvertes' : 'offre ouverte'}`) }}</Button>
+			<Button v-if="!ownsCompany && company.user_id" variant="secondary" size="sm" :href="route('messages.show', company.user_id)">{{ text('Message company', 'Écrire à l’entreprise') }}</Button>
+			<Button v-if="company.website" variant="secondary" size="sm" :href="company.website" external target="_blank" rel="noopener noreferrer">{{ text('Website', 'Site web') }}<ArrowUpRight aria-hidden="true" /></Button>
 		</ProfileBanner>
 
 		<div class="grid grid-cols-[minmax(0,1fr)_320px] gap-6 items-start max-[1080px]:grid-cols-1">
 			<div class="flex flex-col gap-6 min-w-0">
-				<section class="bg-white border border-line rounded-card p-[26px]">
-					<h2 class="mb-3 text-[20px] leading-[1.35] text-navy">{{ text('About', 'À propos de') }} {{ company.name }}</h2>
-					<p v-if="company.about" class="text-[15px] leading-[1.72] text-ink-700 whitespace-pre-line" dir="auto">{{ company.about }}</p>
-					<p v-else class="text-[15px] text-slate-400">{{ text('No description yet.', 'Pas encore de description.') }}<Link v-if="canEdit" :href="route('companies.edit', company.id)" class="ml-1.5 font-medium text-blue-700 hover:underline">{{ text('Add one', 'En ajouter une') }}</Link></p>
-				</section>
+				<Card tag="section">
+					<h2 class="mb-3 text-[20px] leading-[1.3] font-bold text-ink-deep">{{ text('About', 'À propos de') }} {{ company.name }}</h2>
+					<p v-if="company.about" class="text-[15px] leading-[1.72] text-ink-deep/70 whitespace-pre-line" dir="auto">{{ company.about }}</p>
+					<p v-else class="text-[15px] text-ink-deep/60">{{ text('No description yet.', 'Pas encore de description.') }}<Link v-if="canEdit" :href="route('companies.edit', company.id)" class="ml-1.5 font-semibold text-brand hover:underline">{{ text('Add one', 'En ajouter une') }}</Link></p>
+				</Card>
 
-				<section id="opportunities" class="bg-white border border-line rounded-card scroll-mt-24">
-					<div class="flex items-center justify-between px-[26px] pt-[22px]">
-						<h2 class="text-[20px] leading-[1.35] text-navy">{{ canEdit ? text('Manage roles', 'Gérer les offres') : text('Open roles', 'Offres ouvertes') }}</h2>
-						<span class="text-[13px] text-muted font-medium bg-paper-2 border border-line-2 px-[11px] py-1 rounded-full">{{ totalRoles }} {{ text(totalRoles === 1 ? 'role' : 'roles', totalRoles > 1 ? 'offres' : 'offre') }}</span>
+				<Card id="opportunities" tag="section" padding="none" class="scroll-mt-24">
+					<div class="flex items-center justify-between px-7 pt-6 max-[680px]:px-5">
+						<h2 class="text-[20px] leading-[1.3] font-bold text-ink-deep">{{ canEdit ? text('Manage roles', 'Gérer les offres') : text('Open roles', 'Offres ouvertes') }}</h2>
+						<Tag>{{ totalRoles }} {{ text(totalRoles === 1 ? 'role' : 'roles', totalRoles > 1 ? 'offres' : 'offre') }}</Tag>
 					</div>
 					<div class="px-3.5 pt-2.5 pb-3.5">
 						<component
 							:is="roleHref(opportunity) ? Link : 'div'"
 							v-for="(opportunity, index) in opportunities"
 							:key="opportunity.id"
-							class="flex items-center gap-4 px-3 py-[18px] rounded-card transition-colors no-underline"
-							:class="{ 'border-t border-line-2': index !== 0, 'hover:bg-paper-2': roleHref(opportunity) }"
+							class="flex items-center gap-4 px-3 py-[18px] rounded-sheet transition-colors no-underline"
+							:class="{ 'border-t border-rule': index !== 0, 'hover:bg-ice': roleHref(opportunity) }"
 							:href="roleHref(opportunity) || undefined"
 						>
-							<span class="w-[46px] h-[46px] rounded-card grid place-items-center text-white font-medium text-base shrink-0" :style="{ background: logoColor(company.name) }">{{ roleInitials(opportunity.title) }}</span>
+							<span class="w-[46px] h-[46px] rounded-sheet grid place-items-center text-white font-semibold text-base shrink-0" :style="{ background: logoColor(company.name) }">{{ roleInitials(opportunity.title) }}</span>
 							<span class="flex-1 min-w-0">
-								<b class="text-base font-medium block">{{ opportunity.title }}</b>
-								<span class="flex flex-wrap gap-3.5 mt-[7px] text-muted text-[13px] [&_span]:inline-flex [&_span]:items-center [&_span]:gap-[5px] [&_svg]:w-[13px] [&_svg]:h-[13px] [&_svg]:text-muted-2">
+								<b class="block text-base font-semibold">{{ opportunity.title }}</b>
+								<span class="flex flex-wrap gap-3.5 mt-[7px] text-ink-deep/60 text-[13px] [&_span]:inline-flex [&_span]:items-center [&_span]:gap-[5px] [&_svg]:w-[13px] [&_svg]:h-[13px] [&_svg]:text-ink-deep/45">
 									<span>{{ opportunity.kind === 'job' ? text('Job', 'Emploi') : text('Internship', 'Stage') }}</span>
 									<span><component :is="icons.pin" aria-hidden="true" />{{ opportunity.location_label }}</span>
 									<span><component :is="icons.clock" aria-hidden="true" />{{ opportunity.closing_at ? text(`Closes ${opportunity.closing_at}`, `Clôture le ${opportunity.closing_at}`) : text('No deadline listed', 'Pas de date limite indiquée') }}</span>
-									<span class="font-medium">{{ roleStatus(opportunity) }}</span>
+									<span class="font-semibold">{{ roleStatus(opportunity) }}</span>
 								</span>
-								<span v-if="canManageRole(opportunity)" class="block mt-2 text-[13px] text-blue-700 font-medium">{{ text('Edit role', 'Modifier l’offre') }}</span>
+								<span v-if="canManageRole(opportunity)" class="block mt-2 text-[13px] text-brand font-semibold">{{ text('Edit role', 'Modifier l’offre') }}</span>
 							</span>
 						</component>
-						<div v-if="!opportunities.length" class="px-3 py-6 text-[14px] text-slate-400">{{ text('No roles posted yet.', 'Aucune offre publiée pour le moment.') }}</div>
+						<div v-if="!opportunities.length" class="px-3 py-6 text-[14px] text-ink-deep/60">{{ text('No roles posted yet.', 'Aucune offre publiée pour le moment.') }}</div>
 						<Pagination v-if="pagination" :meta="pagination" />
 					</div>
-				</section>
+				</Card>
 			</div>
 
 			<div class="flex flex-col gap-6 min-w-0">
-				<form v-if="canClaim" class="bg-white border border-line rounded-card px-6 py-[22px]" @submit.prevent="requestClaim">
-					<h3 class="font-medium mb-2">{{ text('Represent this company?', 'Vous représentez cette entreprise ?') }}</h3>
-					<p class="text-sm text-muted mb-4">{{ text('Request a review of your connection to this employer. Imported applications keep their original destination.', 'Demandez une vérification de votre lien avec cet employeur. Les candidatures importées gardent leur destination d’origine.') }}</p>
-					<label class="text-sm font-medium">{{ text('Proof of ownership', 'Preuve de propriété') }}<textarea v-model="claimForm.evidence" class="fld mt-2" required maxlength="3000" :placeholder="text('Describe your company domain and how your connection can be verified.', 'Décrivez le domaine de votre entreprise et comment votre lien peut être vérifié.')"></textarea></label>
-					<p v-if="claimForm.errors.evidence" class="text-sm text-red-600 mt-2" role="alert">{{ claimForm.errors.evidence }}</p>
-					<button type="submit" class="cta cta-primary mt-3" :disabled="claimForm.processing">{{ text('Request company review', 'Demander la vérification de l’entreprise') }}</button>
-				</form>
+				<Card v-if="canClaim" tag="form" @submit.prevent="requestClaim">
+					<h3 class="mb-2 text-[16px] font-semibold">{{ text('Represent this company?', 'Vous représentez cette entreprise ?') }}</h3>
+					<p class="mb-4 text-sm text-ink-deep/70">{{ text('Request a review of your connection to this employer. Imported applications keep their original destination.', 'Demandez une vérification de votre lien avec cet employeur. Les candidatures importées gardent leur destination d’origine.') }}</p>
+					<Field v-model="claimForm.evidence" as="textarea" :label="text('Proof of ownership', 'Preuve de propriété')" required maxlength="3000" :placeholder="text('Describe your company domain and how your connection can be verified.', 'Décrivez le domaine de votre entreprise et comment votre lien peut être vérifié.')" />
+					<p v-if="claimForm.errors.evidence" class="mt-2 text-sm text-red-700" role="alert">{{ claimForm.errors.evidence }}</p>
+					<Button type="submit" class="mt-3" :disabled="claimForm.processing">{{ text('Request company review', 'Demander la vérification de l’entreprise') }}</Button>
+				</Card>
 				<CompanyHiring :hiring="hiring" />
 				<CompanyFacts :company="company" />
 			</div>

@@ -18,7 +18,7 @@
 			:style="{ width: `${height}px`, height: `${height}px` }"
 			class="block shrink-0 object-contain"
 		/>
-		<span v-if="tagline" class="text-[11px] font-semibold uppercase tracking-[0.14em]" :class="dark ? 'text-blue-200' : 'text-gray-500'">{{ tagline }}</span>
+		<span v-if="tagline" class="text-[11px] font-semibold  " :class="dark ? 'text-blue-200' : 'text-ink-deep/70'">{{ tagline }}</span>
 	</span>
 </template>
 

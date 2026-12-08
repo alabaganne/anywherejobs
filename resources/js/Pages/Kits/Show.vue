@@ -5,6 +5,8 @@ import { ArrowLeft, ArrowUpRight, Check, ChevronDown, Copy, Download, Ellipsis, 
 import axios from 'axios';
 import AppShell from '@/Layouts/AppShell.vue';
 import CvStudio from '@/Components/Cv/CvStudio.vue';
+import Button from '@/Components/Ui/Button.vue';
+import Card from '@/Components/Ui/Card.vue';
 import Menu from '@/Components/Ui/Menu.vue';
 import { menuItem } from '@/utils/menu';
 import { downloadCvDocx } from '@/utils/cvDocx';
@@ -151,79 +153,79 @@ const ready = computed(() => kit.value.status !== 'queued' && !(kit.value.status
 <template>
 	<CvStudio v-if="ready" v-model:cv="cv" v-model:style="style" v-model:letter="letter" :themes="themes" :locale="kit.locale" with-letter :start="kit.cv ? 'design' : 'letter'">
 		<template #title>
-			<Link :href="route('kits.index')" class="icon-btn shrink-0 -ml-2" :aria-label="text('Back to CV & letters', 'Retour aux CV et lettres')"><ArrowLeft class="size-5" /></Link>
+			<Button :href="route('kits.index')" variant="quiet" size="sm" square class="shrink-0 -ml-2" :aria-label="text('Back to CV & letters', 'Retour aux CV et lettres')"><ArrowLeft /></Button>
 			<div class="min-w-0">
-				<h1 class="text-[17px] font-medium text-ink truncate" dir="auto">{{ role.title || text('CV & letter', 'CV et lettre') }}</h1>
-				<p class="text-[13px] text-muted truncate" dir="auto">{{ meta }}</p>
+				<h1 class="text-[17px] font-semibold text-ink-deep truncate" dir="auto">{{ role.title || text('CV & letter', 'CV et lettre') }}</h1>
+				<p class="text-[13px] text-ink-deep/60 truncate" dir="auto">{{ meta }}</p>
 			</div>
 		</template>
 
 		<template #actions>
-			<span class="hidden xl:inline-flex items-center gap-1.5 text-[13px] text-muted mr-1" role="status">
+			<span class="hidden xl:inline-flex items-center gap-1.5 text-[13px] text-ink-deep/60 mr-1" role="status">
 				<template v-if="saving">{{ text('Saving…', 'Enregistrement…') }}</template>
 				<template v-else-if="dirty"><span class="size-2 rounded-full bg-amber-500" aria-hidden="true" />{{ text('Unsaved changes', 'Modifications non enregistrées') }}</template>
-				<template v-else><Check class="size-4 text-emerald-700" aria-hidden="true" />{{ text('All changes saved', 'Toutes les modifications sont enregistrées') }}</template>
+				<template v-else><Check class="size-4 text-green-700" aria-hidden="true" />{{ text('All changes saved', 'Toutes les modifications sont enregistrées') }}</template>
 			</span>
 			<Menu width="w-64">
 				<template #button="{ open, toggle }">
-					<button type="button" class="icon-btn border border-line" :aria-label="text('More actions', 'Plus d’actions')" aria-haspopup="menu" :aria-expanded="open" @click="toggle"><Ellipsis class="size-5" /></button>
+					<Button variant="quiet" size="sm" square :aria-label="text('More actions', 'Plus d’actions')" aria-haspopup="menu" :aria-expanded="open" @click="toggle"><Ellipsis /></Button>
 				</template>
-				<Link v-if="role.url" :class="menuItem" role="menuitem" :href="appPath(role.url)"><ArrowUpRight class="size-4 text-muted-2" />{{ text('Open the listing', 'Ouvrir l’offre') }}</Link>
-				<button :class="menuItem" role="menuitem" type="button" @click="regenerate"><RefreshCw class="size-4 text-muted-2" />{{ text('Write again', 'Réécrire') }}</button>
-				<p v-if="kit.rewrites_left !== null && kit.rewrites_left !== undefined" class="px-3 pb-1.5 -mt-0.5 pl-[38px] text-xs text-muted">{{ fr ? `${kit.rewrites_left} réécriture${kit.rewrites_left > 1 ? 's' : ''} restante${kit.rewrites_left > 1 ? 's' : ''} pour ce crédit` : `${kit.rewrites_left} rewrite${kit.rewrites_left === 1 ? '' : 's'} left on this credit` }}</p>
-				<div class="h-px bg-line-2 my-1.5" />
+				<Link v-if="role.url" :class="menuItem" role="menuitem" :href="appPath(role.url)"><ArrowUpRight class="size-4 text-ink-deep/45" />{{ text('Open the listing', 'Ouvrir l’offre') }}</Link>
+				<button :class="menuItem" role="menuitem" type="button" @click="regenerate"><RefreshCw class="size-4 text-ink-deep/45" />{{ text('Write again', 'Réécrire') }}</button>
+				<p v-if="kit.rewrites_left !== null && kit.rewrites_left !== undefined" class="px-3 pb-1.5 -mt-0.5 pl-[38px] text-[13px] text-ink-deep/60">{{ fr ? `${kit.rewrites_left} réécriture${kit.rewrites_left > 1 ? 's' : ''} restante${kit.rewrites_left > 1 ? 's' : ''} pour ce crédit` : `${kit.rewrites_left} rewrite${kit.rewrites_left === 1 ? '' : 's'} left on this credit` }}</p>
+				<div class="h-px bg-rule my-1.5" />
 				<button :class="menuItem" class="!text-red-700 hover:!bg-red-50 hover:!text-red-800" role="menuitem" type="button" @click="remove"><Trash2 class="size-4 text-red-600" />{{ text('Delete', 'Supprimer') }}</button>
 			</Menu>
-			<button type="button" class="cta h-10 !py-0 !px-4 !text-sm disabled:opacity-60" :class="hasApply ? 'cta-secondary' : 'cta-primary'" :disabled="saving || !dirty" @click="save">{{ saving ? text('Saving…', 'Enregistrement…') : text('Save', 'Enregistrer') }}</button>
-			<Link v-if="kit.application_id" :href="route('applications.show', kit.application_id)" class="cta cta-primary h-10 !py-0 !px-4 !text-sm">{{ text('See your application', 'Voir votre candidature') }}</Link>
-			<button v-else-if="applyHere" type="button" class="cta cta-primary h-10 !py-0 !px-4 !text-sm" @click="useToApply"><Send class="size-4" aria-hidden="true" />{{ text('Apply with this CV', 'Postuler avec ce CV') }}</button>
+			<Button size="sm" :variant="hasApply ? 'secondary' : 'primary'" :disabled="saving || !dirty" @click="save">{{ saving ? text('Saving…', 'Enregistrement…') : text('Save', 'Enregistrer') }}</Button>
+			<Button v-if="kit.application_id" size="sm" :href="route('applications.show', kit.application_id)">{{ text('See your application', 'Voir votre candidature') }}</Button>
+			<Button v-else-if="applyHere" size="sm" @click="useToApply"><Send aria-hidden="true" />{{ text('Apply with this CV', 'Postuler avec ce CV') }}</Button>
 			<template v-else-if="role.is_open && role.application_url">
-				<button v-if="applyThere" type="button" class="cta cta-secondary h-10 !py-0 !px-4 !text-sm disabled:opacity-60" :disabled="tracking" @click="markApplied"><Check class="size-4" aria-hidden="true" />{{ tracking ? text('Saving…', 'Enregistrement…') : text('I applied', 'J’ai postulé') }}</button>
-				<a :href="role.application_url" target="_blank" rel="noopener noreferrer" class="cta cta-primary h-10 !py-0 !px-4 !text-sm" @click="markOpened(role)" @auxclick="markOpened(role)">{{ text('Apply on their site', 'Postuler sur leur site') }} <ArrowUpRight class="size-4" aria-hidden="true" /></a>
+				<Button v-if="applyThere" variant="secondary" size="sm" :disabled="tracking" @click="markApplied"><Check aria-hidden="true" />{{ tracking ? text('Saving…', 'Enregistrement…') : text('I applied', 'J’ai postulé') }}</Button>
+				<Button :href="role.application_url" external target="_blank" rel="noopener noreferrer" size="sm" @click="markOpened(role)" @auxclick="markOpened(role)">{{ text('Apply on their site', 'Postuler sur leur site') }} <ArrowUpRight aria-hidden="true" /></Button>
 			</template>
 		</template>
 
 		<template #notice>
-			<p v-if="kit.error" class="mb-4 rounded-card bg-red-50 px-4 py-3 text-[13px] text-red-800" role="alert">{{ kit.error }}</p>
-			<p v-if="error" class="mb-4 rounded-card bg-red-50 px-4 py-3 text-[13px] text-red-800" role="alert">{{ error }}</p>
-			<p class="mb-7 rounded-card bg-blue-50 px-4 py-3 text-[13px] leading-relaxed text-blue-900">{{ text('Check every line before you use it. The AI only had your profile and resume to work with, so fix anything that is not exactly right.', 'Relisez chaque ligne avant de l’utiliser. L’IA n’avait que votre profil et votre CV, corrigez donc tout ce qui n’est pas exact.') }}</p>
+			<p v-if="kit.error" class="mb-4 rounded-sheet bg-red-50 px-4 py-3 text-[13px] text-red-700" role="alert">{{ kit.error }}</p>
+			<p v-if="error" class="mb-4 rounded-sheet bg-red-50 px-4 py-3 text-[13px] text-red-700" role="alert">{{ error }}</p>
+			<p class="mb-7 rounded-sheet bg-ice px-4 py-3 text-[13px] leading-relaxed text-ink-deep/80">{{ text('Check every line before you use it. The AI only had your profile and resume to work with, so fix anything that is not exactly right.', 'Relisez chaque ligne avant de l’utiliser. L’IA n’avait que votre profil et votre CV, corrigez donc tout ce qui n’est pas exact.') }}</p>
 		</template>
 
 		<template #letter-actions>
-			<button type="button" class="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 font-medium text-blue-700 hover:bg-blue-50" :disabled="!letter.trim()" @click="copyLetter"><Copy class="size-3.5" aria-hidden="true" />{{ copied ? text('Copied', 'Copié') : text('Copy the letter', 'Copier la lettre') }}</button>
+			<Button variant="quiet" size="sm" :disabled="!letter.trim()" @click="copyLetter"><Copy aria-hidden="true" />{{ copied ? text('Copied', 'Copié') : text('Copy the letter', 'Copier la lettre') }}</Button>
 		</template>
 
 		<template #preview-actions>
 			<Menu width="w-56">
 				<template #button="{ open, toggle }">
-					<button type="button" class="cta cta-secondary cta-sm" aria-haspopup="menu" :aria-expanded="open" @click="toggle"><Download class="size-4" aria-hidden="true" />{{ text('Download', 'Télécharger') }}<ChevronDown class="size-4 text-muted-2" aria-hidden="true" /></button>
+					<Button variant="secondary" size="sm" aria-haspopup="menu" :aria-expanded="open" @click="toggle"><Download aria-hidden="true" />{{ text('Download', 'Télécharger') }}<ChevronDown class="text-ink-deep/45" aria-hidden="true" /></Button>
 				</template>
-				<p class="px-3 pt-1.5 pb-1 text-[11.5px] font-medium uppercase tracking-[.08em] text-muted-2">CV</p>
-				<button :class="menuItem" role="menuitem" type="button" :disabled="!hasCv" @click="pdf(route('kits.cv', kit.id))"><FileText class="size-4 text-muted-2" />PDF</button>
-				<button :class="menuItem" role="menuitem" type="button" :disabled="!hasCv" @click="cvDocx"><FileText class="size-4 text-muted-2" />Word</button>
-				<p class="px-3 pt-2.5 pb-1 text-[11.5px] font-medium uppercase tracking-[.08em] text-muted-2">{{ text('Cover letter', 'Lettre de motivation') }}</p>
-				<button :class="menuItem" role="menuitem" type="button" :disabled="!letter.trim()" @click="pdf(route('kits.letter', kit.id))"><FileText class="size-4 text-muted-2" />PDF</button>
-				<button :class="menuItem" role="menuitem" type="button" :disabled="!letter.trim()" @click="letterDocx"><FileText class="size-4 text-muted-2" />Word</button>
+				<p class="px-3 pt-1.5 pb-1 text-[13px] font-semibold text-ink-deep/60">CV</p>
+				<button :class="menuItem" role="menuitem" type="button" :disabled="!hasCv" @click="pdf(route('kits.cv', kit.id))"><FileText class="size-4 text-ink-deep/45" />PDF</button>
+				<button :class="menuItem" role="menuitem" type="button" :disabled="!hasCv" @click="cvDocx"><FileText class="size-4 text-ink-deep/45" />Word</button>
+				<p class="px-3 pt-2.5 pb-1 text-[13px] font-semibold text-ink-deep/60">{{ text('Cover letter', 'Lettre de motivation') }}</p>
+				<button :class="menuItem" role="menuitem" type="button" :disabled="!letter.trim()" @click="pdf(route('kits.letter', kit.id))"><FileText class="size-4 text-ink-deep/45" />PDF</button>
+				<button :class="menuItem" role="menuitem" type="button" :disabled="!letter.trim()" @click="letterDocx"><FileText class="size-4 text-ink-deep/45" />Word</button>
 			</Menu>
 		</template>
 	</CvStudio>
 
 	<div v-else class="flex-1 overflow-y-auto">
 		<div class="px-8 max-[680px]:px-5 pt-7 pb-14">
-			<Link :href="route('kits.index')" class="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-muted hover:text-blue-700"><ArrowLeft class="size-4" aria-hidden="true" /> {{ text('CV & letters', 'CV et lettres') }}</Link>
-			<h1 class="mt-3 text-[length:clamp(28px,2.6vw,36px)] font-medium leading-[1.15] text-navy" dir="auto">{{ role.title || text('CV & letter', 'CV et lettre') }}</h1>
-			<p class="text-sm text-muted mt-1" dir="auto">{{ meta }}</p>
+			<Button :href="route('kits.index')" variant="quiet" size="sm"><ArrowLeft aria-hidden="true" /> {{ text('CV & letters', 'CV et lettres') }}</Button>
+			<h1 class="display mt-3 text-[length:clamp(28px,2.8vw,40px)] leading-[1.08] text-ink-deep" dir="auto">{{ role.title || text('CV & letter', 'CV et lettre') }}</h1>
+			<p class="text-[14px] text-ink-deep/60 mt-1" dir="auto">{{ meta }}</p>
 
-			<div v-if="kit.status === 'queued'" class="mt-8 bg-white border border-transparent rounded-card px-6 py-14 text-center" role="status">
-				<RefreshCw class="size-8 text-blue-600 mx-auto animate-spin" aria-hidden="true" />
-				<p class="text-lg font-medium mt-4">{{ text('Writing your CV and cover letter…', 'Rédaction de votre CV et de votre lettre de motivation…') }}</p>
-				<p class="text-sm text-muted mt-1">{{ text('This usually takes under a minute. You can leave this page and come back.', 'Cela prend en général moins d’une minute. Vous pouvez quitter cette page et revenir.') }}</p>
-			</div>
-			<div v-else class="mt-8 bg-white border border-transparent rounded-card px-6 py-14 text-center">
-				<p class="text-lg font-medium">{{ kit.error || text('Something went wrong.', 'Une erreur s’est produite.') }}</p>
-				<p v-if="error" class="text-sm text-red-700 mt-2" role="alert">{{ error }}</p>
-				<button class="cta cta-primary mt-6" type="button" @click="regenerate">{{ text('Try again', 'Réessayer') }}</button>
-			</div>
+			<Card v-if="kit.status === 'queued'" class="mt-8 py-14 text-center" role="status">
+				<RefreshCw class="size-8 text-brand mx-auto animate-spin" aria-hidden="true" />
+				<p class="text-[20px] leading-[1.3] font-bold mt-4">{{ text('Writing your CV and cover letter…', 'Rédaction de votre CV et de votre lettre de motivation…') }}</p>
+				<p class="text-[14px] text-ink-deep/70 mt-1">{{ text('This usually takes under a minute. You can leave this page and come back.', 'Cela prend en général moins d’une minute. Vous pouvez quitter cette page et revenir.') }}</p>
+			</Card>
+			<Card v-else class="mt-8 py-14 text-center">
+				<p class="text-[20px] leading-[1.3] font-bold">{{ kit.error || text('Something went wrong.', 'Une erreur s’est produite.') }}</p>
+				<p v-if="error" class="text-[14px] text-red-700 mt-2" role="alert">{{ error }}</p>
+				<Button class="mt-6" @click="regenerate">{{ text('Try again', 'Réessayer') }}</Button>
+			</Card>
 		</div>
 	</div>
 </template>

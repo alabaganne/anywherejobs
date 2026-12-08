@@ -62,26 +62,26 @@ After deploying new or edited posts, run `php artisan seo:indexnow` (the hourly 
 
 ## The 10 new draft posts (review before publishing)
 
-Each post exists in EN and FR with `draft: true`:
+Each post exists in EN and FR with `draft: true`. On 7 December 2026 seven of them were aimed at the French keywords people really search in Tunisia (searches a month from `KEYWORDS.md`), and the drafts got new slugs to match:
 
-| Topic | FR file | EN file |
-|---|---|---|
-| Stage PFE (main guide) | `stage-pfe-tunisie` | `pfe-internship-tunisia` |
-| SIVP | `contrat-sivp-tunisie` | `sivp-contract-tunisia` |
-| Stage d'été | `stage-ete-tunisie` | `summer-internship-tunisia` |
-| CV | `cv-pour-stage` | `internship-cv` |
-| Lettre de motivation | `lettre-de-motivation-stage-pfe` | `internship-cover-letter` |
-| Entretien | `entretien-de-stage-questions` | `internship-interview-questions` |
-| Rapport / soutenance | `rapport-de-stage-soutenance-pfe` | `internship-report-pfe-defense` |
-| Stage informatique | `stage-informatique-tunisie` | `it-internship-tunisia` |
-| Premier emploi | `premier-emploi-jeune-diplome-tunisie` | `first-job-after-graduation-tunisia` |
-| Télétravail | `teletravail-depuis-la-tunisie` | `remote-jobs-from-tunisia` |
+| Topic | FR file | EN file | Main French keyword |
+|---|---|---|---|
+| Stage PFE (main guide) | `stage-pfe-tunisie` | `pfe-internship-tunisia` | stage pfe (390), pfe (1,000) |
+| CIVP and Karama | `contrat-civp-tunisie` | `civp-contract-tunisia` | contrat civp (1,000), civp (880), sivp (320), contrat karama (260) |
+| Stage d'été | `stage-ete-tunisie` | `summer-internship-tunisia` | stage d'été tunisie (210) |
+| CV ATS | `cv-ats` | `ats-cv` | cv ats (720; 18,100 in France) |
+| Lettre de motivation | `lettre-de-motivation-stage` | `internship-cover-letter` | lettre de motivation stage (6,600 in France) |
+| Entretien | `entretien-d-embauche-questions` | `job-interview-questions` | entretien d'embauche (260) |
+| Rapport de stage | `rapport-de-stage-pfe` | `internship-report-pfe-defense` | rapport de stage (1,600; 12,100 in France) |
+| Stage informatique | `stage-informatique-tunisie` | `it-internship-tunisia` | stage informatique tunisie (50) |
+| Premier emploi | `premier-emploi-jeune-diplome-tunisie` | `first-job-after-graduation-tunisia` | none measured |
+| Télétravail | `teletravail-depuis-la-tunisie` | `remote-jobs-from-tunisia` | télétravail tunisie (720), travail en ligne tunisie (720) |
 
 To review a post:
 1. Read it locally at `/fr/blog/{slug}`.
-2. Check every fact and source, especially in the SIVP post.
+2. Check every fact and source, especially in the CIVP post.
 3. Remove `draft: true`, then deploy.
-4. Once a post is live, link to it from older guides. For example, `conseils-candidature-stage` should link to `lettre-de-motivation-stage-pfe` once that post is published.
+4. Once a post is live, link to it from older guides. For example, `conseils-candidature-stage` should link to `lettre-de-motivation-stage` once that post is published.
 
 ## Launch checklist (one time)
 

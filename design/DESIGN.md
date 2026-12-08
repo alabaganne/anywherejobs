@@ -1,10 +1,9 @@
 # Le Bon Poste — Design Language
 
-This document is a workspace design reference retained from the earlier prototype.
-The implemented Vue components and current user-approved direction take precedence.
-For the public landing page and authentication pages, follow
-[LANDING_PAGE_DESIGN.md](../LANDING_PAGE_DESIGN.md) and the existing `Public.vue` /
-`Guest.vue` layouts. Keep their flat surfaces and restrained interactions.
+**History only.** Since 7 December 2026 the whole app, the workspace included, follows
+[DESIGN.md](../DESIGN.md) at the repo root and its shared components. This file describes
+the old Hired 128 workspace look (Poppins, uppercase buttons, 10px corners) and is kept
+for reference. Don't build from it.
 
 Prototype helpers under `design/tailwind/` are historical references, not build
 configuration or instructions to replace the approved public/auth designs. See

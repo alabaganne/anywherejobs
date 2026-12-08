@@ -20,7 +20,7 @@ const links = computed(() =>
 </script>
 
 <template>
-	<div v-if="meta && meta.last_page > 1" class="flex flex-wrap justify-center items-center gap-2 mt-[30px] [&_a]:min-w-[40px] [&_a]:h-10 [&_a]:px-2.5 [&_a]:rounded-card [&_a]:border [&_a]:border-line [&_a]:grid [&_a]:place-items-center [&_a]:font-medium [&_a]:text-sm [&_a]:text-navy [&_a]:transition-colors [&_a:hover]:border-brand [&_a:hover]:text-brand [&_a]:bg-white [&_span]:min-w-[40px] [&_span]:h-10 [&_span]:px-2.5 [&_span]:rounded-card [&_span]:border [&_span]:border-line [&_span]:grid [&_span]:place-items-center [&_span]:font-medium [&_span]:text-sm [&_span]:text-muted-2 [&_span]:bg-white">
+	<div v-if="meta && meta.last_page > 1" class="flex flex-wrap justify-center items-center gap-2 mt-[30px] [&_a]:min-w-11 [&_a]:h-11 [&_a]:px-2.5 [&_a]:rounded-sheet [&_a]:border [&_a]:border-rule [&_a]:grid [&_a]:place-items-center [&_a]:font-semibold [&_a]:text-sm [&_a]:text-ink-deep [&_a]:transition-colors [&_a:hover]:border-brand [&_a:hover]:text-brand [&_a]:bg-white [&_span]:min-w-11 [&_span]:h-11 [&_span]:px-2.5 [&_span]:rounded-sheet [&_span]:border [&_span]:border-rule [&_span]:grid [&_span]:place-items-center [&_span]:font-medium [&_span]:text-sm [&_span]:text-ink-deep/45 [&_span]:bg-white">
 		<template v-for="(link, index) in links" :key="index">
 			<Link
 				v-if="link.url"

@@ -4,6 +4,8 @@ import { computed, h } from 'vue';
 import { Link, router, usePage } from '@inertiajs/vue3';
 import { useText } from '@/composables/useText';
 import AppShell from '@/Layouts/AppShell.vue';
+import Button from '@/Components/Ui/Button.vue';
+import Card from '@/Components/Ui/Card.vue';
 import CompanyLogo from '@/Components/Ui/CompanyLogo.vue';
 import PageHeader from '@/Components/Ui/PageHeader.vue';
 import StatusPill from '@/Components/Ui/StatusPill.vue';
@@ -35,7 +37,7 @@ const buckets = [
 	{ key: 'review', label: ['In review', 'En cours d’examen'], dot: 'bg-amber-600' },
 	{ key: 'interview', label: ['Interview', 'Entretien'], dot: 'bg-emerald-600' },
 	{ key: 'offer', label: ['Offer', 'Proposition'], dot: 'bg-violet-600' },
-	{ key: 'closed', label: ['Closed', 'Clôturées'], dot: 'bg-muted-2' },
+	{ key: 'closed', label: ['Closed', 'Clôturées'], dot: 'bg-ink-deep/45' },
 ];
 
 const rows = computed(() => props.applications.data);
@@ -69,40 +71,40 @@ const partyName = (application) => (isCandidate.value ? application.company?.nam
 		</div>
 
 		<!-- TABLE -->
-		<div class="bg-white border border-transparent rounded-card overflow-hidden">
-			<div class="grid grid-cols-[1fr_150px_130px_40px] gap-4 px-[22px] py-3 border-b border-line-2 bg-paper-2 max-[760px]:hidden [&_span]:text-[11.5px] [&_span]:tracking-[.08em] [&_span]:uppercase [&_span]:text-muted-2 [&_span]:font-medium [&_span:last-child]:text-right">
+		<Card padding="none" class="overflow-hidden">
+			<div class="grid grid-cols-[1fr_150px_130px_40px] gap-4 px-[22px] py-3 border-b border-rule bg-ice max-[760px]:hidden [&_span]:text-[13px] [&_span]:text-ink-deep/60 [&_span]:font-semibold [&_span:last-child]:text-right">
 				<span>{{ isCandidate ? text('Role', 'Offre') : text('Applicant · Role', 'Candidat · Offre') }}</span><span>{{ text('Applied', 'Postulée le') }}</span><span>{{ text('Status', 'Statut') }}</span><span></span>
 			</div>
 			<div>
 				<Link
 					v-for="(application, index) in rows"
 					:key="application.id"
-					class="grid grid-cols-[1fr_150px_130px_40px] gap-4 items-center px-[22px] py-4 cursor-pointer transition-colors hover:bg-paper-2 focus-visible:-outline-offset-2 max-[760px]:grid-cols-1 max-[760px]:gap-2 max-[760px]:px-4"
-					:class="{ 'border-b border-line-2': index !== rows.length - 1 }"
+					class="grid grid-cols-[1fr_150px_130px_40px] gap-4 items-center px-[22px] py-4 cursor-pointer transition-colors hover:bg-ice focus-visible:-outline-offset-2 max-[760px]:grid-cols-1 max-[760px]:gap-2 max-[760px]:px-4"
+					:class="{ 'border-b border-rule': index !== rows.length - 1 }"
 					:href="route('applications.show', application.id)"
 				>
 					<div class="flex items-center gap-3.5 min-w-0">
-						<CompanyLogo class="w-[46px] h-[46px] rounded-card text-[15px]" :name="partyName(application)" :src="isCandidate ? application.company?.image : null" />
+						<CompanyLogo class="size-[46px] rounded-sheet text-[15px]" :name="partyName(application)" :src="isCandidate ? application.company?.image : null" />
 						<div class="min-w-0">
-							<b class="text-[15px] font-medium block">{{ application.opportunity.title }}</b>
-							<span class="text-[13px] text-muted">{{ partyName(application) }} · {{ application.opportunity.city?.name }}</span>
+							<b class="text-[15px] font-semibold block">{{ application.opportunity.title }}</b>
+							<span class="text-[13px] text-ink-deep/60">{{ partyName(application) }} · {{ application.opportunity.city?.name }}</span>
 						</div>
 					</div>
-					<div class="text-[13px] text-muted-2 max-[760px]:hidden">{{ application.created_at }}</div>
-					<div class="max-[760px]:pl-[60px]"><StatusPill :status="application.status" /><span v-if="application.channel === 'external'" class="block text-xs text-muted mt-1">{{ text('Your reported status', 'Votre statut déclaré') }}</span></div>
-					<div class="w-[34px] h-[34px] rounded-[9px] border border-line grid place-items-center text-muted-2 justify-self-end max-[760px]:hidden [&_svg]:w-4 [&_svg]:h-4"><component :is="icons.chevron" aria-hidden="true" /></div>
+					<div class="text-[13px] text-ink-deep/60 max-[760px]:hidden">{{ application.created_at }}</div>
+					<div class="max-[760px]:pl-[60px]"><StatusPill :status="application.status" /><span v-if="application.channel === 'external'" class="block text-xs text-ink-deep/60 mt-1">{{ text('Your reported status', 'Votre statut déclaré') }}</span></div>
+					<div class="size-[34px] rounded-sheet border border-rule grid place-items-center text-ink-deep/45 justify-self-end max-[760px]:hidden [&_svg]:size-4"><component :is="icons.chevron" aria-hidden="true" /></div>
 				</Link>
 
-				<div v-if="!rows.length && status !== 'all'" class="px-[22px] py-8 text-[14px] text-muted">
+				<div v-if="!rows.length && status !== 'all'" class="px-[22px] py-8 text-[14px] text-ink-deep/70">
 					{{ text('No applications with this status.', 'Aucune candidature avec ce statut.') }}
-					<button class="font-medium text-blue-700" type="button" @click="setFilter('all')">{{ text('Show all', 'Tout afficher') }}</button>
+					<Button variant="quiet" size="sm" @click="setFilter('all')">{{ text('Show all', 'Tout afficher') }}</Button>
 				</div>
-				<div v-else-if="!rows.length" class="px-[22px] py-8 text-[14px] text-muted">
+				<div v-else-if="!rows.length" class="px-[22px] py-8 text-[14px] text-ink-deep/70">
 					{{ text('No applications here yet.', 'Aucune candidature pour le moment.') }}
-					<Link v-if="isCandidate" class="font-medium text-blue-700" :href="route('app.opportunities.index')">{{ text('Browse roles', 'Parcourir les offres') }}</Link>
+					<Button v-if="isCandidate" variant="quiet" size="sm" :href="route('app.opportunities.index')">{{ text('Browse roles', 'Parcourir les offres') }}</Button>
 				</div>
 			</div>
-		</div>
+		</Card>
 
 		<Pagination :meta="applications.meta" />
 	</div>

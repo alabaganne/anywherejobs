@@ -38,7 +38,7 @@ class SeoFilesTest extends TestCase
         $this->get('/llms.txt')->assertOk()
             ->assertHeader('Content-Type', 'text/markdown; charset=UTF-8')
             ->assertSee('# '.config('app.name'), false)
-            ->assertSee(url('/opportunities?worldwide=1'), false)
+            ->assertSee(url('/opportunities?country=TN'), false)
             ->assertDontSee('remote-from-tunisia', false)
             ->assertSee(url('/blog/how-to-find-an-internship-as-a-student.md'), false)
             ->assertSee(url('/fr/blog/trouver-un-stage-etudiant.md'), false);

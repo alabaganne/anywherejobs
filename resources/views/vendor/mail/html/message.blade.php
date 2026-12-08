@@ -24,7 +24,7 @@
 @php($home = rtrim(config('app.url'), '/'))
 [{{ __('Browse roles') }}]({{ $home }}/opportunities) · [{{ __('Settings') }}]({{ $home }}/settings) · [{{ __('Contact') }}]({{ $home }}/contact)
 
-{{ config('app.name') }} · {{ __('IT internships and jobs around the world.') }}<br>
+{{ config('app.name') }} · {{ __('Jobs and internships in Tunisia.') }}<br>
 © {{ date('Y') }} {{ config('app.name') }}
 </x-mail::footer>
 </x-slot:footer>

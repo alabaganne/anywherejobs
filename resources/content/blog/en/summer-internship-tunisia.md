@@ -68,7 +68,7 @@ Here is a simple plan for a July internship:
 ## How do you apply with little or no experience?
 
 1. **Pick the right type.** Check which internship your school requires this year, and for how long.
-2. **Write a one-page CV.** Lead with your courses, class projects, clubs and tools. Our guide on [writing an internship CV](/blog/internship-cv) shows how to fill the page without work experience.
+2. **Write a one-page CV.** Lead with your courses, class projects, clubs and tools. Our guide on [writing an internship CV](/blog/ats-cv) shows how to fill the page without work experience.
 3. **Write a short message.** Give your school, year, dates and the type of internship, then say what you want to learn. Our [cover letter guide](/blog/internship-cover-letter) has a structure you can shorten for a summer internship.
 4. **Call or visit if there is no reply.** This often works with small companies, which rarely post offers.
 5. **Track your applications.** Note each company, contact, date and answer.

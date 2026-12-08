@@ -82,25 +82,25 @@ watch(() => props.active, (id) => {
 const total = (group) => group.children.reduce((sum, child) => sum + (child.badge || 0), 0);
 
 const navItem = (active, size = 'px-3 py-2.5 text-[14.5px]') => [
-	'flex items-center gap-3 rounded-card transition-colors focus-visible:outline-2 focus-visible:outline-white',
+	'flex items-center gap-3 rounded-sheet font-medium transition-colors focus-visible:outline-2 focus-visible:outline-white',
 	size,
-	active ? 'bg-brand text-white' : 'text-mist-2 hover:bg-white/10 hover:text-white',
+	active ? 'bg-brand text-white' : 'text-white/75 hover:bg-white/10 hover:text-white',
 ];
-const badge = 'ml-auto grid h-5 min-w-5 place-items-center rounded-md bg-white px-1.5 text-[11px] font-semibold text-navy';
+const badge = 'ml-auto grid h-5 min-w-5 place-items-center rounded-[2px] bg-marker px-1.5 text-[11.5px] font-bold text-ink-deep tabular-nums';
 </script>
 
 <template>
 	<aside
 		id="workspace-navigation"
-		class="line-art flex flex-col sticky top-0 h-dvh bg-navy text-mist-2 px-3.5 pt-5 pb-4 overflow-y-auto max-[900px]:fixed max-[900px]:left-0 max-[900px]:z-50 max-[900px]:w-[264px] max-[900px]:transition-[transform,visibility] max-[900px]:duration-200"
+		class="flex flex-col sticky top-0 h-dvh bg-ink-deep text-white/75 px-3.5 pt-5 pb-4 overflow-y-auto max-[900px]:fixed max-[900px]:left-0 max-[900px]:z-50 max-[900px]:w-[264px] max-[900px]:transition-[transform,visibility] max-[900px]:duration-200"
 		:class="mobileOpen ? 'max-[900px]:translate-x-0' : 'max-[900px]:-translate-x-full max-[900px]:invisible'"
 		:aria-label="text('Workspace', 'Espace de travail')"
 	>
 		<div class="flex items-center justify-between px-2.5 pb-6">
-			<Link :href="route('dashboard')" class="flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-white">
+			<Link :href="route('dashboard')" class="flex items-center gap-2.5 rounded-sheet focus-visible:outline-2 focus-visible:outline-white">
 				<BrandLogo wordmark dark size="xs" />
 			</Link>
-			<button class="hidden max-[900px]:grid place-items-center size-8 rounded-lg text-mist-2 hover:bg-white/10 hover:text-white" type="button" :aria-label="text('Close navigation', 'Fermer la navigation')" @click="$emit('close')">
+			<button class="hidden max-[900px]:grid place-items-center size-10 rounded-sheet text-white/75 hover:bg-white/10 hover:text-white" type="button" :aria-label="text('Close navigation', 'Fermer la navigation')" @click="$emit('close')">
 				<X class="size-5" />
 			</button>
 		</div>
@@ -121,7 +121,7 @@ const badge = 'ml-auto grid h-5 min-w-5 place-items-center rounded-md bg-white p
 		</nav>
 
 		<template v-if="isAdmin">
-			<div class="px-3 pt-7 pb-2 text-[12px] tracking-caps text-mist-2/70 uppercase">{{ text('Admin', 'Administration') }}</div>
+			<div class="px-3 pt-7 pb-2 text-[12.5px] font-semibold text-white/50">{{ text('Admin', 'Administration') }}</div>
 			<nav class="flex flex-col gap-0.5" :aria-label="text('Admin', 'Administration')">
 				<template v-for="item in admin" :key="item.id">
 					<template v-if="item.children">

@@ -1,11 +1,11 @@
 ---
-title: "Contrat SIVP en Tunisie : conditions, indemnité et durée"
-description: "SIVP en Tunisie, devenu CIVP : qui peut en bénéficier, durée du contrat, indemnité mensuelle versée par l'ANETI et l'entreprise, et démarches."
-excerpt: "Le SIVP s'appelle désormais CIVP. Conditions, durée, indemnité et dossier : ce que dit l'ANETI, point par point."
+title: "Contrat CIVP (ex-SIVP) en Tunisie : conditions, indemnité, durée"
+description: "Contrat CIVP (ancien SIVP) en Tunisie : qui peut en bénéficier, durée, indemnité versée par l'ANETI et l'entreprise, démarches, et le contrat Karama."
+excerpt: "Le CIVP, l'ancien SIVP : conditions, durée, indemnité et dossier selon l'ANETI, et ce qui le distingue du contrat Karama."
 category: Carrière
 audience: students
 published_at: 2026-10-15
-updated_at: 2026-10-15
+updated_at: 2026-12-07
 translation: sivp-contract-tunisia
 draft: true
 links:
@@ -14,7 +14,7 @@ links:
   - label: "Emplois débutants"
     href: "/fr/opportunities/jobs?seniority=entry"
 faq:
-  - q: "Un étudiant peut-il signer un SIVP ?"
+  - q: "Un étudiant peut-il signer un CIVP (ex-SIVP) ?"
     a: "Le CIVP s'adresse aux chercheurs d'emploi inscrits à l'ANETI, pas aux étudiants encore inscrits à l'université. Pendant les études, les stages passent par une convention signée avec l'école."
   - q: "Peut-on faire un CIVP dans une entreprise publique ou un ministère ?"
     a: "La page de l'ANETI cite les entreprises du secteur privé et les professions libérales. Pour tout autre cas, renseignez-vous auprès de votre bureau de l'emploi."
@@ -24,7 +24,7 @@ faq:
     a: "Sur votre CV, oui : indiquez l'entreprise, les dates et vos missions comme pour tout autre poste. Pour les questions officielles, comme l'accès à un autre programme, renseignez-vous auprès de l'ANETI."
 ---
 
-Le SIVP (stage d'initiation à la vie professionnelle) est l'ancien nom du CIVP, le contrat d'initiation à la vie professionnelle géré par l'ANETI. Il permet à une entreprise privée d'accueillir un primo-chercheur d'emploi pendant 12 mois. Pour un diplômé du supérieur, l'ANETI verse 200 DT par mois et l'entreprise doit ajouter au moins 200 DT par mois.
+Le CIVP (contrat d'initiation à la vie professionnelle) est un contrat géré par l'ANETI, et le SIVP (stage d'initiation à la vie professionnelle) est son ancien nom. Il permet à une entreprise privée d'accueillir un primo-chercheur d'emploi pendant 12 mois. Pour un diplômé du supérieur, l'ANETI verse 200 DT par mois et l'entreprise doit ajouter au moins 200 DT par mois.
 
 ## SIVP et CIVP, c'est la même chose ?
 
@@ -32,7 +32,7 @@ Oui. Le décret gouvernemental n° 2019-542 du 28 mai 2019 a revu les programmes
 
 Dans le langage courant et dans beaucoup d'offres, on parle encore de « SIVP ». Le site de l'ANETI, lui, parle de « CIVP ». Certaines pages anciennes affichent toujours le montant de 150 DT pour les diplômés : vérifiez la date de ce que vous lisez.
 
-## Qui peut bénéficier d'un contrat SIVP (CIVP) ?
+## Qui peut bénéficier d'un contrat CIVP ?
 
 D'après l'ANETI, le CIVP s'adresse aux personnes :
 
@@ -55,7 +55,7 @@ Deux catégories n'ont pas besoin d'être primo-chercheurs d'emploi : les cherch
 
 Toutes les entreprises du secteur privé et les professions libérales (un cabinet médical, un cabinet d'avocats ou d'expertise comptable, par exemple). La page de l'ANETI ne mentionne pas de limite d'âge. Si votre situation sort de l'ordinaire, posez la question à votre BETI (Bureau de l'emploi et du travail indépendant).
 
-## Quelle est la durée d'un SIVP ?
+## Quelle est la durée d'un CIVP ?
 
 Le contrat dure 12 mois.
 
@@ -63,7 +63,7 @@ Selon la page de l'ANETI, l'agence peut, à titre exceptionnel, prolonger le con
 
 En septembre 2025, le directeur général de l'ANETI a annoncé qu'à partir du 1er octobre 2025, les CIVP ne seraient plus prolongés dans la même entreprise. Il a précisé qu'un chercheur d'emploi peut toujours cumuler 24 mois au total, mais seulement dans des entreprises différentes. Demandez à votre BETI quelle règle s'applique à votre cas avant de compter sur une deuxième année.
 
-## Combien rapporte un SIVP ?
+## Combien rapporte un CIVP ?
 
 Le CIVP donne droit à une indemnité mensuelle, versée en partie par l'ANETI et en partie par l'entreprise. Voici les montants indiqués par l'ANETI :
 
@@ -91,7 +91,7 @@ Une entreprise ne peut accueillir de nouveaux stagiaires CIVP que si elle a déj
 
 Cette règle vous concerne directement. Avant de signer, demandez à l'entreprise combien de ses anciens stagiaires CIVP elle a embauchés.
 
-## Comment obtenir un contrat SIVP ?
+## Comment obtenir un contrat CIVP ?
 
 C'est l'entreprise qui lance la demande, mais vous devez être prêt.
 
@@ -122,15 +122,35 @@ L'entreprise fournit de son côté son certificat d'affiliation à la CNSS et sa
 - **Le bilan de l'entreprise** : combien d'anciens stagiaires CIVP a-t-elle recrutés ?
 - **La suite après 12 mois.** Demandez clairement si un contrat de travail est envisageable.
 
-## PFE, SIVP, premier emploi : comment tout s'enchaîne ?
+## Et le contrat Karama (contrat Dignité) ?
 
-Le PFE est un stage que vous faites en tant qu'étudiant, avec une convention de votre école. Le CIVP vient après le diplôme. Beaucoup de jeunes diplômés passent d'un [stage PFE](/fr/blog/stage-pfe-tunisie) à un CIVP, puis à un contrat de travail. Notre guide sur le [premier emploi d'un jeune diplômé](/fr/blog/premier-emploi-jeune-diplome-tunisie) présente les autres pistes. Pensez à mettre votre [CV](/fr/blog/cv-pour-stage) à jour à chaque étape.
+Le contrat Karama, appelé aussi contrat Dignité, relève du même décret que le CIVP, mais ce n'est pas un stage : c'est un vrai contrat de travail, pour des diplômés au chômage depuis longtemps. D'après la fiche officielle sur idaraty.tn :
+
+- **Pour qui :** les primo-demandeurs d'emploi tunisiens inscrits au BETI, titulaires d'un diplôme du supérieur, d'un diplôme équivalent ou d'un BTS homologué, et au chômage depuis au moins deux ans après leur dernier diplôme.
+- **Le contrat :** un CDD d'au moins un an, renouvelable, ou un CDI, dans une entreprise privée ou une profession libérale.
+- **Le salaire :** au moins 600 DT par mois, versé en entier par l'entreprise.
+- **L'aide de l'État :** pendant deux ans, le Fonds national de l'emploi rembourse à l'entreprise la moitié du salaire net, dans la limite de 400 DT par mois, et prend en charge des cotisations de sécurité sociale dans la limite de 600 DT par mois. Ces deux aides durent trois ans pour les diplômés en situation de handicap.
+
+| | CIVP | Karama |
+|---|---|---|
+| Nature | Contrat d'initiation, proche d'un stage | Contrat de travail (CDD d'un an ou plus, ou CDI) |
+| Pour qui | Primo-chercheurs d'emploi | Diplômés au chômage depuis au moins deux ans |
+| Montant minimum | 400 DT par mois pour un diplômé (ANETI et entreprise) | Salaire d'au moins 600 DT par mois |
+| Durée de l'aide | 12 mois, 24 au plus | 2 ans (3 ans en situation de handicap) |
+
+Les deux fiches officielles ne décrivent pas les cotisations prises en charge de la même façon. Comme pour le CIVP, faites confirmer votre cas par votre BETI avant de signer.
+
+## PFE, CIVP, Karama, premier emploi : comment tout s'enchaîne ?
+
+Le PFE est un stage que vous faites en tant qu'étudiant, avec une convention de votre école. Le CIVP vient après le diplôme. Beaucoup de jeunes diplômés passent d'un [stage PFE](/fr/blog/stage-pfe-tunisie) à un CIVP, puis à un contrat de travail. Le contrat Karama concerne ceux qui cherchent depuis plus de deux ans. Notre guide sur le [premier emploi d'un jeune diplômé](/fr/blog/premier-emploi-jeune-diplome-tunisie) présente les autres pistes. Pensez à mettre votre [CV](/fr/blog/cv-ats) à jour à chaque étape.
 
 ## Sources
 
 - [ANETI – Le Contrat d'Initiation à la Vie Professionnelle (CIVP)](https://www.emploi.nat.tn/fo/Fr/global.php?menu1=75&libre=1132)
 - [Décret gouvernemental n° 2019-542 du 28 mai 2019 (JORT n° 51 du 25 juin 2019), PDF sur le site de l'ANETI](http://www.emploi.nat.tn/NvPrg/contrat/civp/decret-542-2019.pdf)
 - [Idaraty – Contrat d'Initiation à la Vie Professionnelle (CIVP), demandeur d'emploi](https://www.idaraty.tn/public/fr/procedures/contrat-d-initiation-a-la-vie-professionnelle-civp-demandeur-demploi)
+- [Idaraty – Contrat Dignité, demandeur d'emploi (mis à jour le 24 novembre 2026)](https://www.idaraty.tn/public/fr/procedures/contrat-dignite-demandeur-demploi)
+- [Idaraty – Contrat Dignité, entreprises (mis à jour le 3 mai 2026)](https://www.idaraty.tn/public/fr/procedures/contrat-dignite-entreprises)
 - [Managers – SIVP devient CIVP : ce qui va changer (11 octobre 2019)](https://managers.tn/2019/10/11/sivp-devient-civp-ce-qui-va-changer/)
 - [Managers – CIVP en Tunisie, ce qu'il faut savoir avant de signer un contrat (3 août 2026)](https://managers.tn/2026/08/03/civp-en-tunisie-ce-quil-faut-savoir-avant-de-signer-un-contrat/)
 - [La Presse – Arrêt de la prolongation des contrats CIVP (16 septembre 2025)](https://lapresse.tn/2025/09/16/arret-de-la-prolongation-des-contrats-civp-les-raisons-expliquees-par-le-dg-de-lagence-de-lemploi/)

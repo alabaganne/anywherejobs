@@ -248,7 +248,6 @@
     "or": "ou",
     "manage your saved searches": "gérez vos recherches sauvegardées",
     "Hi :name,": "Bonjour :name,",
-    "An account was created for you on :app, where students and professionals find internships and jobs in Tunisia and worldwide.": "Un compte a été créé pour vous sur :app, où étudiants et professionnels trouvent des stages et des emplois en Tunisie et dans le monde.",
     "Choose a password to sign in. This also confirms your email address.": "Choisissez un mot de passe pour vous connecter. Cela confirme aussi votre adresse e-mail.",
     "Choose my password": "Choisir mon mot de passe",
     "The link works for :minutes minutes. After that, use \"Forgot password\" on the sign-in page to get a new one.": "Le lien est valable :minutes minutes. Ensuite, utilisez « Mot de passe oublié » sur la page de connexion pour en obtenir un nouveau.",
@@ -288,8 +287,6 @@
     "Browse roles": "Parcourir les offres",
     "Settings": "Paramètres",
     "Contact": "Contact",
-    "IT internships and jobs around the world.": "Stages et emplois informatiques dans le monde entier.",
-    "IT internships and jobs around the world": "Stages et emplois informatiques dans le monde entier",
     "Something went wrong": "Une erreur est survenue",
     "Hello": "Bonjour",
     "If the \":action\" button doesn't work, copy this link into your browser:": "Si le bouton « :action » ne fonctionne pas, copiez ce lien dans votre navigateur :",
@@ -332,5 +329,9 @@
     "Plum": "Prune",
     "Sans (Hanken Grotesk)": "Sans empattement (Hanken Grotesk)",
     "Serif (Newsreader)": "Avec empattement (Newsreader)",
-    "US Letter": "Lettre US"
+    "US Letter": "Lettre US",
+    "An account was created for you on :app, where students and professionals find internships and jobs in Tunisia.": "Un compte a été créé pour vous sur :app, où étudiants et professionnels trouvent des stages et des emplois en Tunisie.",
+    "Jobs and internships in Tunisia.": "Emplois et stages en Tunisie.",
+    "Jobs and internships in Tunisia": "Emplois et stages en Tunisie",
+    "Only roles people in Tunisia can take go on the site: a role in Tunisia, or a remote role open to people living here.": "Seules les offres accessibles aux personnes qui vivent en Tunisie sont publiées : une offre en Tunisie, ou une offre à distance ouverte aux personnes qui y vivent."
 }

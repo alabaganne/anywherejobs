@@ -32,7 +32,7 @@ class LinkedPagesTest extends TestCase
         $this->travelTo(Carbon::parse('2026-10-25 10:00:00', 'UTC'));
         SourceHttp::$resolveUsing = fn () => ['93.184.216.34'];
         Field::create(['name' => 'Web Development']);
-        config(['importer.scope' => null, 'importer.verify_companies' => false]);
+        config(['importer.scope' => null, 'importer.verify_companies' => false, 'importer.tunisia_only' => false]);
         $this->body = str_repeat('You will build Laravel and React features for our customers with a small team in Berlin. ', 4);
         // Answers by page address; "next" is the link to follow, turned into its number on the page.
         $this->ai = new class(app(OpportunityClassifier::class)) extends JobPageCheck {

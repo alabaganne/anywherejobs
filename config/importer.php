@@ -52,6 +52,8 @@ return [
     ],
     // The site is for IT roles: every import keeps only listings in this focus group. Empty takes every field.
     'scope' => env('OPPORTUNITY_SCOPE', 'tech'),
+    // Only roles someone living in Tunisia can take are added.
+    'tunisia_only' => (bool) env('OPPORTUNITY_TUNISIA_ONLY', true),
     // Title keyword groups for the scope and `opportunities:fetch --focus=`. Lowercase, no accents, regex alternatives.
     'focus' => [
         'tech' => ['include' => [

@@ -37,8 +37,8 @@ PostCSS pipeline, runtime Play CDN scripts, or a second Vite config.
 
 @theme {
   --color-brand: #0047ff;
-  --color-navy: #001f6d;
-  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --color-navy: #0b1b4a;
+  --font-sans: Archivo, ui-sans-serif, system-ui, sans-serif;
   --container-wrap: 1200px;
 }
 ```
@@ -49,10 +49,12 @@ brand/token definitions. Arbitrary-value utilities such as `text-[15.5px]` and
 
 ### 1b. Fonts
 
-Poppins (400, 500, 600) is self-hosted: woff2 files in `resources/fonts/`,
-`@font-face` rules in `resources/css/fonts.css` (imported by `app.css`). No font
-is loaded from Google. `font-sans`, `font-body` and `font-display` all point at
-Poppins, so older classes keep working.
+Archivo (variable weight and width) is the only font, self-hosted: woff2 files in
+`resources/fonts/`, `@font-face` rules in `resources/css/fonts.css` (imported by
+`app.css`). No font is loaded from Google. `font-sans`, `font-body`, `font-display`
+and `font-public` all point at Archivo. Titles are set wide and heavy with `.display`
+or `.hero-title`. The Poppins files stay in `resources/fonts/` only for
+`php artisan brand:images`.
 
 Images used from CSS (like the hero line art, `resources/images/hero-lines.svg`)
 live in `resources/` and are referenced with a relative `url()`, so Vite serves
@@ -73,9 +75,9 @@ a short `<style>` block, or a file with the component's name when it is long
 | File | Holds |
 |---|---|
 | `app.css` | Tailwind setup, theme tokens, the `menu-pop` animation, the `short-screen` variant |
-| `elements.css` | Defaults for focus outlines, the pointer cursor on buttons, labels and form fields, plus `.focus-ring` and the `.cta` buttons used on every page (`cta-primary`, `cta-secondary`, `cta-light`, `cta-ghost`, `cta-danger`, and `cta-sm` for small ones) |
-| `public.css` | Public page classes: container, sections, hero and line art, search field, chips, guide grid, FAQ |
-| `workspace.css` | Workspace classes: `.icon-btn`, `.fld`, `.ck` |
+| `elements.css` | Defaults for focus outlines, the pointer cursor on buttons and labels, plus `.focus-ring`, the `.cta` button styles behind `Ui/Button.vue` (`cta-primary`, `cta-secondary`, `cta-light`, `cta-ghost`, `cta-marker`, `cta-danger`, `cta-quiet`, `cta-sm`, `cta-square`), the `.fld` field and `.ck` checkbox styles behind `Ui/Field.vue` and `Ui/Checkbox.vue`, and the linked card (`.lift-card`, `.card-link`) |
+| `public.css` | Public page classes: container, sections, hero, search field, chips, guide grid, FAQ, and the notice board pieces (`.board`, `.sheet`, `.pinned`/`.pinned-2`, `.sticky-note`, `.print`, `.marker`/`.marker-draw`, `.tear-strips`, `.pin-up`, `.pinned-row`), all scoped by `.public-site` |
+| `workspace.css` | Empty for now: workspace pages use the shared components |
 | `fonts.css` | Self-hosted `@font-face` rules |
 | `cv.css` | Resume and letter PDFs, inlined by `CvPdf`, not part of the site bundle |
 
@@ -197,16 +199,25 @@ rather than porting the obsolete marketing or split-auth prototype helpers.
 Shared public styles live in `resources/css/public.css`. Guide cards use
 `Components/Blog/GuideCard.vue`, and article photos are matched by slug in
 `Components/Blog/guideImages.js` (English and French slugs are both listed).
-`Components/Landing/LandingHero.vue` is the one public hero: label, title slot,
-lead, `#actions`, optional corner mascots, and `overlap`, which leaves room for a
+`Components/Ui/PageHeader.vue` with `variant="board"` is the one inner-page hero: `#title` slot,
+`description`, `#actions`, two pinned notes on the right (`PinnedNotes.vue`), and `overlap`, which leaves room for a
 card the page pulls up over its bottom edge with `.hero-overlap` (the page renders
 that card itself, so it is written once). `Components/Landing/ClosingBanner.vue`
-is the cobalt closing card, and `Components/Landing/ArtPanel.vue` is the mascot on an
-ice panel with an offset block that split sections use. Guide lists use `.guide-grid`
-(three columns). Every public page uses `LandingHero`, including the legal pages
-through `Shared/LegalPage.vue`; the old `Sparkle` component and `.hero-stage` rules
-are gone. Sign-in pages share their field and link classes from
-`Components/Auth/classes.js` and use `Breeze/Button.vue` (a full-width `.cta-primary`).
+is the full-width closing board with a pinned sheet. The home page opens on
+`Components/Landing/HomeBoard.vue` (its grid in `HomeBoard.css`), and roles pinned
+on boards use `Components/Landing/RoleSheet.vue`. Guide lists use `.guide-grid`
+(three columns). Every public page uses the board `PageHeader`, including the legal pages
+through `Shared/LegalPage.vue`. Sign-in pages use `Ui/Field`, `Ui/Button` and `Ui/Checkbox`
+like every other page; `Components/Auth/classes.js` only keeps their layout and link classes.
+
+### Shared components (one per job)
+
+Every page, public, sign-in or workspace, builds from `resources/js/Components/Ui/`:
+`Button` (all buttons and button-looking links), `Field` (labelled input, select or
+textarea), `Checkbox`, `Card` (white surfaces; `href` for a linked card), `Tag` (tags,
+badges and statuses; `StatusPill` wraps it), `PageHeader` (page titles; `variant="board"`
+on public pages), `Menu`, `Pagination` and `CompanyLogo`. Never write a second version
+or restyle one from a page; change the shared component (see `DESIGN.md`, Shared Components).
 ---
 
 ### Languages
@@ -270,14 +281,13 @@ are guidance only; do not invent profile fields, metrics, or timeline data.
 - **Message thread**: `id, person{name,initials,gradient,role,company}, role(role applied to),
   online, unread, messages[{from(me|them), body, time, daySep?}]`
 
-Pass status→colour mapping as a small helper (see `DESIGN.md` §2 status table) so
-pills render consistently.
+Statuses map to a `Tag` tone in `utils/status.js`; render them with `StatusPill`.
 
 ---
 
 ## 7. Extending the current app
 
-1. Reuse tokens in `resources/css/app.css` and workspace patterns in `workspace.css`.
+1. Reuse tokens in `resources/css/app.css` and the shared components in `Components/Ui`.
 2. Reuse `AppShell`, `AppSidebar`, and `AppTopbar` for signed-in pages; `Public` and
    `Guest` cover public/auth pages.
 3. Connect real controller props, routes, and Inertia `useForm()` interactions.

@@ -6,6 +6,8 @@ category: Students
 audience: students
 published_at: 2026-05-11
 updated_at: 2026-05-11
+cover: /site-assets/blog/internship-application-tips.webp
+cover_alt: "A student typing on a laptop in a library, a printed CV beside her"
 translation: best-internship-application-tips
 ---
 

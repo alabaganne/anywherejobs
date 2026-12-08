@@ -1,6 +1,7 @@
 <script setup>
 import { nextTick, ref } from 'vue';
 import { Plus, X } from '@lucide/vue';
+import Button from '@/Components/Ui/Button.vue';
 import { useText } from '@/composables/useText';
 
 const { text } = useText();
@@ -38,18 +39,18 @@ const keydown = (event, index) => {
 <template>
 	<div ref="list" class="grid gap-2">
 		<div v-for="(item, index) in items" :key="index" class="group flex items-start gap-2">
-			<span class="mt-[15px] size-1.5 shrink-0 rounded-full bg-muted-2" aria-hidden="true" />
+			<span class="mt-[21px] size-1.5 shrink-0 rounded-full bg-ink-deep/45" aria-hidden="true" />
 			<textarea
 				:value="item"
 				dir="auto"
 				rows="1"
-				class="fld !min-h-0 !py-2 !text-[14px] resize-none field-sizing-content"
+				class="fld !min-h-0 resize-none field-sizing-content"
 				:aria-label="text(`Point ${index + 1}`, `Point ${index + 1}`)"
 				@input="set(index, $event.target.value)"
 				@keydown="keydown($event, index)"
 			></textarea>
-			<button type="button" class="mt-1.5 grid place-items-center size-7 shrink-0 rounded-lg text-muted-2 hover:bg-red-50 hover:text-red-700 focus-visible:outline-2 focus-visible:outline-blue-500" :aria-label="text(`Remove point ${index + 1}`, `Retirer le point ${index + 1}`)" @click="remove(index)"><X class="size-4" aria-hidden="true" /></button>
+			<Button variant="quiet" size="sm" square class="shrink-0" :aria-label="text(`Remove point ${index + 1}`, `Retirer le point ${index + 1}`)" @click="remove(index)"><X aria-hidden="true" /></Button>
 		</div>
-		<button type="button" class="justify-self-start inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[13px] font-medium text-blue-700 hover:bg-blue-50" @click="insert(items.length)"><Plus class="size-4" aria-hidden="true" /> {{ text('Add a point', 'Ajouter un point') }}</button>
+		<Button variant="quiet" size="sm" class="justify-self-start" @click="insert(items.length)"><Plus aria-hidden="true" /> {{ text('Add a point', 'Ajouter un point') }}</Button>
 	</div>
 </template>

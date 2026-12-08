@@ -1,8 +1,11 @@
 <script setup>
 import { computed, h, ref, watch } from 'vue';
-import { Link, router } from '@inertiajs/vue3';
+import { router } from '@inertiajs/vue3';
 import { Search } from '@lucide/vue';
 import AppShell from '@/Layouts/AppShell.vue';
+import PageHeader from '@/Components/Ui/PageHeader.vue';
+import Button from '@/Components/Ui/Button.vue';
+import Card from '@/Components/Ui/Card.vue';
 import Pagination from '@/Components/Ui/Pagination.vue';
 import { useText } from '@/composables/useText';
 
@@ -27,37 +30,35 @@ watch(search, () => {
 
 <template>
 	<div class="px-8 max-[680px]:px-5 pt-8 pb-14 w-full max-w-[1080px] mx-auto">
-		<div class="flex items-end justify-between flex-wrap gap-4 mb-6">
-			<div>
-				<h1 class="text-[length:clamp(28px,2.6vw,36px)] font-medium leading-[1.15] text-navy">{{ text('Skills', 'Compétences') }}</h1>
-				<p class="text-muted text-[15px] mt-1.5">{{ text('The skill tags roles and profiles can use.', 'Les étiquettes de compétences que les offres et les profils peuvent utiliser.') }}</p>
-			</div>
-			<Link class="cta cta-primary" :href="route('skills.create')">{{ text('Add skill', 'Ajouter une compétence') }}</Link>
-		</div>
+		<PageHeader :title="text('Skills', 'Compétences')" :description="text('The skill tags roles and profiles can use.', 'Les étiquettes de compétences que les offres et les profils peuvent utiliser.')">
+			<template #actions>
+				<Button :href="route('skills.create')">{{ text('Add skill', 'Ajouter une compétence') }}</Button>
+			</template>
+		</PageHeader>
 
-		<label class="flex items-center gap-2.5 bg-white border border-line rounded-card px-3.5 h-11 mb-3 max-w-[420px] focus-within:border-blue-500 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-600">
-			<Search class="size-[18px] text-muted-2 shrink-0" aria-hidden="true" />
-			<input v-model="search" class="border-0 bg-transparent p-0 outline-none focus:ring-0 text-[14.5px] w-full" type="search" :placeholder="text('Search skills', 'Rechercher des compétences')" :aria-label="text('Search skills', 'Rechercher des compétences')">
+		<label class="relative mb-3 block max-w-[420px]">
+			<Search class="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-ink-deep/45" aria-hidden="true" />
+			<input v-model="search" class="fld !pl-11" type="search" :placeholder="text('Search skills', 'Rechercher des compétences')" :aria-label="text('Search skills', 'Rechercher des compétences')">
 		</label>
-		<p class="text-sm text-muted mb-4">{{ meta.total }} {{ text(meta.total === 1 ? 'skill' : 'skills', meta.total > 1 ? 'compétences' : 'compétence') }}</p>
+		<p class="mb-4 text-sm text-ink-deep/60">{{ meta.total }} {{ text(meta.total === 1 ? 'skill' : 'skills', meta.total > 1 ? 'compétences' : 'compétence') }}</p>
 
-		<div class="bg-white border border-transparent rounded-card overflow-hidden">
-			<div class="grid grid-cols-[1fr_160px_160px_90px] gap-4 px-[22px] py-3 border-b border-line-2 bg-paper-2 max-[760px]:hidden [&_span]:text-[11.5px] [&_span]:tracking-[.08em] [&_span]:uppercase [&_span]:text-muted-2 [&_span]:font-medium [&_span:last-child]:text-right">
+		<Card padding="none" class="overflow-hidden">
+			<div class="grid grid-cols-[1fr_160px_160px_90px] gap-4 px-[22px] py-3 bg-ice max-[760px]:hidden [&_span]:text-[13px] [&_span]:font-semibold [&_span]:text-ink-deep/60 [&_span:last-child]:text-right">
 				<span>{{ text('Skill', 'Compétence') }}</span><span>{{ text('Roles', 'Offres') }}</span><span>{{ text('Candidates', 'Candidats') }}</span><span></span>
 			</div>
 			<div
 				v-for="(skill, index) in skills.data"
 				:key="skill.id"
-				class="grid grid-cols-[1fr_160px_160px_90px] gap-4 items-center px-[22px] py-4 max-[760px]:grid-cols-[minmax(0,1fr)_auto]"
-				:class="{ 'border-b border-line-2': index !== skills.data.length - 1 }"
+				class="grid grid-cols-[1fr_160px_160px_90px] gap-4 items-center px-[22px] py-4 hover:bg-ice max-[760px]:grid-cols-[minmax(0,1fr)_auto]"
+				:class="{ 'border-b border-rule': index !== skills.data.length - 1 }"
 			>
-				<b class="text-[15px] font-medium">{{ skill.name }}</b>
-				<span class="text-[13.5px] text-muted max-[760px]:hidden">{{ skill.opportunities_count }}</span>
-				<span class="text-[13.5px] text-muted max-[760px]:hidden">{{ skill.candidates_count }}</span>
-				<Link class="cta cta-secondary cta-sm justify-self-end" :href="route('skills.edit', skill.id)">{{ text('Edit', 'Modifier') }}</Link>
+				<b class="text-[15px] font-semibold">{{ skill.name }}</b>
+				<span class="text-[13.5px] text-ink-deep/60 max-[760px]:hidden">{{ skill.opportunities_count }}</span>
+				<span class="text-[13.5px] text-ink-deep/60 max-[760px]:hidden">{{ skill.candidates_count }}</span>
+				<Button variant="secondary" size="sm" class="justify-self-end" :href="route('skills.edit', skill.id)">{{ text('Edit', 'Modifier') }}</Button>
 			</div>
-			<div v-if="!skills.data.length" class="px-[22px] py-8 text-[14px] text-muted">{{ search.trim() ? text('No skill matches that search.', 'Aucune compétence ne correspond à cette recherche.') : text('No skills yet.', 'Aucune compétence pour le moment.') }}</div>
-		</div>
+			<div v-if="!skills.data.length" class="px-[22px] py-8 text-[14px] text-ink-deep/60">{{ search.trim() ? text('No skill matches that search.', 'Aucune compétence ne correspond à cette recherche.') : text('No skills yet.', 'Aucune compétence pour le moment.') }}</div>
+		</Card>
 
 		<Pagination :meta="meta" />
 	</div>

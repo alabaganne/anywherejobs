@@ -1,0 +1,51 @@
+/* Where each sheet is pinned on the board at each width. */
+.home-board {
+	display: grid;
+	grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+	grid-template-rows: repeat(3, minmax(0, 1fr));
+	grid-template-areas:
+		'head role1 photo'
+		'head role2 count'
+		'head role3 hire';
+	gap: 30px 26px;
+	padding: 38px 44px 40px;
+	min-height: clamp(620px, calc(100svh - 76px), 980px);
+}
+.home-board-head { grid-area: head; }
+.home-board-role1 { grid-area: role1; rotate: -0.7deg; }
+.home-board-role2 { grid-area: role2; rotate: 0.6deg; }
+.home-board-role3 { grid-area: role3; rotate: -0.4deg; }
+.home-board-photo { grid-area: photo; rotate: 1.4deg; }
+.home-board-count { grid-area: count; rotate: -1.6deg; }
+.home-board-hire { grid-area: hire; rotate: 0.8deg; }
+
+@media (max-width: 1100px) {
+	.home-board {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: auto repeat(3, minmax(190px, auto));
+		grid-template-areas:
+			'head head'
+			'role1 count'
+			'role2 photo'
+			'role3 hire';
+		min-height: 0;
+		padding: 32px 28px;
+	}
+}
+
+@media (max-width: 640px) {
+	.home-board {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+		grid-template-areas: 'head' 'count' 'role1' 'hire';
+		gap: 24px;
+		padding: 26px 16px 28px;
+		border-width: 8px;
+	}
+	.home-board-role2, .home-board-role3, .home-board-photo { display: none; }
+	.home-board-count { min-height: 132px; }
+}
+
+/* The title is sized to its sheet, so the longest word always fits. */
+.home-board-head { container-type: inline-size; }
+.home-board-head h1 { font-size: clamp(34px, 15cqi, 84px); }

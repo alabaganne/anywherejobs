@@ -82,17 +82,17 @@ class AiListingReviewTest extends TestCase
 
         $this->actingAs($this->company())->post(route('opportunities.update', $role), [
             '_method' => 'put', 'title' => $role->title, 'description' => $role->description, 'kind' => 'job', 'work_type' => 'remote',
-            'applicant_scope' => 'local', 'skills' => [$git->id],
+            'applicant_scope' => 'listed', 'eligible_countries' => ['TN'], 'skills' => [$git->id],
         ])->assertSessionHasNoErrors();
         $this->assertCount(1, $this->ai->calls, 'Saving the same text does not ask the AI again.');
         $this->assertSame(['Git'], $role->skills()->pluck('name')->all());
 
         $this->actingAs($this->company())->post(route('opportunities.update', $role), [
             '_method' => 'put', 'title' => $role->title, 'description' => $role->description.' Expo experience is a plus.', 'kind' => 'job', 'work_type' => 'remote',
-            'applicant_scope' => 'local', 'skills' => [$git->id],
+            'applicant_scope' => 'listed', 'eligible_countries' => ['TN'], 'skills' => [$git->id],
         ])->assertSessionHasNoErrors();
         $this->assertCount(2, $this->ai->calls);
-        $this->assertSame('local', $role->fresh()->applicant_scope, 'Who can apply stays as the company set it.');
+        $this->assertSame('listed', $role->fresh()->applicant_scope, 'Who can apply stays as the company set it.');
     }
 
     public function test_open_to_everyone_but_not_tunisia_never_counts_as_open_worldwide()

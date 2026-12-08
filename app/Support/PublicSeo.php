@@ -311,7 +311,7 @@ class PublicSeo
             'title' => $title, 'description' => $description,
             'canonical' => rtrim(config('app.url'), '/').'/'.ltrim($request->path(), '/').($query ? '?'.http_build_query($query) : ''),
             'robots' => $index ? 'index, follow, max-image-preview:large' : 'noindex, follow',
-            'image' => self::url(config('site.brand.og_image')), 'image_alt' => $request->is('fr', 'fr/*') ? config('app.name').' : stages et emplois IT dans le monde entier' : config('app.name').': IT internships and jobs worldwide',
+            'image' => self::url(config('site.brand.og_image')), 'image_alt' => $request->is('fr', 'fr/*') ? config('app.name').' : emplois et stages en Tunisie' : config('app.name').': jobs and internships in Tunisia',
             'locale' => $request->is('fr', 'fr/*') ? 'fr_FR' : 'en_US',
             'structured_data' => [], 'alternates' => [],
         ];

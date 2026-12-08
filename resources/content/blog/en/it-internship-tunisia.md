@@ -119,10 +119,10 @@ Recruiters often spend only a short time on your profile. Make that time count:
 
 ## How do I make my application stand out?
 
-- Match your CV to the offer. Put the technologies from the offer first if you really know them. Our [internship CV guide](/blog/internship-cv) shows how.
+- Match your CV to the offer. Put the technologies from the offer first if you really know them. Our [internship CV guide](/blog/ats-cv) shows how.
 - Put your GitHub and demo links at the top of your CV.
 - Write a short, specific message: one line on the company, one on the project you want to work on, one on your best related project.
-- Prepare for a technical test or a live coding exercise. Practise explaining your thinking out loud. Our guide to [internship interview questions](/blog/internship-interview-questions) covers the rest of the interview.
+- Prepare for a technical test or a live coding exercise. Practise explaining your thinking out loud. Our guide to [internship interview questions](/blog/job-interview-questions) covers the rest of the interview.
 
 Apply to several companies at once and keep a simple table of where you applied, when, and the answer. A steady search beats one big push.
 

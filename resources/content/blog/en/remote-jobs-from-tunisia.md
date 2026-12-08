@@ -1,20 +1,20 @@
 ---
-title: "Remote jobs from Tunisia: where to find them and get paid"
-description: "How to find remote jobs open to people in Tunisia, check eligibility, understand contractor and employer-of-record contracts, and plan how to get paid."
+title: "Remote jobs in Tunisia: where to find them and get paid"
+description: "Remote jobs in Tunisia: the kinds of online work you can do, where to find remote roles open to people in Tunisia, contract types and getting paid."
 excerpt: "Where to find remote roles that really accept people in Tunisia, how to read the contract type, and what to check before your first payment."
 category: Professionals
 audience: professionals
 published_at: 2026-10-15
-updated_at: 2026-10-15
+updated_at: 2026-12-07
 translation: remote-jobs-from-tunisia
 draft: true
 links:
   - label: "Remote from Tunisia"
-    href: "/opportunities/remote-from-tunisia"
+    href: "/opportunities?work_type=remote"
   - label: "Remote jobs"
     href: "/opportunities/jobs?work_type=remote"
   - label: "Relocation opportunities"
-    href: "/opportunities/relocation"
+    href: "/opportunities?relocation=1"
 faq:
   - q: "Can I work remotely for a foreign company while living in Tunisia?"
     a: "Often yes, if the employer accepts Tunisia as a work location. How you are hired and paid affects your tax and legal situation, so check it with an accountant."
@@ -30,13 +30,26 @@ Remote jobs you can do from Tunisia exist, but many listings marked "remote" onl
 
 ## Where can I find remote jobs from Tunisia?
 
-- **{site}.** The [remote from Tunisia](/opportunities/remote-from-tunisia) page lists roles where the source shows that people in Tunisia can apply. You can save your search and open the original application page from each listing.
+- **{site}.** The site only lists roles you can take while living in Tunisia. The [remote roles](/opportunities?work_type=remote) page gathers the remote ones, each showing the countries you can apply from. You can save your search and open the original application page from each listing.
 - **Career pages of remote-first companies.** Many fully remote companies publish the list of countries where they can hire. Check that list before anything else.
 - **Remote job boards.** They collect remote roles from many companies. Always filter or read by location, because many roles are limited to the US or Europe.
 - **LinkedIn.** Search for your role with the "remote" filter, then read each listing's location rules. Follow companies that hire across regions.
 - **Freelance marketplaces.** Useful for contract work and short missions. Check fees, payment methods and payout options for Tunisia before you start.
 - **Your network.** Former colleagues and classmates abroad, open-source projects and online communities often hear about roles first.
 - **Tunisian companies with foreign clients.** Many offer remote or hybrid work with a local contract. This is often the simplest setup for taxes and pay.
+
+## What kinds of online work can you do from Tunisia?
+
+"Online work" covers four very different situations. Know which one you want before you apply.
+
+| Option | Who it suits | What to check |
+|---|---|---|
+| Remote job at a Tunisian company | People who want a local contract, a salary in dinars and CNSS cover | Office days, equipment, hours |
+| Remote job at a foreign company | Experienced people, above all in IT, at ease in English | That Tunisia is accepted, the contract type, how you are paid |
+| Freelance work | People who can find clients and send invoices | Platform fees, the status to register, receiving payments |
+| Small online jobs for students | Data entry, translation, tutoring, moderation | Scams: you never pay to get work |
+
+The first two are salaried jobs with a contract and a fixed salary, and they are what {site} lists. For freelance work, read about the self-employed status (autoentrepreneur.tn) before you invoice your first clients.
 
 ## How do I know if a remote job accepts people in Tunisia?
 
@@ -108,7 +121,7 @@ Remote teams hire people who work well without someone next to them. Show it:
 - **Show proof of work.** A portfolio, public code, case studies or results with numbers.
 - **Prepare references** from managers or clients who can confirm you deliver on your own.
 
-When you get several offers, compare the full picture: pay after fees and taxes, contract type, benefits, hours and growth. Our guide on how to [compare job opportunities](/blog/compare-job-opportunities-as-a-professional) helps. You can also browse [remote jobs open to people in Tunisia](/opportunities/remote-from-tunisia).
+When you get several offers, compare the full picture: pay after fees and taxes, contract type, benefits, hours and growth. Our guide on how to [compare job opportunities](/blog/compare-job-opportunities-as-a-professional) helps. You can also browse [remote roles](/opportunities?work_type=remote).
 
 ## How do I avoid remote job scams?
 

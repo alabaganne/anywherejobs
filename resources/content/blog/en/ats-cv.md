@@ -1,11 +1,11 @@
 ---
-title: "Internship CV: how to write one with little or no experience"
-description: "How to write an internship CV that gets replies: what to include, how to fill one page without experience, which language to use and what to avoid."
-excerpt: "A one-page method to build an internship CV from your courses, projects and activities, and adapt it to each offer."
+title: "ATS CV: a one-page CV that passes the filters"
+description: "ATS CV: how to write a one-page CV that hiring software reads well, test it in two minutes, and fill it even with no experience. For internships and jobs."
+excerpt: "The rules of a CV that hiring software reads well, a two-minute test, and a way to fill one page even with no experience."
 category: Students
 audience: students
 published_at: 2026-10-15
-updated_at: 2026-10-15
+updated_at: 2026-12-07
 translation: internship-cv
 draft: true
 links:
@@ -26,7 +26,27 @@ faq:
     a: "After each internship, project or new skill, and before every application season. Keep a longer master version and cut it down for each offer."
 ---
 
-A good internship CV fits on one page, says at the top which internship you want, and proves your skills with projects, courses and activities instead of job titles. Write it in the language of the offer, adapt the top third to each role, and send it as a PDF with a clear file name.
+An ATS CV is a CV that application-sorting software reads without mistakes: one column, real text, plain section names and the offer's own words. For an internship or a first job, a good CV fits on one page, says at the top which internship you want, and proves your skills with projects, courses and activities instead of job titles. Write it in the language of the offer, adapt the top third to each role, and send it as a PDF with a clear file name.
+
+## What is an ATS CV?
+
+An ATS (applicant tracking system) is the software that receives applications and sorts them before a recruiter opens them. It reads the text of your CV, files it by section and compares it with the words in the offer. An "ATS CV" is simply a CV this software reads without mistakes.
+
+Rules that help the software:
+
+- **One column.** Two-column layouts, tables and text boxes can scramble the reading order.
+- **Real text.** Send a PDF exported from your editor, never a scan or an image. Send a Word file only if the offer asks for one.
+- **Plain section names:** Education, Experience, Projects, Skills, Languages.
+- **The offer's own words,** when they are true for you: "Power BI", "React", "project management".
+- **Contact details in the page body,** not in the document's header or footer, which some software skips.
+- **One date format everywhere,** for example "07/2025 – 09/2025".
+- **No skill bars or stars:** the software cannot read them.
+
+## How do you test whether your CV passes an ATS?
+
+This takes two minutes: open your PDF, select all the text, copy it and paste it into a plain text editor. If everything shows up in the right order, with no words stuck together and no missing sections, an ATS can read it. Then reread the offer and check that its key skills appear in your CV, in the same words.
+
+On {site}, the CV made from your profile and the CV tailored to each role are text PDFs. Every theme is one column except one, which is marked as harder for some ATS to read. Test them the same way.
 
 ## What should an internship CV include?
 
@@ -101,7 +121,7 @@ Adapting takes ten minutes and makes a real difference.
 4. Use the offer's own words when they are true for you, such as « Power BI » rather than « a dashboard tool ».
 5. Remove lines that do not help this application.
 
-Some companies use software to sort CVs before a person reads them. A simple one-column layout with real text, not an image, is easier for both the software and the recruiter.
+If the company uses an ATS, this step counts twice: the software ranks CVs by the offer's words. Run the copy-and-paste test again after every change.
 
 ## What mistakes should you avoid on an internship CV?
 
@@ -123,4 +143,4 @@ Some companies use software to sort CVs before a person reads them. A simple one
 | No typos | The first sign of care |
 | Read aloud once | Catches odd or missing words |
 
-Next, write a short letter with our guide to the [internship cover letter](/blog/internship-cover-letter). For timing and where to apply, read the [PFE internship guide](/blog/pfe-internship-tunisia) or the [summer internship guide](/blog/summer-internship-tunisia), then browse [internships on {site}](/opportunities/internships). Before your first call, practice with our [internship interview questions](/blog/internship-interview-questions).
+Next, write a short letter with our guide to the [internship cover letter](/blog/internship-cover-letter). For timing and where to apply, read the [PFE internship guide](/blog/pfe-internship-tunisia) or the [summer internship guide](/blog/summer-internship-tunisia), then browse [internships on {site}](/opportunities/internships). Before your first call, practice with our [job interview questions](/blog/job-interview-questions).

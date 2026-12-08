@@ -155,11 +155,13 @@ class OpportunityController extends Controller
     public function store(OpportunityRequest $request)
     {
         $this->authorize('create', Opportunity::class);
-        $company = $request->user()->userable;
+        $user = $request->user();
         $data = $this->nativeData($request);
-        $data['company_id'] = $company->id;
+        $data['company_id'] = $user->isCompany() ? $user->userable_id
+            : $this->sharedCompany($request->validated('company_name'), $request->validated('company_website'))->id;
+        $data['posted_by_id'] = $user->id;
         $data['origin'] = 'native';
-        $data['application_mode'] = 'internal';
+        $data['application_mode'] = $user->isCompany() ? 'internal' : 'external';
         $data['attachments'] = $this->storeAttachments($request, 'internships');
         $opportunity = Opportunity::create($data);
         $opportunity->skills()->sync($request->validated('skills') ?? []);
@@ -284,7 +286,7 @@ class OpportunityController extends Controller
 
     private function nativeData(OpportunityRequest $request): array
     {
-        $data = $request->safe()->except(['attachment_files', 'remove_attachments', 'skills']);
+        $data = $request->safe()->except(['attachment_files', 'remove_attachments', 'skills', 'company_name', 'company_website']);
         if (array_key_exists('pay_amount', $data) && ! array_key_exists('pay_min', $data)) {
             $data['pay_min'] = $data['pay_amount'];
             $data['pay_max'] = $data['pay_amount'];
@@ -307,6 +309,22 @@ class OpportunityController extends Controller
             $data['remote_eligibility'] = Opportunity::tunisiaEligibility($data) ?? 'unknown';
         }
         return $data;
+    }
+
+    // The company a shared role belongs to: found by its website or name, or added without an account.
+    private function sharedCompany(string $name, ?string $website): Company
+    {
+        $name = trim($name);
+        $host = $website ? preg_replace('/^www\./', '', strtolower((string) parse_url($website, PHP_URL_HOST))) : null;
+        $key = \App\Importing\JobKey::company($name);
+        $company = ($host ? Company::whereNull('claimed_by_company_id')->where('domain', $host)->first() : null)
+            ?? Company::whereNull('claimed_by_company_id')->whereRaw('LOWER(name) = ?', [mb_strtolower($name)])->first()
+            ?? ($key !== '' ? Company::whereNull('claimed_by_company_id')->where('name_key', $key)->first() : null);
+        if ($company) {
+            if ($website && ! $company->website) { $company->update(['website' => $website, 'domain' => $host]); }
+            return $company;
+        }
+        return Company::create(['name' => $name, 'website' => $website, 'domain' => $host, 'country_code' => 'TN']);
     }
 
     private function storeAttachments(Request $request, string $directory): array

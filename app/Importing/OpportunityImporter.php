@@ -282,6 +282,9 @@ class OpportunityImporter
                     $stats['rejected']++;
                 } elseif ($source->publication_mode === 'leads') {
                     $item->update(['state' => 'lead', 'error' => null]);
+                } elseif (config('importer.tunisia_only') && ! $item->opportunity_id && self::closedToTunisia($data)) {
+                    $item->update(['state' => 'rejected', 'error' => 'Not open to people in Tunisia.']);
+                    $stats['rejected']++;
                 } elseif (! $item->opportunity_id && ($check = $this->companyCheck($source, $item, $data))) {
                     if ($check === 'rejected') {
                         $item->update(['state' => 'rejected', 'error' => 'Company website not found.']);
@@ -301,6 +304,13 @@ class OpportunityImporter
                 $stats['rejected']++;
             }
         }
+    }
+
+    // Only roles someone living in Tunisia can take are added.
+    public static function closedToTunisia(array $data): bool
+    {
+        $keys = ['country_code', 'eligible_countries', 'excluded_countries', 'relocation', 'visa_sponsorship', 'work_type', 'remote_eligibility', 'applicant_scope'];
+        return (new Opportunity)->forceFill(array_intersect_key($data, array_flip($keys)))->closedToTunisia();
     }
 
     // The AI rated it a good listing: it is published before weak ones.

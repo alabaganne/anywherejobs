@@ -58,7 +58,7 @@ class PageSmokeTest extends TestCase
 
     public function test_home_page_shortcuts_link_to_working_searches_and_carry_the_faq(): void
     {
-        $response = $this->get('/fr')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Welcome')->has('faqs', 7)->where('faqs.0.q', 'Faut-il un compte pour consulter les offres ?'));
+        $response = $this->get('/fr')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Welcome')->has('faqs', 8)->where('faqs.0.q', 'Faut-il un compte pour consulter les offres ?'));
         $props = $response->viewData('page')['props'];
         $this->assertNotEmpty($props['shortcuts']);
         foreach ($props['shortcuts'] as $shortcut) {
@@ -279,8 +279,8 @@ class PageSmokeTest extends TestCase
                 ->has('fields.0.id')
                 ->has('cities.0.id'));
 
-        // Posting requires a company profile so that ownership and city are known.
-        $this->get(route('opportunities.create'))->assertForbidden();
+        // Admins share roles like any member.
+        $this->get(route('opportunities.create'))->assertOk();
     }
 
     public function test_application_detail_contact_data_is_available_to_both_parties_and_admins(): void

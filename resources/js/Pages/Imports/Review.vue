@@ -6,6 +6,9 @@ import AppShell from '@/Layouts/AppShell.vue';
 import PageHeader from '@/Components/Ui/PageHeader.vue';
 import Pagination from '@/Components/Ui/Pagination.vue';
 import StatusPill from '@/Components/Ui/StatusPill.vue';
+import Button from '@/Components/Ui/Button.vue';
+import Card from '@/Components/Ui/Card.vue';
+import Field from '@/Components/Ui/Field.vue';
 import { useText } from '@/composables/useText';
 
 defineOptions({ layout: (_h, page) => h(AppShell, { active: 'imports.review' }, () => page) });
@@ -39,7 +42,7 @@ const kindLabel = (kind) => kind === 'job' ? text('job', 'emploi') : kind === 'i
     <div class="px-8 max-[680px]:px-5 pt-8 pb-14 w-full max-w-wrap mx-auto">
         <PageHeader :title="text('Review queue', 'File de validation')" :description="text('Listings found on the sources. Open one to see its page, then approve it, reject it or trust its source.', 'Les offres trouvées sur les sources. Ouvrez-en une pour voir sa page, puis approuvez-la, rejetez-la ou faites confiance à sa source.')" />
 
-        <div v-if="Object.keys(page.props.errors || {}).length" class="bg-red-50 border border-red-200 text-red-600 rounded-card p-4 mb-5 text-[14px]" role="alert"><p v-for="(error, key) in page.props.errors" :key="key">{{ error }}</p></div>
+        <div v-if="Object.keys(page.props.errors || {}).length" class="bg-red-50 text-red-700 rounded-sheet p-4 mb-5 text-[14px]" role="alert"><p v-for="(error, key) in page.props.errors" :key="key">{{ error }}</p></div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <nav class="flex flex-wrap gap-2" :aria-label="text('Filter by state', 'Filtrer par état')">
@@ -55,52 +58,52 @@ const kindLabel = (kind) => kind === 'job' ? text('job', 'emploi') : kind === 'i
             </nav>
             <label class="w-full max-w-[260px]">
                 <span class="sr-only">{{ text('Source', 'Source') }}</span>
-                <select class="fld !py-2.5 bg-white" :value="filters.source_id || ''" @change="visit({ source_id: $event.target.value || undefined })">
+                <select class="fld" :value="filters.source_id || ''" @change="visit({ source_id: $event.target.value || undefined })">
                     <option value="">{{ text('All sources', 'Toutes les sources') }}</option>
                     <option v-for="source in sources" :key="source.id" :value="source.id">{{ source.name }}</option>
                 </select>
             </label>
         </div>
 
-        <div class="bg-white border border-transparent rounded-card overflow-hidden">
-            <article v-for="item in items.data" :key="item.id" class="px-7 pt-6 pb-1 max-[560px]:px-5 last:border-b-0">
+        <Card padding="none" class="overflow-hidden">
+            <article v-for="item in items.data" :key="item.id" class="border-b border-rule px-7 pt-6 pb-5 max-[560px]:px-5 last:border-b-0">
                 <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
                     <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-center gap-2.5">
-                            <h2 class="font-medium text-[15.5px]"><Link v-if="item.normalized_data" :href="route('imports.items.show', { item: item.id, ...filters })" class="hover:text-blue-700">{{ item.normalized_data.title }}</Link><template v-else>{{ item.opportunity?.title || text('Not read yet', 'Pas encore lue') }}</template></h2>
+                            <h2 class="text-[16px] font-semibold"><Link v-if="item.normalized_data" :href="route('imports.items.show', { item: item.id, ...filters })" class="hover:text-brand">{{ item.normalized_data.title }}</Link><template v-else>{{ item.opportunity?.title || text('Not read yet', 'Pas encore lue') }}</template></h2>
                             <StatusPill set="import" :status="item.state" />
                         </div>
-                        <p class="text-[13px] text-muted mt-1">
+                        <p class="text-[13px] text-ink-deep/60 mt-1">
                             <template v-if="item.normalized_data">{{ item.normalized_data.employer }} · {{ kindLabel(item.normalized_data.kind) }} · {{ item.normalized_data.location || text('No location', 'Pas de lieu') }} · </template>
                             {{ item.source_name }} · {{ text('checked', 'vérifiée le') }} {{ date(item.last_verified_at) }}
                         </p>
-                        <p v-if="item.normalized_data?.page_check" class="text-[13px] text-ink-700 mt-1.5">{{ text('AI check:', 'Vérification par l’IA :') }} {{ item.normalized_data.page_check.reason }}</p>
-                        <p v-if="item.error" class="text-[13px] text-red-600 mt-1.5">{{ item.error }}</p>
+                        <p v-if="item.normalized_data?.page_check" class="text-[13px] text-ink-deep/70 mt-1.5">{{ text('AI check:', 'Vérification par l’IA :') }} {{ item.normalized_data.page_check.reason }}</p>
+                        <p v-if="item.error" class="text-[13px] text-red-700 mt-1.5">{{ item.error }}</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <Link v-if="item.normalized_data" class="cta cta-secondary cta-sm" :href="route('imports.items.show', { item: item.id, ...filters })">{{ text('View page', 'Voir la page') }}</Link>
-                        <button v-if="item.normalized_data && !['closed', 'published'].includes(item.state)" type="button" class="cta cta-primary cta-sm" @click="publish(item)">{{ text('Approve', 'Approuver') }}</button>
-                        <button v-if="item.state !== 'rejected'" type="button" class="cta cta-danger cta-sm" :aria-expanded="rejectingId === item.id" @click="rejectingId = rejectingId === item.id ? null : item.id">{{ text('Reject', 'Rejeter') }}</button>
-                        <Link v-if="item.opportunity" class="cta cta-secondary cta-sm" :href="route('imports.opportunities.show', item.opportunity.id)">{{ text('Moderate', 'Modérer') }}</Link>
-                        <a v-if="item.opportunity?.publication_status === 'published'" class="text-[13px] font-medium text-ink-700 px-2 py-[7px] hover:text-blue-700" :href="item.opportunity.public_url">{{ text('Open page', 'Ouvrir la page') }}</a>
-                        <a v-if="item.post_url" class="inline-flex items-center gap-1 text-[13px] font-medium text-ink-700 px-2 py-[7px] hover:text-blue-700" :href="item.post_url" target="_blank" rel="noopener noreferrer">{{ text('Post', 'Message') }} <ExternalLink class="size-3.5" aria-hidden="true" /></a>
-                        <a class="inline-flex items-center gap-1 text-[13px] font-medium text-ink-700 px-2 py-[7px] hover:text-blue-700" :href="item.normalized_data?.page_check?.page_url || item.source_url" target="_blank" rel="noopener noreferrer">{{ item.post_url ? text('Job page', 'Page de l’offre') : text('Original', 'Original') }} <ExternalLink class="size-3.5" aria-hidden="true" /></a>
+                        <Button v-if="item.normalized_data" variant="secondary" size="sm" :href="route('imports.items.show', { item: item.id, ...filters })">{{ text('View page', 'Voir la page') }}</Button>
+                        <Button v-if="item.normalized_data && !['closed', 'published'].includes(item.state)" size="sm" @click="publish(item)">{{ text('Approve', 'Approuver') }}</Button>
+                        <Button v-if="item.state !== 'rejected'" variant="danger" size="sm" :aria-expanded="rejectingId === item.id" @click="rejectingId = rejectingId === item.id ? null : item.id">{{ text('Reject', 'Rejeter') }}</Button>
+                        <Button v-if="item.opportunity" variant="secondary" size="sm" :href="route('imports.opportunities.show', item.opportunity.id)">{{ text('Moderate', 'Modérer') }}</Button>
+                        <Button v-if="item.opportunity?.publication_status === 'published'" variant="quiet" size="sm" :href="item.opportunity.public_url" external>{{ text('Open page', 'Ouvrir la page') }}</Button>
+                        <Button v-if="item.post_url" variant="quiet" size="sm" :href="item.post_url" external target="_blank" rel="noopener noreferrer">{{ text('Post', 'Message') }} <ExternalLink aria-hidden="true" /></Button>
+                        <Button variant="quiet" size="sm" :href="item.normalized_data?.page_check?.page_url || item.source_url" external target="_blank" rel="noopener noreferrer">{{ item.post_url ? text('Job page', 'Page de l’offre') : text('Original', 'Original') }} <ExternalLink aria-hidden="true" /></Button>
                     </div>
                 </div>
                 <form v-if="rejectingId === item.id" class="mt-3 flex flex-wrap items-end gap-3" @submit.prevent="reject">
-                    <label class="grow text-[14px] font-medium text-navy">{{ text('Why reject it?', 'Pourquoi la rejeter ?') }}<input v-model="rejection.reason" class="fld mt-1.5 !py-2.5" minlength="5" required></label>
-                    <button class="cta !py-2.5 cta-danger" :disabled="rejection.processing">{{ text('Reject listing', 'Rejeter l’offre') }}</button>
+                    <Field v-model="rejection.reason" class="grow" :label="text('Why reject it?', 'Pourquoi la rejeter ?')" minlength="5" required />
+                    <Button variant="danger" type="submit" :disabled="rejection.processing">{{ text('Reject listing', 'Rejeter l’offre') }}</Button>
                 </form>
                 <details v-if="item.normalized_data" class="mt-3 group">
-                    <summary class="text-[13px] font-medium text-blue-700 cursor-pointer">{{ text('Facts and description', 'Informations et description') }}</summary>
-                    <div class="mt-3 rounded-card bg-paper-2 p-4">
-                        <p class="text-[12.5px] text-muted"><template v-if="item.normalized_data.quality">{{ text('Quality:', 'Qualité :') }} {{ item.normalized_data.quality }}<template v-if="item.normalized_data.quality_reason"> ({{ item.normalized_data.quality_reason }})</template> · </template>{{ text('Who can apply:', 'Qui peut postuler :') }} {{ item.normalized_data.applicant_scope || text('unknown', 'inconnu') }} · {{ text('Relocation:', 'Relocalisation :') }} {{ item.normalized_data.relocation }} · {{ text('Visa:', 'Visa :') }} {{ item.normalized_data.visa_sponsorship }}<template v-if="item.normalized_data.field"> · {{ text('Field:', 'Domaine :') }} {{ item.normalized_data.field }}</template></p>
+                    <summary class="text-[13px] font-semibold text-brand cursor-pointer">{{ text('Facts and description', 'Informations et description') }}</summary>
+                    <div class="mt-3 rounded-sheet bg-ice p-4">
+                        <p class="text-[13px] text-ink-deep/60"><template v-if="item.normalized_data.quality">{{ text('Quality:', 'Qualité :') }} {{ item.normalized_data.quality }}<template v-if="item.normalized_data.quality_reason"> ({{ item.normalized_data.quality_reason }})</template> · </template>{{ text('Who can apply:', 'Qui peut postuler :') }} {{ item.normalized_data.applicant_scope || text('unknown', 'inconnu') }} · {{ text('Relocation:', 'Relocalisation :') }} {{ item.normalized_data.relocation }} · {{ text('Visa:', 'Visa :') }} {{ item.normalized_data.visa_sponsorship }}<template v-if="item.normalized_data.field"> · {{ text('Field:', 'Domaine :') }} {{ item.normalized_data.field }}</template></p>
                         <p class="whitespace-pre-wrap text-[14px] leading-6 mt-3 max-h-[420px] overflow-auto">{{ item.normalized_data.description }}</p>
                     </div>
                 </details>
             </article>
-            <div v-if="!items.data.length" class="px-[22px] py-8 text-[14px] text-muted">{{ filters.state === 'review' ? text('Nothing is waiting for review.', 'Rien n’attend de validation.') : text('No listings match.', 'Aucune offre ne correspond.') }}</div>
-        </div>
+            <div v-if="!items.data.length" class="px-7 py-8 text-[14px] text-ink-deep/60">{{ filters.state === 'review' ? text('Nothing is waiting for review.', 'Rien n’attend de validation.') : text('No listings match.', 'Aucune offre ne correspond.') }}</div>
+        </Card>
 
         <Pagination :meta="items" />
     </div>

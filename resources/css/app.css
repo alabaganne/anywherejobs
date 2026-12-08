@@ -13,18 +13,27 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
+  /* Archivo on every page. */
   --font-sans:
-    Poppins, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    Archivo, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-body: Poppins, ui-sans-serif, system-ui, sans-serif;
-  --font-display: Poppins, ui-sans-serif, system-ui, sans-serif;
+  --font-body: Archivo, ui-sans-serif, system-ui, sans-serif;
+  --font-display: Archivo, ui-sans-serif, system-ui, sans-serif;
+  --font-public: Archivo, ui-sans-serif, system-ui, sans-serif;
 
-  /* Brand: cobalt actions, deep navy headings and bands, ice blue surfaces. */
+  /* A cobalt notice board: deep ink type, white paper on ice, red pins and a yellow highlighter. */
   --color-brand: #0047ff;
   --color-brand-dark: #003ad6;
   --color-brand-soft: #96b3ff;
-  --color-navy: #001f6d;
-  --color-pale: #f2f6ff;
+  --color-navy: #0b1b4a;
+  --color-pale: #eef3ff;
+
+  --color-ink-deep: #0b1b4a;
+  --color-marker: #ffe14d;
+  --color-pin: #e63b2e;
+  --color-ice: #eef3ff;
+  --color-rule: #dfe6f5;
+  --radius-sheet: 3px;
 
   /* Blue-grey text on white, light text on navy. */
   --color-subtle: #656d80;
@@ -72,29 +81,40 @@
   --color-navy-700: #0b2a80;
   --color-navy-800: #001f6d;
   --color-navy-900: #00175a;
-  --color-ink: #001f6d;
+  --color-ink: #0b1b4a;
   --color-ink-700: #2c3a63;
   --color-muted: #656d80;
   --color-muted-2: #8d94a6;
-  --color-line: #e6e9f0;
+  --color-line: #dfe6f5;
   --color-line-2: #eef1f6;
   --color-paper: #ffffff;
-  --color-paper-2: #f2f6ff;
+  --color-paper-2: #eef3ff;
   --color-paper-3: #e8eefc;
-  --radius-card: 10px;
-  --tracking-caps: .1em;
+  --radius-card: 3px;
+  --tracking-caps: 0;
   --radius-sm2: 12px;
   --radius-xl2: 18px;
   --radius-2xl2: 26px;
   --container-wrap: 1200px;
-  --tracking-eyebrow: .18em;
+  --tracking-eyebrow: 0;
 
   --width-100: 400px;
 
   --min-width-4: 1rem;
   --min-width-96: 24rem;
 
+  /* Section rhythm on public pages: one scale for every band. */
+  --spacing-section: clamp(3.5rem, 2rem + 5vw, 6rem);
+  --spacing-section-sm: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+
+  --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
+
   --animate-menu-pop: menu-pop 160ms cubic-bezier(.2, .7, .2, 1);
+  --animate-rise: rise 700ms var(--ease-out-expo) both;
+
+  @keyframes rise {
+    from { opacity: 0; translate: 0 14px; }
+  }
 
   @keyframes menu-pop {
     from { opacity: 0; transform: translateY(-4px) scale(.96); }

@@ -55,7 +55,7 @@ Parlez aussi autour de vous. Un message court à un ancien camarade qui travaill
 
 ## Le SIVP est-il une bonne option pour un premier emploi ?
 
-Le SIVP est un dispositif public destiné aux primo-demandeurs d'emploi titulaires d'un diplôme de l'enseignement supérieur, géré par l'ANETI. Dans les textes récents de l'ANETI, on parle désormais de CIVP. Ses règles ont changé au fil du temps, c'est pourquoi nous les détaillons dans un guide à part : lisez notre article sur le [contrat SIVP en Tunisie](/fr/blog/contrat-sivp-tunisie) et vérifiez les règles en vigueur auprès de l'ANETI.
+Le SIVP est un dispositif public destiné aux primo-demandeurs d'emploi titulaires d'un diplôme de l'enseignement supérieur, géré par l'ANETI. Dans les textes récents de l'ANETI, on parle désormais de CIVP. Ses règles ont changé au fil du temps, c'est pourquoi nous les détaillons dans un guide à part : lisez notre article sur le [contrat CIVP en Tunisie](/fr/blog/contrat-civp-tunisie) et vérifiez les règles en vigueur auprès de l'ANETI.
 
 Avant d'accepter, posez-vous trois questions :
 
@@ -93,7 +93,7 @@ Ces informations sont générales et ne remplacent pas un conseil juridique. Pou
 Repérez l'étape qui bloque :
 
 - **Peu ou pas d'entretiens ?** Le problème vient sans doute du CV ou des cibles. Réécrivez votre CV pour chaque type de poste et faites-le relire par quelqu'un du métier.
-- **Des entretiens mais pas d'offre ?** Travaillez vos réponses. Notre guide sur les [questions d'entretien](/fr/blog/entretien-de-stage-questions) vise les stagiaires, mais la méthode marche aussi pour les postes juniors.
+- **Des entretiens mais pas d'offre ?** Travaillez vos réponses. Notre guide sur les [questions d'entretien](/fr/blog/entretien-d-embauche-questions) vise les stagiaires, mais la méthode marche aussi pour les postes juniors.
 - **Aucune offre dans votre domaine ?** Élargissez à des postes voisins, à d'autres villes ou au travail à distance.
 
 En attendant, continuez à progresser : une formation courte, un projet personnel, du bénévolat ou une petite mission en freelance. Vous aurez quelque chose de nouveau à raconter à chaque entretien.

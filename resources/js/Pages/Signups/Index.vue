@@ -2,6 +2,7 @@
 import { computed, h } from 'vue';
 import AppShell from '@/Layouts/AppShell.vue';
 import PageHeader from '@/Components/Ui/PageHeader.vue';
+import Card from '@/Components/Ui/Card.vue';
 import { useText } from '@/composables/useText';
 
 defineOptions({
@@ -26,24 +27,24 @@ const columns = computed(() => [
 	<div class="px-8 max-[680px]:px-5 pt-8 pb-14 w-full max-w-[1080px] mx-auto">
 		<PageHeader :title="text('Sign-up sources', 'Sources d’inscription')" :description="text('New accounts by the ref tag in the link they first opened, like ?ref=reddit-tunisia. With an alert counts candidates who turned on a saved-search email.', 'Les nouveaux comptes selon l’étiquette ref du lien qu’ils ont ouvert en premier, comme ?ref=reddit-tunisia. « Avec une alerte » compte les candidats qui ont activé l’e-mail d’une recherche enregistrée.')" />
 
-		<div class="bg-white border border-transparent rounded-card overflow-x-auto">
+		<Card padding="none" class="overflow-x-auto">
 			<table class="w-full min-w-[640px] text-left">
-				<thead class="bg-paper-2 border-b border-line-2">
-					<tr class="[&_th]:whitespace-nowrap [&_th]:px-[22px] [&_th]:py-3 [&_th]:text-[11.5px] [&_th]:tracking-[.08em] [&_th]:uppercase [&_th]:text-muted-2 [&_th]:font-medium">
+				<thead class="bg-ice">
+					<tr class="[&_th]:whitespace-nowrap [&_th]:px-[22px] [&_th]:py-3 [&_th]:text-[13px] [&_th]:font-semibold [&_th]:text-ink-deep/60">
 						<th scope="col">Ref</th>
 						<th v-for="column in columns" :key="column.key" scope="col" class="text-right">{{ column.label }}</th>
 					</tr>
 				</thead>
 				<tbody>
-					<tr v-for="(row, index) in rows" :key="row.ref ?? 'none'" :class="{ 'border-b border-line-2': index !== rows.length - 1 }">
-						<th scope="row" class="px-[22px] py-4 text-[15px]" :class="row.ref ? 'font-medium' : 'font-normal text-muted'">{{ row.ref ?? text('No ref tag', 'Sans étiquette ref') }}</th>
+					<tr v-for="(row, index) in rows" :key="row.ref ?? 'none'" class="hover:bg-ice" :class="{ 'border-b border-rule': index !== rows.length - 1 }">
+						<th scope="row" class="px-[22px] py-4 text-[15px]" :class="row.ref ? 'font-semibold' : 'font-normal text-ink-deep/60'">{{ row.ref ?? text('No ref tag', 'Sans étiquette ref') }}</th>
 						<td v-for="column in columns" :key="column.key" class="px-[22px] py-4 text-right text-[14px] tabular-nums">{{ row[column.key] }}</td>
 					</tr>
 					<tr v-if="!rows.length">
-						<td :colspan="columns.length + 1" class="px-[22px] py-8 text-[14px] text-muted">{{ text('No sign-ups yet.', 'Aucune inscription pour le moment.') }}</td>
+						<td :colspan="columns.length + 1" class="px-[22px] py-8 text-[14px] text-ink-deep/60">{{ text('No sign-ups yet.', 'Aucune inscription pour le moment.') }}</td>
 					</tr>
 				</tbody>
 			</table>
-		</div>
+		</Card>
 	</div>
 </template>

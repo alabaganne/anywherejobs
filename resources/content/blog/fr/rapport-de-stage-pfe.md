@@ -1,11 +1,11 @@
 ---
-title: "Rapport de stage PFE et soutenance : plan type et conseils"
-description: "Rapport de stage PFE et soutenance : le plan type du rapport, les règles à vérifier dans votre établissement, les diapositives et les questions du jury."
-excerpt: "Un plan type clair pour votre rapport de PFE, une méthode pour préparer la soutenance, et les règles de votre établissement à vérifier avant tout."
+title: "Rapport de stage PFE : plan, exemples et soutenance"
+description: "Rapport de stage PFE : le plan type, des exemples de remerciements, d'introduction et de conclusion à adapter, puis la soutenance et le jury."
+excerpt: "Le plan type d'un rapport de stage, trois exemples à adapter et une méthode pour préparer la soutenance du PFE."
 category: Étudiants
 audience: students
 published_at: 2026-10-15
-updated_at: 2026-10-15
+updated_at: 2026-12-07
 translation: internship-report-pfe-defense
 draft: true
 links:
@@ -48,7 +48,7 @@ Ce ne sont que des exemples. Votre établissement peut demander tout autre chose
 - la durée de la soutenance et la composition du jury ;
 - ce que l'entreprise d'accueil vous autorise à publier.
 
-## Quel est le plan type d'un rapport de stage PFE ?
+## Quel est le plan d'un rapport de stage PFE ?
 
 La plupart des rapports de PFE suivent ce plan. Adaptez-le au guide de votre établissement.
 
@@ -71,6 +71,28 @@ Les chapitres de réalisation couvrent souvent : la spécification des besoins, 
 ### Pour un rapport de gestion ou de commerce
 
 On y trouve souvent : un diagnostic de la situation, l'analyse (données, entretiens, benchmark), puis vos recommandations et leur impact attendu.
+
+## Exemples à adapter : remerciements, introduction et conclusion
+
+Ces trois passages posent le plus de problèmes. Voici des exemples courts à adapter : remplacez tout ce qui est entre crochets et gardez vos propres mots. Un texte copié tel quel se repère vite, et les logiciels anti-plagiat le signalent.
+
+### Exemple de remerciements
+
+Une page au plus. Nommez vos encadrants, l'équipe qui vous a aidé et le jury.
+
+> Je remercie [Nom], [poste] chez [entreprise], qui m'a encadré pendant ce projet et m'a fait confiance dès les premières semaines. Je remercie aussi [Nom], mon encadrant à [établissement], pour ses conseils et ses relectures. Merci à toute l'équipe [nom de l'équipe] pour son accueil et son aide au quotidien. Enfin, je remercie les membres du jury d'avoir accepté d'évaluer ce travail.
+
+### Exemple d'introduction de rapport de stage
+
+L'introduction générale pose le contexte, le problème, l'objectif, la démarche, puis annonce le plan. Écrivez-la à la fin.
+
+> Chez [entreprise], [problème concret : une tâche faite à la main, un délai trop long, une donnée mal suivie]. Ce projet de fin d'études, réalisé du [date] au [date], a pour objectif de [objectif mesurable]. Pour y répondre, nous avons [démarche en une phrase]. Ce rapport compte [nombre] chapitres : le premier présente [contexte], le deuxième [analyse des besoins], le troisième [conception] et le dernier [réalisation et tests].
+
+### Exemple de conclusion de rapport de stage
+
+La conclusion répond à l'introduction : ce qui a été fait, ce qui manque encore, et la suite.
+
+> Ce projet avait pour objectif de [objectif]. Nous avons [ce qui a été réalisé], ce qui permet aujourd'hui de [résultat, chiffré si possible]. Le travail a encore des limites : [une ou deux limites]. Pour la suite, [une ou deux pistes]. Sur le plan personnel, ce stage m'a permis de [compétence acquise], une expérience que je souhaite poursuivre dans [domaine visé].
 
 ## Comment rédiger son rapport sans tout faire à la dernière minute ?
 
@@ -134,9 +156,9 @@ Impossible de deviner toutes les questions. Mais celles-ci reviennent souvent :
 
 Le jury délibère et attribue une note. Il peut demander des corrections. Dans certains établissements, vous ne pouvez déposer la version finale qu'après validation de ces corrections par le président du jury. Surveillez le délai pour ne pas retarder votre diplôme.
 
-Ensuite, faites travailler votre PFE pour vous. Ajoutez-le à votre CV avec les résultats obtenus : c'est souvent votre meilleur sujet en entretien d'embauche. Notre guide sur le [premier emploi de jeune diplômé en Tunisie](/fr/blog/premier-emploi-jeune-diplome-tunisie) détaille les étapes suivantes, et notre article sur les [questions d'entretien de stage](/fr/blog/entretien-de-stage-questions) vous aide à présenter votre projet clairement.
+Ensuite, faites travailler votre PFE pour vous. Ajoutez-le à votre CV avec les résultats obtenus : c'est souvent votre meilleur sujet en entretien d'embauche. Notre guide sur le [premier emploi de jeune diplômé en Tunisie](/fr/blog/premier-emploi-jeune-diplome-tunisie) détaille les étapes suivantes, et notre article sur les [questions d'entretien d'embauche](/fr/blog/entretien-d-embauche-questions) vous aide à présenter votre projet clairement.
 
-Vous cherchez encore une entreprise d'accueil ? Lisez notre guide du [stage PFE en Tunisie](/fr/blog/stage-pfe-tunisie), mettez à jour votre [CV pour un stage](/fr/blog/cv-pour-stage) et parcourez les [offres de stage PFE](/fr/opportunities/internships?program_type=pfe).
+Vous cherchez encore une entreprise d'accueil ? Lisez notre guide du [stage PFE en Tunisie](/fr/blog/stage-pfe-tunisie), mettez à jour votre [CV](/fr/blog/cv-ats) et parcourez les [offres de stage PFE](/fr/opportunities/internships?program_type=pfe).
 
 ## Sources
 

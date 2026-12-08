@@ -1,24 +1,23 @@
-// Application status → pill colours (design/DESIGN.md §2 status table).
-// Status colours stay literal hex — they're outside the brand ramp.
+// Status → label and Tag tone.
 
 const PILLS = {
-	submitted: { label: 'Submitted', text: '#4b5670', bg: '#f2f6ff', dot: '#8a93a3' },
-	viewed: { label: 'Viewed', text: '#0039d1', bg: '#e6edff', dot: '#0047ff' },
-	review: { label: 'In review', text: '#b45309', bg: '#fef3c7', dot: '#d97706' },
-	interview: { label: 'Interview', text: '#047857', bg: '#dcfce7', dot: '#059669' },
-	offer: { label: 'Offer', text: '#6d28d9', bg: '#ede9fe', dot: '#7c3aed' },
-	closed: { label: 'Closed', text: '#4b5670', bg: '#f2f6ff', dot: '#8a93a3' },
+	submitted: { label: 'Submitted', tone: 'neutral' },
+	viewed: { label: 'Viewed', tone: 'info' },
+	review: { label: 'In review', tone: 'warning' },
+	interview: { label: 'Interview', tone: 'success' },
+	offer: { label: 'Offer', tone: 'marker' },
+	closed: { label: 'Closed', tone: 'neutral' },
 
 	// Legacy statuses from the pre-redesign schema.
-	accepted: { label: 'Accepted', text: '#047857', bg: '#dcfce7', dot: '#059669' },
-	rejected: { label: 'Closed', text: '#4b5670', bg: '#f2f6ff', dot: '#8a93a3' },
+	accepted: { label: 'Accepted', tone: 'success' },
+	rejected: { label: 'Closed', tone: 'neutral' },
 };
 
-const NEUTRAL = { text: '#4b5670', bg: '#f2f6ff', dot: '#8a93a3' };
-const SUCCESS = { text: '#047857', bg: '#dcfce7', dot: '#059669' };
-const WARNING = { text: '#b45309', bg: '#fef3c7', dot: '#d97706' };
-const INFO = { text: '#0039d1', bg: '#e6edff', dot: '#0047ff' };
-const DANGER = { text: '#dc2626', bg: '#fef2f2', dot: '#dc2626' };
+const NEUTRAL = { tone: 'neutral' };
+const SUCCESS = { tone: 'success' };
+const WARNING = { tone: 'warning' };
+const INFO = { tone: 'info' };
+const DANGER = { tone: 'danger' };
 
 // Import items, sources, permissions and runs on the admin Imports pages.
 const IMPORT_PILLS = {
@@ -67,9 +66,7 @@ function statusPillEn(status, set) {
 	return (
 		PILLS[key] || {
 			label: key.charAt(0).toUpperCase() + key.slice(1),
-			text: '#4b5670',
-			bg: '#f2f6ff',
-			dot: '#8a93a3',
+			tone: 'neutral',
 		}
 	);
 }

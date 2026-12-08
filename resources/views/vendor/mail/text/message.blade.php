@@ -21,7 +21,7 @@
     {{-- Footer --}}
     <x-slot:footer>
         <x-mail::footer>
-            {{ config('app.name') }} · {{ __('IT internships and jobs around the world') }}
+            {{ config('app.name') }} · {{ __('Jobs and internships in Tunisia') }}
             {{ __('Browse roles') }}: {{ rtrim(config('app.url'), '/') }}/opportunities
             {{ __('Settings') }}: {{ rtrim(config('app.url'), '/') }}/settings
         </x-mail::footer>

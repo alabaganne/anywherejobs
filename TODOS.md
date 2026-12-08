@@ -13,9 +13,11 @@ To do:
 
 ## Finish the redesign (started 26 October 2026)
 
-The app now uses the Hired 128 Plus look (`LANDING_PAGE_DESIGN.md`). Done (27 October 2026): fonts and colours, header (one "Get started" button), footer, hero, closing card, role and guide cards, pagination, every public page (home, roles, companies, talent, blog and articles, about, contact, privacy, terms), the sign-in pages, the emails and the unsubscribe page, and the workspace (sidebar, top bar, shared panels and every signed-in page, with lighter text, borderless cards, filled ice fields and a navy dashboard header, checked in the browser). Copy now says "roles" instead of "opportunities". The old `Sparkle` hero and its CSS are gone.
+Since 7 December 2026 the whole app, the workspace included, uses the notice board look in `DESIGN.md` and one set of shared components in `resources/js/Components/Ui` (Button, Field, Checkbox, Card, Tag, PageHeader). The old Hired 128 look (`design/DESIGN.md`) is history.
 
 Still to do:
+- Add a shared radio component: the payment methods (Billing), the resume choice when applying and the contact topics are still hand-made radio cards.
+- Give Profile and Messages their own browser tab titles (they show the site name only).
 - The logo is now the Le Bon Poste script wordmark (6 November 2026). Check the email header in Gmail and Outlook, and the new favicon in Safari.
 
 ## Match imports to the owner's job search (done 25 October 2026)

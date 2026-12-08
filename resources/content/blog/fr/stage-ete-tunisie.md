@@ -68,8 +68,8 @@ Voici un calendrier type pour un stage en juillet :
 ## Comment postuler sans expérience ?
 
 1. **Visez le bon type de stage.** Vérifiez quel stage votre école exige cette année, et pour quelle durée.
-2. **Faites un CV d'une page.** Mettez en avant vos cours, vos projets, vos clubs et les outils que vous maîtrisez. Notre guide pour [faire un CV de stage](/fr/blog/cv-pour-stage) montre comment remplir la page sans expérience.
-3. **Écrivez un message court.** Indiquez votre école, votre année, vos dates et le type de stage, puis ce que vous voulez apprendre. Notre guide de la [lettre de motivation](/fr/blog/lettre-de-motivation-stage-pfe) donne une structure facile à raccourcir pour un stage d'été.
+2. **Faites un CV d'une page.** Mettez en avant vos cours, vos projets, vos clubs et les outils que vous maîtrisez. Notre guide pour [faire un CV de stage](/fr/blog/cv-ats) montre comment remplir la page sans expérience.
+3. **Écrivez un message court.** Indiquez votre école, votre année, vos dates et le type de stage, puis ce que vous voulez apprendre. Notre guide de la [lettre de motivation](/fr/blog/lettre-de-motivation-stage) donne une structure facile à raccourcir pour un stage d'été.
 4. **Appelez ou passez sur place sans réponse.** Cela marche souvent avec les petites entreprises, qui publient rarement des offres.
 5. **Suivez vos candidatures.** Notez chaque entreprise, le contact, la date et la réponse.
 
@@ -91,7 +91,7 @@ Les documents à demander à votre école :
 - **Une demande de stage ou une convention de stage** à faire signer par l'entreprise.
 - **L'assurance.** La fiche de l'ENIT précise que ses élèves sont assurés par la Mutuelle des accidents scolaires et universitaires pendant les stages effectués en Tunisie uniquement. Demandez ce que couvre votre école, surtout pour un stage à l'étranger.
 - **Une attestation de stage** en fin de stage, avec le sujet, le lieu et les dates.
-- **Un rapport et une soutenance**, si votre école les exige. Notre guide sur le [rapport de stage](/fr/blog/rapport-de-stage-soutenance-pfe) peut vous aider.
+- **Un rapport et une soutenance**, si votre école les exige. Notre guide sur le [rapport de stage](/fr/blog/rapport-de-stage-pfe) peut vous aider.
 
 ## Comment tirer le maximum d'un stage d'été ?
 

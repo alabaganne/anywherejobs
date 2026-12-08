@@ -117,11 +117,14 @@ class PublicCompanyController extends Controller
         $top = fn ($values, int $limit) => $values->filter()->countBy()->sortDesc()->take($limit)
             ->map(fn ($count, $name) => ['name' => $name, 'count' => $count])->values();
         $site = $company->website ? preg_replace('/^www\./', '', (string) parse_url($company->website, PHP_URL_HOST)) : null;
+        $location = $company->city?->name ?: $company->location;
+        // Left out when the place already names the country, in either language.
+        $named = Str::contains((string) $location, array_filter([Countries::name($company->country_code, 'en'), Countries::name($company->country_code, 'fr')]), true);
 
         return [
             'facts' => [
-                'location' => $company->city?->name ?: $company->location,
-                'country' => Countries::name($company->country_code, $locale),
+                'location' => $location,
+                'country' => $named ? null : Countries::name($company->country_code, $locale),
                 'site' => $site ?: null,
                 'checked_at' => $company->verified_at?->toDateString(),
             ],

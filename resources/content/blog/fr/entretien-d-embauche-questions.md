@@ -1,18 +1,20 @@
 ---
-title: "Entretien de stage : les questions posées et quoi répondre"
-description: "Entretien de stage : les questions les plus fréquentes, comment y répondre avec des exemples concrets, quoi demander au recruteur et comment se préparer."
-excerpt: "Les questions que l'on vous posera presque toujours en entretien de stage, des réponses simples avec de vrais exemples, et un plan de préparation sur une semaine."
+title: "Entretien d'embauche : les questions posées et quoi répondre"
+description: "Entretien d'embauche pour un stage ou un premier emploi : les questions fréquentes, des réponses avec exemples et les questions à poser au recruteur."
+excerpt: "Les questions que l'on vous posera presque toujours en entretien d'embauche, des réponses simples avec de vrais exemples, et un plan de préparation sur une semaine."
 category: Étudiants
 audience: students
 published_at: 2026-10-15
-updated_at: 2026-10-15
+updated_at: 2026-12-07
 translation: internship-interview-questions
 draft: true
 links:
   - label: "Offres de stage"
     href: "/fr/opportunities/internships"
   - label: "Stages en Tunisie"
-    href: "/fr/opportunities/tunisia?kind=internship"
+    href: "/fr/opportunities/internships?country=TN"
+  - label: "Emplois débutants"
+    href: "/fr/opportunities/jobs?seniority=entry"
   - label: "Stages PFE"
     href: "/fr/opportunities/internships?program_type=pfe"
 faq:
@@ -26,11 +28,11 @@ faq:
     a: "Oui, une page courte avec vos exemples clés et vos questions pour le recruteur. Jetez-y un œil, mais ne lisez pas vos réponses."
 ---
 
-En entretien de stage, on vous pose presque toujours les mêmes types de questions : qui vous êtes, pourquoi ce stage, ce que vous avez déjà réalisé, comment vous travaillez en équipe, et des points pratiques comme les dates. Préparez une réponse courte avec un exemple concret pour chaque type, puis entraînez-vous à voix haute. Une semaine de préparation sérieuse suffit en général.
+En entretien d'embauche, pour un stage comme pour un premier emploi, on vous pose presque toujours les mêmes types de questions : qui vous êtes, pourquoi ce stage, ce que vous avez déjà réalisé, comment vous travaillez en équipe, et des points pratiques comme les dates. Préparez une réponse courte avec un exemple concret pour chaque type, puis entraînez-vous à voix haute. Une semaine de préparation sérieuse suffit en général.
 
-## Quelles questions pose-t-on en entretien de stage ?
+## Quelles questions pose-t-on en entretien d'embauche ?
 
-Le recruteur sait que vous êtes étudiant. Il n'attend pas des années d'expérience. Il veut voir que vous apprenez vite, que vous avez compris le poste et qu'il sera agréable de travailler avec vous.
+Pour un stage ou un premier poste, le recruteur sait que vous débutez. Il n'attend pas des années d'expérience. Il veut voir que vous apprenez vite, que vous avez compris le poste et qu'il sera agréable de travailler avec vous.
 
 Voici les grandes familles de questions et ce que chacune permet de vérifier :
 
@@ -95,21 +97,23 @@ Elles reviennent souvent. Préparez une histoire courte pour chacune, ou quatre 
 
 Le but n'est pas de paraître parfait. C'est de montrer que vous apprenez et que vous savez travailler avec les autres.
 
-## Comment gérer les questions sur les défauts, la gratification et les dates ?
+## Comment gérer les questions sur les défauts, le salaire et les dates ?
 
 ### « Quel est votre principal défaut ? »
 
 Choisissez un vrai défaut, mais léger, et dites ce que vous faites pour le corriger. Par exemple : « J'avais tendance à accepter trop de tâches. Maintenant, je note mes tâches avec leurs échéances et je demande les priorités quand j'ai un doute. »
 
-### La question de la gratification
+### La question du salaire ou de la gratification
 
 Si l'offre ne dit pas si le stage est rémunéré, vous pouvez poser la question. Faites-le poliment, plutôt en fin d'entretien ou quand le recruteur aborde le sujet. Restez neutre : « Pouvez-vous me dire si le stage prévoit une gratification ? »
+
+Pour un emploi, renseignez-vous avant l'entretien sur les salaires du poste, et donnez une fourchette réaliste si on vous la demande. Précisez s'il s'agit de net ou de brut pour éviter les malentendus.
 
 ### Les dates et les papiers
 
 Connaissez vos dates exactes de début et de fin avant l'entretien. Si votre établissement exige une convention de stage, dites-le et demandez qui s'en occupe côté entreprise. Des réponses claires sur ces points vous font paraître organisé.
 
-## Quelles questions poser au recruteur à la fin ?
+## Quelles questions poser au recruteur en fin d'entretien ?
 
 Ayez toujours deux ou trois questions prêtes. Par exemple :
 
@@ -117,11 +121,12 @@ Ayez toujours deux ou trois questions prêtes. Par exemple :
 - « Avec qui vais-je travailler au quotidien ? »
 - « Qu'est-ce qui ferait de ce stage une réussite pour vous ? »
 - « Comment faites-vous vos retours aux stagiaires ? »
+- Pour un emploi : « Comment se passent les premières semaines dans le poste ? »
 - « Quelles sont les prochaines étapes après cet entretien ? »
 
 Évitez les questions dont la réponse figure déjà dans l'offre. Elles montrent que vous ne l'avez pas lue.
 
-## Comment préparer un entretien de stage en une semaine ?
+## Comment préparer un entretien d'embauche en une semaine ?
 
 1. **Jour 1 :** relisez l'offre. Surlignez les missions et les compétences. Notez pourquoi vous correspondez à chacune.
 2. **Jour 2 :** renseignez-vous sur l'entreprise : site web, produits, actualités récentes, et l'équipe si vous la trouvez.
@@ -131,14 +136,14 @@ Ayez toujours deux ou trois questions prêtes. Par exemple :
 6. **Jour 6 :** préparez la partie technique si le poste en a une. Revoyez les bases citées dans l'offre.
 7. **Jour 7 :** réglez la logistique. En ligne : testez caméra, micro et connexion, et trouvez une pièce calme. En présentiel : vérifiez l'adresse et partez en avance.
 
-Relisez aussi votre CV et votre lettre de motivation. Le recruteur peut vous interroger sur n'importe quelle ligne. Pour les améliorer avant l'entretien, voyez nos guides sur le [CV pour un stage](/fr/blog/cv-pour-stage) et la [lettre de motivation de stage](/fr/blog/lettre-de-motivation-stage-pfe).
+Relisez aussi votre CV et votre lettre de motivation. Le recruteur peut vous interroger sur n'importe quelle ligne. Pour les améliorer avant l'entretien, voyez nos guides sur le [CV ATS](/fr/blog/cv-ats) et la [lettre de motivation de stage](/fr/blog/lettre-de-motivation-stage).
 
 ## Que faire après l'entretien ?
 
 - Envoyez un court e-mail de remerciement le jour même ou le lendemain. Reprenez un point abordé pendant l'échange.
 - Notez les questions qu'on vous a posées. Elles vous serviront la prochaine fois.
 - Si on vous a donné une date et que vous n'avez pas de nouvelles après, envoyez une seule relance polie.
-- Continuez à postuler jusqu'à la signature. Un bon entretien n'est pas encore un stage.
+- Continuez à postuler jusqu'à la signature. Un bon entretien n'est pas encore un contrat.
 
 Si vous préparez votre stage de fin d'études, notre guide sur le [stage PFE en Tunisie](/fr/blog/stage-pfe-tunisie) explique ce que les entreprises attendent. Pour renforcer chaque candidature, lisez nos [conseils de candidature de stage](/fr/blog/conseils-candidature-stage). Vous pouvez aussi parcourir les [offres de stage](/fr/opportunities/internships) et enregistrer votre recherche pour retrouver vite les nouvelles.
 
