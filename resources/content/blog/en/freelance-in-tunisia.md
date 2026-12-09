@@ -6,6 +6,8 @@ category: Professionals
 audience: professionals
 published_at: 2026-12-14
 updated_at: 2026-12-14
+cover: /site-assets/blog/freelance-in-tunisia.webp
+cover_alt: "A laptop, a blue notebook and a glass of mint tea on a mosaic café table"
 translation: freelance-tunisia
 links:
   - label: "Remote jobs"

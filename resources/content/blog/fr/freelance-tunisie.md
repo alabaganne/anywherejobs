@@ -6,6 +6,8 @@ category: Professionnels
 audience: professionals
 published_at: 2026-12-14
 updated_at: 2026-12-14
+cover: /site-assets/blog/freelance-in-tunisia.webp
+cover_alt: "Un ordinateur, un carnet bleu et un verre de thé à la menthe sur une table de café en mosaïque"
 translation: freelance-tunisia
 links:
   - label: "Emplois à distance"

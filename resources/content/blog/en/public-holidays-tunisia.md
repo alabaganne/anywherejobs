@@ -6,6 +6,8 @@ category: Employers
 audience: all
 published_at: 2026-12-18
 updated_at: 2026-12-18
+cover: /site-assets/blog/public-holidays-tunisia.webp
+cover_alt: "A wall calendar with one day circled in blue, above a sprig of jasmine"
 translation: public-holidays-tunisia
 links:
   - label: "Roles in Tunisia"

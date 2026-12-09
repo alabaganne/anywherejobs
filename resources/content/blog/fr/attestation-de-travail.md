@@ -6,6 +6,8 @@ category: Employeurs
 audience: all
 published_at: 2026-12-26
 updated_at: 2026-12-26
+cover: /site-assets/blog/work-certificate-tunisia.webp
+cover_alt: "Un tampon et un encreur bleu posés sur une feuille tamponnée"
 translation: work-certificate
 links:
   - label: "Offres en Tunisie"

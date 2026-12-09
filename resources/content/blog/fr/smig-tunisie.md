@@ -6,6 +6,8 @@ category: Employeurs
 audience: all
 published_at: 2026-12-22
 updated_at: 2026-12-22
+cover: /site-assets/blog/minimum-wage-tunisia.webp
+cover_alt: "Quelques pièces et un portefeuille à côté d’un carnet bleu et d’un crayon jaune"
 translation: minimum-wage-tunisia
 links:
   - label: "Emplois en Tunisie"

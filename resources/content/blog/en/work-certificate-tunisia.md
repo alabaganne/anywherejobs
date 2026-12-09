@@ -6,6 +6,8 @@ category: Employers
 audience: all
 published_at: 2026-12-26
 updated_at: 2026-12-26
+cover: /site-assets/blog/work-certificate-tunisia.webp
+cover_alt: "A rubber stamp and a blue ink pad on a stamped sheet of paper"
 translation: work-certificate
 links:
   - label: "Roles in Tunisia"

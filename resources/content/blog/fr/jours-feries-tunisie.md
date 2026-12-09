@@ -6,6 +6,8 @@ category: Employeurs
 audience: all
 published_at: 2026-12-18
 updated_at: 2026-12-18
+cover: /site-assets/blog/public-holidays-tunisia.webp
+cover_alt: "Un calendrier mural avec un jour entouré en bleu, au-dessus d’un brin de jasmin"
 translation: public-holidays-tunisia
 links:
   - label: "Offres en Tunisie"

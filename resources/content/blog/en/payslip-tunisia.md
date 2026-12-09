@@ -6,6 +6,8 @@ category: Employers
 audience: all
 published_at: 2026-12-28
 updated_at: 2026-12-28
+cover: /site-assets/blog/payslip-tunisia.webp
+cover_alt: "A printed payslip on a desk with a blue pen and a calculator"
 translation: payslip-tunisia
 links:
   - label: "Jobs in Tunisia"

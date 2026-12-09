@@ -6,6 +6,8 @@ category: Employeurs
 audience: all
 published_at: 2026-12-28
 updated_at: 2026-12-28
+cover: /site-assets/blog/payslip-tunisia.webp
+cover_alt: "Une fiche de paie imprimée sur un bureau, avec un stylo bleu et une calculatrice"
 translation: payslip-tunisia
 links:
   - label: "Emplois en Tunisie"
