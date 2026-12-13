@@ -29,4 +29,5 @@ createServer((page) => createInertiaApp({
         app.component('BrandLogo', BrandLogo);
         return app;
     },
-}), { host: '127.0.0.1' });
+// SSR_HOST=0.0.0.0 in the ssr container on Coolify, so the web container can reach it.
+}), { host: process.env.SSR_HOST || '127.0.0.1' });

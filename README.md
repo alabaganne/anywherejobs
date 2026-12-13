@@ -197,6 +197,10 @@ Verify the production domain in Search Console, submit `/sitemap.xml`, inspect r
 
 ## Production deployment and SSR
 
+The live site (https://lebonposte.alabaganne.com) runs on Coolify on Ala's VPS: the Docker Compose app `lebonposte` (project Le Bon Poste) builds `Dockerfile` and runs `docker-compose.coolify.yml` (web, queue, scheduler, ssr and a MariaDB). A push to `main` redeploys it through Coolify's GitHub App. On start, web runs migrations and caches the config and views. The env vars are set in Coolify. `storage/` is one shared volume; never clear its cache (it holds import locks and quotas).
+
+The guides below describe a plain VPS without containers.
+
 Start with [DEPLOY.md](DEPLOY.md) for installation, updates, launch checks and rollback. See [VPS_DEPLOYMENT.md](VPS_DEPLOYMENT.md) for the complete Nginx, PHP-FPM, Supervisor and cron configuration. These guides describe a future deployment; they do not confirm an existing VPS configuration.
 
 1. Back up the database and both public and private storage. Rehearse the upgrade on a restored copy, including nullable profile fields and existing application attachments.

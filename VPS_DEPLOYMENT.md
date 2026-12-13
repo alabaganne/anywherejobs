@@ -1,5 +1,7 @@
 # Le Bon Poste VPS deployment
 
+> Production today is the Coolify app described in [README.md](README.md#production-deployment-and-ssr) (`Dockerfile`, `docker-compose.coolify.yml`). This guide is for a plain VPS without containers.
+
 This is a configuration guide for a future deployment, not a report that a VPS has been configured. No remote server changes are needed to use this document. Replace `anywherejobs.example.com`, certificate paths, database credentials and binary paths with the values on your server.
 
 ## Runtime and directory layout

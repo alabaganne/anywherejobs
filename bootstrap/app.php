@@ -21,7 +21,9 @@ return Application::configure(basePath: dirname(__DIR__))
             HandleInertiaRequests::class,
         ]);
 
-        $middleware->trustProxies(at: '*');
+        // nginx on the host, then Traefik (Coolify), sit in front: trust private addresses so the visitor's
+        // address is the last public one in X-Forwarded-For, not a proxy hop.
+        $middleware->trustProxies(at: ['127.0.0.1', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16']);
 
         // Payment gateways call these from their own servers.
         $middleware->validateCsrfTokens(except: ['webhooks/billing/*']);

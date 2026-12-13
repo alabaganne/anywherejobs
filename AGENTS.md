@@ -98,6 +98,7 @@ When the owner makes a decision of any kind (product, logic, naming, data, desig
 | `design/INTEGRATION.md` | How the front end is wired |
 | `LANDING_PAGE_DESIGN.md` | Public landing and sign-in pages |
 | `SEO.md` | Blog, SEO and links |
+| `Dockerfile`, `docker-compose.coolify.yml` | Production on Coolify (see README) |
 | `DEPLOY.md`, `VPS_DEPLOYMENT.md` | Deployment |
 | `FUTURE_PLANS.md` | Open roadmap |
 | `TODOS.md` | Unfinished work, small fixes and chores |

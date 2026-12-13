@@ -1,5 +1,7 @@
 # Deploy Le Bon Poste to a VPS
 
+> Production today is the Coolify app described in [README.md](README.md#production-deployment-and-ssr) (`Dockerfile`, `docker-compose.coolify.yml`). This guide is for a plain VPS without containers.
+
 Follow this guide for a single Linux VPS. It describes deployment steps; it does not mean the VPS has already been configured. Application code comes from the `main` branch of [alabaganne/anywherejobs](https://github.com/alabaganne/anywherejobs).
 
 Use [VPS_DEPLOYMENT.md](VPS_DEPLOYMENT.md) for the complete environment, PHP-FPM, Nginx, Supervisor, cron, permission and monitoring configurations. Replace example domains, service names and binary paths with your server's values. Run each phase separately and stop if a command fails.
